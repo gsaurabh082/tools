@@ -1,4 +1,5 @@
 docker/mariadb/data/ 
 *.zip 
+DWInstaller/defaults.json
 docker/mariadb/data/ 
 *.zip 

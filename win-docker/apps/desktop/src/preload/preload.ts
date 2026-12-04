@@ -3,6 +3,14 @@ import type { CreateContainerRequest, KubernetesResource, RegistryLoginRequest, 
 
 const bridge: WinColimaBridge = {
 	startupNotice: () => ipcRenderer.invoke("wincolima:startupNotice"),
+	startupProgress: () => ipcRenderer.invoke("wincolima:startup-progress"),
+	resourceSettings: () => ipcRenderer.invoke("wincolima:resources"),
+	saveResourceSettings: (settings) => ipcRenderer.invoke("wincolima:save-resources", settings),
+	restartRuntime: () => ipcRenderer.invoke("wincolima:restart-runtime"),
+	setComposeAutoStart: (file, enabled) => ipcRenderer.invoke("wincolima:compose-autostart", file, enabled),
+	openProjectFolder: (file) => ipcRenderer.invoke("wincolima:open-project", file),
+	saveLog: (text) => ipcRenderer.invoke("wincolima:save-log", text),
+	cancelCompose: () => ipcRenderer.invoke("wincolima:cancel-compose"),
   status: () => ipcRenderer.invoke("wincolima:status"),
   containers: () => ipcRenderer.invoke("wincolima:containers"),
   images: () => ipcRenderer.invoke("wincolima:images"),
@@ -25,6 +33,22 @@ const bridge: WinColimaBridge = {
 	preflight: () => ipcRenderer.invoke("wincolima:preflight"),
 	installRuntime: () => ipcRenderer.invoke("wincolima:install"),
   openCliGuide: () => ipcRenderer.invoke("wincolima:open-cli-guide"),
+	openComposeLog: () => ipcRenderer.invoke("wincolima:open-compose-log"),
+  onRuntimeReady: (callback) => {
+    const handler = () => callback();
+    ipcRenderer.on("runtime:ready", handler);
+    return () => ipcRenderer.removeListener("runtime:ready", handler);
+  },
+  onStartupProgress: (callback) => {
+    const handler = (_event: Electron.IpcRendererEvent, progress: Parameters<typeof callback>[0]) => callback(progress);
+    ipcRenderer.on("startup:progress", handler);
+    return () => ipcRenderer.removeListener("startup:progress", handler);
+  },
+  onDockerChanged: (callback) => {
+    const handler = () => callback();
+    ipcRenderer.on("docker:changed", handler);
+    return () => ipcRenderer.removeListener("docker:changed", handler);
+  },
   onComposeLog: (callback) => {
     const handler = (_event: Electron.IpcRendererEvent, line: string) => callback(line);
     ipcRenderer.on("compose:log", handler);

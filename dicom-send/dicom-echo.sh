@@ -21,6 +21,7 @@ set -euo pipefail
 
 # ---- EDIT IF YOUR DCM4CHE INSTALL OR SCP CONFIG DIFFERS ---------------------
 DCM4CHE_HOME_WIN='C:\Users\250020392\OneDrive - GE HealthCare\Desktop\dcm4che-2.0.29-bin\dcm4che-2.0.29-bin\dcm4che-2.0.29'
+DCM4CHE_HOME_WIN="${DEVHUB_DCM4CHE:-$DCM4CHE_HOME_WIN}"
 DEFAULT_CALLING_AET="ct01"
 DEFAULT_SCP="DW_SCP@localhost:2001"
 # Association/response timeouts in ms - keep these short so a dead downstream

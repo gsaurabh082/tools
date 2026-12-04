@@ -19,8 +19,8 @@ $reportDirectory = Split-Path -Parent $ReportPath
 New-Item -ItemType Directory -Force -Path $reportDirectory | Out-Null
 
 $report = [ordered]@{
-  product = 'WinDock'
-  owner = 'Saurabh Gupta'
+  product = 'WinColima'
+  owner = ''
   startedAt = (Get-Date).ToUniversalTime().ToString('o')
   coldStart = [bool]$ColdStart
   checks = @()

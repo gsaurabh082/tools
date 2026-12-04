@@ -24,6 +24,25 @@ export interface AnalyzeResponse {
   jiraKey?: string;
   report: AnalysisReport;
   rawMarkdown: string;
+  /** Tool calls the agent made (audit trail). Empty for non-agentic providers. */
+  trace: ToolTraceEntry[];
+  citations: CitationCheck;
+  meta: { model: string; agentic: boolean; iterations: number; budgetExhausted: boolean; durationMs: number };
+}
+
+export interface ToolTraceEntry {
+  step: number;
+  name: string;
+  input: Record<string, unknown>;
+  resultPreview: string;
+  isError: boolean;
+}
+
+export interface CitationCheck {
+  total: number;
+  verified: number;
+  /** Citations whose file or line does not exist in the workspace. */
+  invalid: string[];
 }
 
 export interface AnalysisReport {
@@ -43,7 +62,9 @@ export interface AnalysisReport {
 }
 
 export interface LLMProviderConfig {
-  type: 'anthropic' | 'ollama';
+  type: 'anthropic' | 'ollama' | 'claude-cli';
+  /** Uses the locally installed Claude Code CLI (existing login, no API key). */
+  claudeCli?: { model?: string };
   anthropic?: {
     apiKey: string;
     model: string;

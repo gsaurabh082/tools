@@ -3,46 +3,57 @@
 @tailwind utilities;
 
 @layer base {
-  body { @apply bg-gray-50 text-gray-900 antialiased; }
+  body { @apply bg-white text-black antialiased font-sans; }
+  h1, h2, h3 { @apply font-semibold; }
+  :focus-visible { @apply outline-none ring-2 ring-brand ring-offset-2; }
 }
 
 @layer components {
   .btn-primary {
-    @apply px-4 py-2 bg-brand text-white rounded-md font-medium hover:bg-brand-dark
-           disabled:opacity-50 disabled:cursor-not-allowed transition-colors text-sm;
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-brand text-white rounded-md font-semibold
+           hover:brightness-90 disabled:opacity-40 disabled:cursor-not-allowed transition text-sm;
   }
   .btn-secondary {
-    @apply px-4 py-2 bg-white text-brand border border-brand rounded-md font-medium
-           hover:bg-brand-light disabled:opacity-50 disabled:cursor-not-allowed transition-colors text-sm;
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 bg-white text-brand border border-brand rounded-md
+           font-semibold hover:bg-surface disabled:opacity-40 disabled:cursor-not-allowed transition text-sm;
   }
   .btn-ghost {
-    @apply px-3 py-1.5 text-gray-600 rounded-md hover:bg-gray-100 text-sm transition-colors;
+    @apply inline-flex items-center gap-1.5 px-3 py-1.5 text-black rounded-md hover:bg-line/60 text-sm transition;
   }
   .input {
-    @apply w-full px-3 py-2 border border-gray-300 rounded-md text-sm
-           focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent;
+    @apply w-full px-3.5 py-2.5 bg-white border border-line rounded-md text-sm placeholder:text-gray-500
+           hover:border-gray-400 focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/30;
   }
-  .textarea {
-    @apply w-full px-3 py-2 border border-gray-300 rounded-md text-sm font-mono
-           focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent resize-y;
-  }
-  .label  { @apply block text-sm font-medium text-gray-700 mb-1; }
-  .card   { @apply bg-white rounded-lg border border-gray-200 shadow-sm; }
-  .badge  { @apply inline-flex items-center px-2 py-0.5 rounded text-xs font-medium; }
+  .textarea { @apply input font-mono text-[13px] leading-relaxed resize-y; }
+  .label { @apply block text-sm font-semibold text-black mb-1.5; }
+  .hint { @apply text-xs text-gray-600; }
+  .card { @apply bg-white rounded-lg border border-line; }
+  .chip { @apply inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-semibold text-black; }
+  .chip-green { @apply chip bg-accent-green; }
+  .chip-yellow { @apply chip bg-accent-yellow; }
+  .chip-coral { @apply chip bg-accent-coral; }
+  .chip-turquoise { @apply chip bg-accent-turquoise; }
+  .chip-gray { @apply chip bg-line; }
 }
 
-/* Markdown inside analysis sections */
-.prose-report h1,.prose-report h2,.prose-report h3 { @apply font-semibold text-gray-900 mt-4 mb-2; }
-.prose-report h4,.prose-report h5 { @apply font-medium text-gray-800 mt-3 mb-1; }
-.prose-report p  { @apply mb-3 text-sm leading-relaxed; }
-.prose-report ul { @apply list-disc list-inside mb-3 text-sm space-y-1; }
-.prose-report ol { @apply list-decimal list-inside mb-3 text-sm space-y-1; }
-.prose-report pre { @apply bg-gray-800 text-gray-100 rounded p-3 overflow-x-auto text-xs mb-3; }
-.prose-report code { @apply bg-gray-100 px-1 py-0.5 rounded text-xs font-mono; }
-.prose-report pre code { @apply bg-transparent p-0; }
-.prose-report strong { @apply font-semibold; }
-.prose-report blockquote { @apply border-l-4 border-brand-light pl-4 text-gray-600 italic my-3 text-sm; }
-.prose-report hr  { @apply border-gray-200 my-4; }
-.prose-report table { @apply w-full text-sm border-collapse mb-3; }
-.prose-report th { @apply bg-gray-100 font-semibold text-left px-3 py-2 border border-gray-200; }
-.prose-report td { @apply px-3 py-2 border border-gray-200; }
+/* Report markdown */
+.prose-report { @apply text-[15px] leading-relaxed text-black; }
+.prose-report h1, .prose-report h2, .prose-report h3 { @apply font-semibold text-black mt-5 mb-2; }
+.prose-report h4, .prose-report h5 { @apply font-semibold mt-4 mb-1; }
+.prose-report p { @apply mb-3; }
+.prose-report ul { @apply list-disc pl-5 mb-3 space-y-1.5; }
+.prose-report ol { @apply list-decimal pl-5 mb-3 space-y-1.5; }
+.prose-report li > p { @apply mb-1; }
+.prose-report pre { @apply bg-black text-white rounded-md p-4 overflow-x-auto text-[13px] mb-4 font-mono; }
+.prose-report code { @apply bg-surface border border-line px-1.5 py-0.5 rounded text-[13px] font-mono break-words; }
+.prose-report pre code { @apply bg-transparent border-0 p-0; }
+.prose-report blockquote { @apply border-l-4 border-line pl-4 text-gray-700 my-3; }
+.prose-report hr { @apply border-line my-5; }
+.prose-report table { @apply w-full text-sm border-collapse mb-4; }
+.prose-report th { @apply bg-surface font-semibold text-left px-3 py-2 border border-line; }
+.prose-report td { @apply px-3 py-2 border border-line align-top; }
+.prose-report a { @apply text-brand font-semibold; }
+
+@keyframes slide-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.step-in { animation: slide-in .18s ease-out; }
+@media (prefers-reduced-motion: reduce) { .step-in { animation: none; } .animate-spin { animation: none; } }

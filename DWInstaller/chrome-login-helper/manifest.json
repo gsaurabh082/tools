@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "DW Manager Login Helper",
+  "version": "1.0.0",
+  "description": "Fill DW/DataLink login fields on the VM explicitly selected in the local DW Manager.",
+  "permissions": ["scripting"],
+  "optional_host_permissions": ["http://*/*", "https://*/*"],
+  "background": {"service_worker": "background.js"},
+  "content_scripts": [{"matches": ["http://127.0.0.1/*"], "js": ["bridge.js"], "run_at": "document_idle"}]
+}

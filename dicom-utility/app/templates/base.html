@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1d31"><meta name="description" content="Private local DICOM metadata search and review utility">
+  <title>Dicom Insight</title><link rel="stylesheet" href="/static/css/app.css"><link rel="stylesheet" href="/static/css/layout.css">
+</head><body>
+  <header><div class="header-inner"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">DI</span><span><strong>Dicom Insight</strong><small>LOCAL DICOM WORKSPACE</small></span></a><nav aria-label="Main navigation"><a href="/">Overview</a><a href="/search">Search</a><a href="/prepare">Prepare dataset</a><a href="/hierarchy">Studies</a><a href="/compare">Compare</a><a href="/tags">Tag catalog</a><a href="/settings">Settings</a></nav><a class="api-link" href="/api/docs" target="_blank" rel="noopener">API <span aria-hidden="true">↗</span></a></div></header>
+  <main>{% block content %}{% endblock %}</main>
+  <footer><span><b>Dicom Insight</b> · Local development utility · Not for diagnostic use</span><span>DICOM data stays on this computer unless you explicitly enable and invoke the Claude CLI integration.</span></footer>
+  <div id="toast" role="status"></div><script src="/static/js/app.js"></script>{% block scripts %}{% endblock %}
+</body></html>

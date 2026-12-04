@@ -7,6 +7,7 @@ interface OllamaChatResponse {
 }
 
 export class OllamaProvider implements LLMProvider {
+  readonly supportsTools = false;
   private baseUrl: string;
   private model: string;
 

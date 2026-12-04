@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>WinDock Setup Guide</title>
+    <title>WinColima Setup Guide</title>
     <style>
       :root { color-scheme: dark; --page:#09111f; --panel:#132137; --line:#263b58; --text:#edf5ff; --muted:#a9bad1; --cyan:#5ee7f2; --green:#76d978; --amber:#ffcf70; }
       * { box-sizing: border-box; } body { margin:0; color:var(--text); background:linear-gradient(135deg,#09111f,#0d192b 65%,#10243a); font:15px/1.55 "Segoe UI",system-ui,sans-serif; }
@@ -19,15 +19,15 @@
   </head>
   <body>
     <header>
-      <h1>WinDock setup guide</h1>
-      <p class="owner">Created and owned by Saurabh Gupta</p>
+      <h1>WinColima setup guide</h1>
+
       <p class="lead">Offline instructions for Docker, Compose, private registries, and Kubernetes on WSL2—without Docker Desktop.</p>
     </header>
     <main>
       <section class="wide">
         <h2>Start here</h2>
-        <ol><li>Install and open WinDock.</li><li>On its first launch, it checks WSL2, Docker CLI, kubectl, and Buildx and repairs missing prerequisites with Windows permission when required.</li><li>Wait for the dashboard badge to show <span class="ready">Engine ready</span>.</li></ol>
-        <p><strong>Which command should I use?</strong> Use <code>docker</code> for normal development: containers, images, Compose, Buildx, and existing CI scripts. Use <code>wincolima</code> only to manage the WinDock runtime itself: start/stop, resources, diagnostics, and embedded Kubernetes.</p>
+        <ol><li>Install and open WinColima.</li><li>On its first launch, it checks WSL2, Docker CLI, kubectl, and Buildx and repairs missing prerequisites with Windows permission when required.</li><li>Wait for the dashboard badge to show <span class="ready">Engine ready</span>.</li></ol>
+        <p><strong>Which command should I use?</strong> Use <code>docker</code> for normal development: containers, images, Compose, Buildx, and existing CI scripts. Use <code>wincolima</code> only to manage the WinColima runtime itself: start/stop, resources, diagnostics, and embedded Kubernetes.</p>
         <pre>docker context use wincolima<br>docker version<br>docker run --rm hello-world</pre>
       </section>
       <section>
@@ -38,25 +38,25 @@
       </section>
       <section>
         <h2>Compose projects</h2>
-        <p>Choose a Compose file in the <strong>Compose</strong> tab. WinDock remembers recent projects and can restart the project selected for auto-start.</p>
+        <p>Choose a Compose file in the <strong>Compose</strong> tab. WinColima remembers recent projects and can restart the project selected for auto-start.</p>
         <pre>docker compose up -d<br>docker compose ps<br>docker compose down</pre>
       </section>
       <section>
         <h2>Private registries</h2>
-        <p>Use the <strong>Registry</strong> tab for Docker Hub, Harbor, Nexus, or another OCI registry. Docker stores the credential in its credential manager. WinDock keeps only the registry and username so you do not need to re-enter a token for normal pulls and builds.</p>
+        <p>Use the <strong>Registry</strong> tab for Docker Hub, Harbor, Nexus, or another OCI registry. Docker stores the credential in its credential manager. WinColima keeps only the registry and username so you do not need to re-enter a token for normal pulls and builds.</p>
         <pre>docker pull registry.example.com/team/app:tag<br>docker buildx build --load -t sample:local .</pre>
       </section>
       <section>
         <h2>Kubernetes</h2>
-        <p>Enable embedded Kubernetes from the <strong>Kubernetes</strong> tab. WinDock runs k3s in its managed WSL distribution.</p>
+        <p>Enable embedded Kubernetes from the <strong>Kubernetes</strong> tab. WinColima runs k3s in its managed WSL distribution.</p>
         <pre>wincolima kubernetes status<br>wincolima kubernetes kubectl get nodes<br>wincolima kubernetes kubectl get pods -A</pre>
       </section>
       <section class="wide">
         <h2>Recovery and diagnostics</h2>
-        <ul><li>For a source checkout, double-click <code>launch-wincolima.bat</code>.</li><li>For a packaged installation, close and reopen WinDock; its embedded bootstrapper repairs the runtime when possible.</li><li>Run <code>wincolima status</code> to check Docker and Kubernetes.</li><li>Read <code>%LOCALAPPDATA%\WinColima\desktop.log</code> if recovery needs attention.</li></ul>
+        <ul><li>For a source checkout, double-click <code>launch-wincolima.bat</code>.</li><li>For a packaged installation, close and reopen WinColima; its embedded bootstrapper repairs the runtime when possible.</li><li>Run <code>wincolima status</code> to check Docker and Kubernetes.</li><li>Read <code>%LOCALAPPDATA%\WinColima\desktop.log</code> if recovery needs attention.</li></ul>
         <p class="note"><strong>Safety:</strong> <code>wincolima delete --purge</code> removes containers, images, and volumes from the managed distribution. Use it only when that data can be discarded.</p>
       </section>
     </main>
-    <footer>© 2026 Saurabh Gupta · WinDock is created and owned by Saurabh Gupta · Offline guide based on the WinDock README. No GitHub connection is required.</footer>
+    <footer>© Saurabh 2026 · WinColima offline setup guide</footer>
   </body>
 </html>

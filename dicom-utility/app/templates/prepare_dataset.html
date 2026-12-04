@@ -1,0 +1,33 @@
+{% extends "base.html" %}{% block content %}
+<section class="hero"><div><span class="hero-kicker">Curate a local copy</span><h1>Prepare a dataset</h1><p>Filter your indexed DICOM files by metadata and copy the matching instances into a new folder. The source files stay unchanged.</p></div><a class="button secondary" href="/search">Back to search</a></section>
+
+<form id="dataset-form" class="dataset-form">
+  <section class="dataset-panel">
+    <div class="section-heading"><div><span class="eyebrow">Step 1</span><h2>Choose what to include</h2></div><span class="filter-rule">All conditions are combined with AND</span></div>
+    <label class="dataset-label">Search query <span class="hint">Optional. Examples: <code>modality:CT</code>, <code>StudyDescription contains abdomen</code></span><input id="dataset-query" placeholder="Search metadata or enter a query" autocomplete="off"></label>
+    <div class="form-grid dataset-form-grid">
+      <label>Modality<input id="dataset-modality" placeholder="CT, MR, US…"></label>
+      <label>Study date from<input id="dataset-date-from" type="date"></label>
+      <label>Study date to<input id="dataset-date-to" type="date"></label>
+    </div>
+    <div class="dataset-tags-heading"><div><h3>Tag conditions</h3><p class="hint">Every condition must match. Use the tag keyword or number, such as <code>CTDIvol</code> or <code>0018,9345</code>.</p></div><button id="add-dataset-tag" type="button" class="secondary">＋ Add tag</button></div>
+    <datalist id="dataset-tag-suggestions"></datalist>
+    <div id="dataset-tag-conditions" class="dataset-tag-conditions"></div>
+  </section>
+
+  <section class="dataset-panel">
+    <div class="section-heading"><div><span class="eyebrow">Step 2</span><h2>Choose the new folder</h2></div></div>
+    <label class="dataset-label">Existing parent folder<div class="path-picker"><input id="output-parent" placeholder="Choose a folder on this computer"><button id="browse-output" type="button" class="secondary">Browse…</button></div></label>
+    <label class="dataset-label">New folder name<input id="output-name" maxlength="120" placeholder="e.g. CT-dose-review-2026" required></label>
+    <p class="hint">The new folder must not already exist and must be outside the indexed DICOM root. Folder structure and file timestamps are preserved.</p>
+    <p class="notice">This creates a byte-for-byte copy of matching files. Filtering does not anonymize, redact, or edit DICOM metadata.</p>
+  </section>
+
+  <section class="dataset-review" aria-live="polite">
+    <div class="section-heading"><div><span class="eyebrow">Step 3</span><h2>Preview and create</h2></div><span id="dataset-match-count" class="match-count">Preview required</span></div>
+    <p id="dataset-message" class="hint">Preview the filters before copying. Only valid, indexed DICOM files with verified source hashes can be copied.</p>
+    <div id="dataset-examples" class="dataset-examples"></div>
+    <div class="dataset-actions"><button id="preview-dataset" type="button" class="secondary">Preview matches</button><button id="create-dataset" type="submit" disabled>Create copy</button></div>
+  </section>
+</form>
+{% endblock %}{% block scripts %}<script src="/static/js/prepare_dataset.js"></script>{% endblock %}

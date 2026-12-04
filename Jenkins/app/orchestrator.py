@@ -1,12 +1,13 @@
 from __future__ import annotations
 
 import asyncio
+import random
 import time
 from typing import Any
 
 from .config import Settings
 from .gitlab_client import GitLabClient
-from .jenkins_client import JenkinsClient
+from .jenkins_client import JenkinsClient, JenkinsError
 from .store import JsonListStore, new_id, now_iso
 
 ACTIVE_RUN_STATUSES = {"running", "paused_failed", "paused_for_merge"}
@@ -46,12 +47,14 @@ def _new_step_state(step: dict[str, Any]) -> dict[str, Any]:
         "max_retries": step.get("max_retries"),
         "retry_enabled": step.get("retry_enabled", True),
         "retry_delay_seconds": step.get("retry_delay_seconds"),
-        "wait_for_existing_build": bool(step.get("wait_for_existing_build")),
+        "wait_for_existing_build": True,
         "verify_commit_before_merge": step.get("verify_commit_before_merge", True),
         "wait_for_target_branch_update": step.get("wait_for_target_branch_update", True),
         "queue_url": None,
+        "resume_queue": False,
         "build_number": None,
         "build_url": None,
+        "resume_build": False,
         "result": None,
         "git_branch": None,
         "git_commit": None,
@@ -63,13 +66,16 @@ def _new_step_state(step: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def _new_run_state(chain: dict[str, Any], auto_merge_confirmed: bool) -> dict[str, Any]:
+def _new_run_state(
+    chain: dict[str, Any], auto_merge_confirmed: bool, force_new_build: bool = False
+) -> dict[str, Any]:
     return {
         "id": new_id(),
         "chain_id": chain["id"],
         "chain_name": chain["name"],
         "status": "running",
         "auto_merge_confirmed": auto_merge_confirmed,
+        "force_new_build": force_new_build,
         "current_step_index": 0,
         "started_at": now_iso(),
         "finished_at": None,
@@ -102,6 +108,7 @@ class Orchestrator:
         self._runs_store = runs_store
         self.runs: dict[str, dict[str, Any]] = {}
         self._tasks: dict[str, asyncio.Task] = {}
+        self._start_lock = asyncio.Lock()
 
     def reconfigure(self, settings: Settings) -> None:
         self.settings = settings
@@ -120,14 +127,22 @@ class Orchestrator:
                 _log(run["steps"][run["current_step_index"]], "Dashboard restarted - resuming this run.")
                 self._tasks[run["id"]] = asyncio.create_task(self._drive(run["id"]))
 
-    async def start_run(self, chain: dict[str, Any], auto_merge_confirmed: bool) -> dict[str, Any]:
+    async def start_run(
+        self, chain: dict[str, Any], auto_merge_confirmed: bool, *, force_new_build: bool = False
+    ) -> dict[str, Any]:
         if not chain.get("steps"):
             raise OrchestratorError("This chain has no steps to run.")
-        run = _new_run_state(chain, auto_merge_confirmed)
-        self.runs[run["id"]] = run
-        await self._persist(run)
-        self._tasks[run["id"]] = asyncio.create_task(self._drive(run["id"]))
-        return run
+        async with self._start_lock:
+            if any(
+                run.get("chain_id") == chain.get("id") and run.get("status") == "running"
+                for run in self.runs.values()
+            ):
+                raise OrchestratorError("This chain already has a run in progress.")
+            run = _new_run_state(chain, auto_merge_confirmed, force_new_build)
+            self.runs[run["id"]] = run
+            await self._persist(run)
+            self._tasks[run["id"]] = asyncio.create_task(self._drive(run["id"]))
+            return run
 
     async def retrigger(self, run_id: str) -> dict[str, Any]:
         run = self._require_run(run_id)
@@ -255,19 +270,46 @@ class Orchestrator:
             else self.settings.jenkins_retry_delay_seconds
         )
 
-        # Resume support: this process may have restarted while this step's
-        # Jenkins queue item / build was in flight. Reconnect to whatever was
-        # already captured instead of triggering a duplicate build.
+        async def backoff(retry_index: int) -> None:
+            # Small jitter prevents several chains from polling Jenkins in lockstep.
+            delay = min(retry_delay * (2 ** retry_index), 3600)
+            await asyncio.sleep(delay + random.uniform(0, min(5, delay * 0.2)))
+
+        def retryable_poll_error(exc: Exception) -> bool:
+            if isinstance(exc, JenkinsError):
+                return exc.status_code in {408, 425, 429} or exc.status_code >= 500
+            return False
+
+        # A persisted queue/build reference is always resumed in place. This is
+        # also used after transient polling failures so a retry never starts a
+        # second build while the first may still be running.
         build: dict[str, Any] | None = None
-        if step["status"] == "running" and step.get("build_url"):
+        resume_build = bool(step.get("resume_build")) or (
+            step.get("status") == "running" and bool(step.get("build_url"))
+        )
+        resume_queue = bool(step.get("resume_queue")) or (
+            step.get("status") == "queued" and bool(step.get("queue_url"))
+        )
+        if resume_build and step.get("build_url"):
             build = {"number": step.get("build_number"), "url": step["build_url"]}
             _log(step, f"Reconnecting to build #{build['number']} after a restart.")
-        elif step["status"] == "queued" and step.get("queue_url"):
+        elif resume_queue and step.get("queue_url"):
             _log(step, "Reconnecting to a queued build after a restart.")
-            try:
-                build = await self._await_queue(step["queue_url"])
-            except OrchestratorError:
-                build = None  # the queue item aged out - fall through and retrigger
+            for poll_retry in range(4):
+                try:
+                    build = await self._await_queue(step["queue_url"])
+                    break
+                except Exception as exc:  # noqa: BLE001 - a GET can be safely retried
+                    if not retryable_poll_error(exc) or poll_retry == 3:
+                        step["status"] = "failed"
+                        step["resume_queue"] = True
+                        step["error"] = f"Could not reconnect to the Jenkins queue item: {exc}"
+                        _log(step, step["error"])
+                        await self._persist(run)
+                        return "failed"
+                    _log(step, f"Temporary queue polling error; retrying the same queue item ({poll_retry + 1}/3): {exc}")
+                    await backoff(poll_retry)
+            step["resume_queue"] = True
 
         while True:
             if build is None:
@@ -277,33 +319,71 @@ class Orchestrator:
                 step["started_at"] = now_iso()
                 await self._persist(run)
                 try:
-                    if step.get("wait_for_existing_build"):
-                        _log(step, "Checking whether this job already has a build running.")
+                    if not run.get("force_new_build", False):
+                        _log(step, "Checking this Jenkins job for a running build to reuse.")
                         build = await self.jenkins.running_build(step["jenkins_job_url"])
                         if build:
                             _log(step, f"Found build #{build['number']} already running - reusing it instead of triggering a new one.")
-                    if build is None:
-                        _log(step, "Triggering a new Jenkins build.")
-                        queue_url = await self.jenkins.trigger_build(step["jenkins_job_url"], step.get("build_params"))
-                        step["queue_url"] = queue_url
-                        _log(step, f"Build queued: {queue_url}")
-                        await self._persist(run)
-                        build = await self._await_queue(queue_url)
-                        if build:
-                            _log(step, f"Build #{build['number']} started: {build['url']}")
+                    else:
+                        _log(step, "Starting a fresh build as requested for this run.")
                 except Exception as exc:  # noqa: BLE001 - surfaced to the UI, not swallowed
                     step["error"] = str(exc)
-                    _log(step, f"Error triggering/queuing the build: {exc}")
+                    step["status"] = "failed"
+                    _log(step, f"Could not safely check for a matching build: {exc}")
+                    await self._persist(run)
+                    return "failed"
+
+                if build is None:
+                    _log(step, "Triggering a new Jenkins build.")
+                    try:
+                        queue_url = await self.jenkins.trigger_build(step["jenkins_job_url"], step.get("build_params"))
+                    except Exception as exc:  # noqa: BLE001 - POST outcome can be ambiguous
+                        step["status"] = "failed"
+                        if isinstance(exc, JenkinsError) and exc.status_code in {401, 403}:
+                            step["error"] = (
+                                f"Jenkins rejected the login: {exc}. Enter your Jenkins username and API token "
+                                "in Settings, then retrigger this step."
+                            )
+                        elif isinstance(exc, JenkinsError) and exc.status_code in {400, 404}:
+                            step["error"] = f"Jenkins rejected this job request: {exc}"
+                        else:
+                            step["error"] = f"Jenkins did not confirm the trigger: {exc}. Check Jenkins before retriggering."
+                        _log(step, step["error"])
+                        await self._persist(run)
+                        return "failed"
+                    step["queue_url"] = queue_url
+                    step["resume_queue"] = True
+                    _log(step, f"Build queued: {queue_url}")
+                    await self._persist(run)
+                    for poll_retry in range(4):
+                        try:
+                            build = await self._await_queue(queue_url)
+                            break
+                        except Exception as exc:  # noqa: BLE001 - retry only this safe GET
+                            if not retryable_poll_error(exc) or poll_retry == 3:
+                                step["status"] = "failed"
+                                step["resume_queue"] = True
+                                step["error"] = f"Could not confirm the queued build: {exc}"
+                                _log(step, step["error"])
+                                await self._persist(run)
+                                return "failed"
+                            _log(step, f"Temporary queue polling error; retrying the same queue item ({poll_retry + 1}/3): {exc}")
+                            await backoff(poll_retry)
+                    if build:
+                        _log(step, f"Build #{build['number']} started: {build['url']}")
+                        step["resume_queue"] = False
 
             if build is None:
                 step["error"] = step["error"] or "Build was cancelled while queued in Jenkins."
                 step["status"] = "failed"
+                step["resume_queue"] = False
+                step["queue_url"] = None
                 if not step["error"].startswith("Error"):
                     _log(step, step["error"])
                 await self._persist(run)
                 if step["attempt"] <= max_retries:
                     _log(step, f"Retrying in {retry_delay}s (attempt {step['attempt'] + 1} of {max_retries + 1}).")
-                    await asyncio.sleep(retry_delay)
+                    await backoff(step["attempt"] - 1)
                     continue
                 _log(step, "Giving up - no more retries.")
                 return "failed"
@@ -311,23 +391,27 @@ class Orchestrator:
             step["build_number"] = build["number"]
             step["build_url"] = build["url"]
             step["status"] = "running"
+            step["resume_queue"] = False
+            step["resume_build"] = True
             await self._persist(run)
-            try:
-                result = await self._await_result(build["url"])
-            except Exception as exc:  # noqa: BLE001
-                step["error"] = str(exc)
-                step["status"] = "failed"
-                _log(step, f"Error while polling build #{build['number']}: {exc}")
-                build = None
-                await self._persist(run)
-                if step["attempt"] <= max_retries:
-                    _log(step, f"Retrying in {retry_delay}s (attempt {step['attempt'] + 1} of {max_retries + 1}).")
-                    await asyncio.sleep(retry_delay)
-                    continue
-                _log(step, "Giving up - no more retries.")
-                return "failed"
+            result = None
+            for poll_retry in range(4):
+                try:
+                    result = await self._await_result(build["url"])
+                    break
+                except Exception as exc:  # noqa: BLE001 - polling is safe to retry
+                    if not retryable_poll_error(exc) or poll_retry == 3:
+                        step["error"] = f"Could not confirm build #{build['number']} result: {exc}"
+                        step["status"] = "failed"
+                        step["resume_build"] = True
+                        _log(step, f"{step['error']} Check the saved build before starting another one.")
+                        await self._persist(run)
+                        return "failed"
+                    _log(step, f"Temporary build polling error; checking build #{build['number']} again ({poll_retry + 1}/3): {exc}")
+                    await backoff(poll_retry)
 
             step["result"] = result
+            step["resume_build"] = False
             if result == "SUCCESS":
                 step["status"] = "success"
                 step["finished_at"] = now_iso()
@@ -350,7 +434,7 @@ class Orchestrator:
             await self._persist(run)
             if step["attempt"] <= max_retries:
                 _log(step, f"Retrying in {retry_delay}s (attempt {step['attempt'] + 1} of {max_retries + 1}).")
-                await asyncio.sleep(retry_delay)
+                await backoff(step["attempt"] - 1)
                 continue
             _log(step, "Giving up - no more retries.")
             return "failed"

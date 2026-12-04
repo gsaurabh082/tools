@@ -175,6 +175,45 @@ func TestManualWindowsToWSLPath(t *testing.T) {
 	}
 }
 
+func TestDaemonRestartErrorsAreRetryableForCompose(t *testing.T) {
+	for _, message := range []string{
+		"rpc error: code = Canceled desc = grpc: the client connection is closing: context canceled",
+		"daemon is restarting",
+	} {
+		if !daemonRestartRetry.MatchString(message) {
+			t.Fatalf("expected daemon-restart retry match for %q", message)
+		}
+	}
+	if daemonRestartRetry.MatchString("invalid volume specification") {
+		t.Fatal("ordinary Compose validation errors must not be retried")
+	}
+}
+
+func TestTranslateWindowsBindVolume(t *testing.T) {
+	var requested string
+	translated, err := translateWindowsBindVolume(`C:\projects\api:/srv/api:ro`, func(host string) (string, error) {
+		requested = host
+		return `/mnt/c/projects/api`, nil
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if requested != `C:\projects\api` {
+		t.Fatalf("translated unexpected host path %q", requested)
+	}
+	if translated != `/mnt/c/projects/api:/srv/api:ro` {
+		t.Fatalf("got %q", translated)
+	}
+
+	named, err := translateWindowsBindVolume(`app-data:/var/lib/app`, func(string) (string, error) {
+		t.Fatal("named volume should not be translated")
+		return "", nil
+	})
+	if err != nil || named != `app-data:/var/lib/app` {
+		t.Fatalf("named volume = %q, %v", named, err)
+	}
+}
+
 func TestValidateComposeBindMountFilesRejectsMissingOrDirectoryFileMount(t *testing.T) {
 	root := t.TempDir()
 	missing := testComposeVolumeDocument(`./missing.ini:/app/config.ini`)

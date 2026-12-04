@@ -1,0 +1,309 @@
+{
+  "done": true,
+  "grand_total_gb": 509.084,
+  "per_repo_gb": {
+    "built-artifacts-release": 353.184,
+    "built-artifacts-snapshot": 155.222,
+    "dictionaries-release": 0.294,
+    "dictionaries-snapshot": 0.384
+  },
+  "projects": [
+    {
+      "project": "DoseWatch-Deliverables",
+      "size_gb": 170.717,
+      "components": 231
+    },
+    {
+      "project": "dosewatch-all",
+      "size_gb": 98.812,
+      "components": 2856
+    },
+    {
+      "project": "(unattributed)",
+      "size_gb": 94.44,
+      "components": 2940
+    },
+    {
+      "project": "AMBIGUOUS:Dictionaries|dosewatch-all|wildfly-integration-server",
+      "size_gb": 84.258,
+      "components": 1208
+    },
+    {
+      "project": "AMBIGUOUS:devstation2|dicom-listener|dosewatch-all",
+      "size_gb": 20.212,
+      "components": 1598
+    },
+    {
+      "project": "dicom-listener",
+      "size_gb": 14.685,
+      "components": 36
+    },
+    {
+      "project": "wildfly-integration-server",
+      "size_gb": 12.493,
+      "components": 55
+    },
+    {
+      "project": "AMBIGUOUS:DoseWatch-Deliverables|dictionaries-exporter",
+      "size_gb": 6.658,
+      "components": 23
+    },
+    {
+      "project": "devstation2",
+      "size_gb": 5.289,
+      "components": 34
+    },
+    {
+      "project": "InstallerCommons",
+      "size_gb": 0.698,
+      "components": 40
+    },
+    {
+      "project": "Dictionaries-Installer",
+      "size_gb": 0.55,
+      "components": 19
+    },
+    {
+      "project": "dictionaries-exporter",
+      "size_gb": 0.144,
+      "components": 6
+    },
+    {
+      "project": "Dictionaries",
+      "size_gb": 0.128,
+      "components": 22
+    }
+  ],
+  "unattributed_by_groupId": [
+    {
+      "groupId": "com.gehc.dwetl",
+      "size_gb": 32.275,
+      "components": 391
+    },
+    {
+      "groupId": "com.gehc.gibs.monitoring",
+      "size_gb": 11.019,
+      "components": 209
+    },
+    {
+      "groupId": "com.gehc.installerscs",
+      "size_gb": 8.862,
+      "components": 27
+    },
+    {
+      "groupId": "com.gehc.gibs.dwib",
+      "size_gb": 8.653,
+      "components": 258
+    },
+    {
+      "groupId": "com.gehc.dwetl.job",
+      "size_gb": 7.023,
+      "components": 119
+    },
+    {
+      "groupId": "com.gehc.testing",
+      "size_gb": 4.58,
+      "components": 30
+    },
+    {
+      "groupId": "com.ge.health.services",
+      "size_gb": 3.462,
+      "components": 69
+    },
+    {
+      "groupId": "com.gehc.dbutils",
+      "size_gb": 3.424,
+      "components": 154
+    },
+    {
+      "groupId": "com.gehc.gibs.scs",
+      "size_gb": 2.19,
+      "components": 18
+    },
+    {
+      "groupId": "com.gehc.gibs.proxy",
+      "size_gb": 2.069,
+      "components": 66
+    },
+    {
+      "groupId": "com.gehc.gibs.piper",
+      "size_gb": 1.681,
+      "components": 50
+    },
+    {
+      "groupId": "com.gehc.datahub.api",
+      "size_gb": 1.278,
+      "components": 130
+    },
+    {
+      "groupId": "org.dcm4che",
+      "size_gb": 1.146,
+      "components": 425
+    },
+    {
+      "groupId": "com.gehc.monitoring",
+      "size_gb": 0.854,
+      "components": 34
+    },
+    {
+      "groupId": "com.gehc.installermonitoring",
+      "size_gb": 0.833,
+      "components": 10
+    },
+    {
+      "groupId": "com.gehc.iiconfig",
+      "size_gb": 0.788,
+      "components": 25
+    },
+    {
+      "groupId": "com.gehc.dwib",
+      "size_gb": 0.684,
+      "components": 14
+    },
+    {
+      "groupId": "com.gehc.services.objectiveiq.installer",
+      "size_gb": 0.589,
+      "components": 3
+    },
+    {
+      "groupId": "com.gehc.gibs.daq",
+      "size_gb": 0.543,
+      "components": 35
+    },
+    {
+      "groupId": "com.ge.dosewatch.maintenance.tool",
+      "size_gb": 0.474,
+      "components": 11
+    },
+    {
+      "groupId": "com.ge.observability",
+      "size_gb": 0.435,
+      "components": 3
+    },
+    {
+      "groupId": "com.gehc.remoteagentinstaller",
+      "size_gb": 0.326,
+      "components": 6
+    },
+    {
+      "groupId": "com.ge.health.log4j.fix",
+      "size_gb": 0.184,
+      "components": 1
+    },
+    {
+      "groupId": "com.gehc.dosewatch",
+      "size_gb": 0.173,
+      "components": 2
+    },
+    {
+      "groupId": "ca.uhn.hapi.fhir",
+      "size_gb": 0.17,
+      "components": 131
+    },
+    {
+      "groupId": "com.gehc.installermonitoring.monitoring-install4j",
+      "size_gb": 0.164,
+      "components": 1
+    },
+    {
+      "groupId": "gehc",
+      "size_gb": 0.128,
+      "components": 16
+    },
+    {
+      "groupId": "com.gehc.services.gemedia.installer",
+      "size_gb": 0.124,
+      "components": 3
+    },
+    {
+      "groupId": "org.apache.activemq.artemis",
+      "size_gb": 0.105,
+      "components": 2
+    },
+    {
+      "groupId": "com.gehc.dwib.serialnumber",
+      "size_gb": 0.081,
+      "components": 4
+    },
+    {
+      "groupId": "org.openbao",
+      "size_gb": 0.075,
+      "components": 1
+    },
+    {
+      "groupId": "com.gehealthcare.dosewatch",
+      "size_gb": 0.017,
+      "components": 30
+    },
+    {
+      "groupId": "org.dcm4che.tool",
+      "size_gb": 0.008,
+      "components": 490
+    },
+    {
+      "groupId": "microsoft.service.wrapper",
+      "size_gb": 0.008,
+      "components": 1
+    },
+    {
+      "groupId": "com.wix",
+      "size_gb": 0.006,
+      "components": 2
+    },
+    {
+      "groupId": "com.gehc.gibs.commons",
+      "size_gb": 0.004,
+      "components": 121
+    },
+    {
+      "groupId": "com.gehc",
+      "size_gb": 0.003,
+      "components": 2
+    },
+    {
+      "groupId": "com.ge.health.services.dosevault",
+      "size_gb": 0.003,
+      "components": 9
+    },
+    {
+      "groupId": "com.gehc.gibs.jsonschema2pojoextended",
+      "size_gb": 0.0,
+      "components": 3
+    },
+    {
+      "groupId": "org.apache.activemq",
+      "size_gb": 0.0,
+      "components": 1
+    },
+    {
+      "groupId": "org.dcm4che.tool.ihe",
+      "size_gb": 0.0,
+      "components": 22
+    },
+    {
+      "groupId": "com.gehc.gibs.sng",
+      "size_gb": 0.0,
+      "components": 4
+    },
+    {
+      "groupId": "com.gehc.gibs",
+      "size_gb": 0.0,
+      "components": 1
+    },
+    {
+      "groupId": "com.gehc.ansiblewrapper",
+      "size_gb": 0.0,
+      "components": 2
+    },
+    {
+      "groupId": "com.gehc.gibs.serial-number-generator",
+      "size_gb": 0.0,
+      "components": 2
+    },
+    {
+      "groupId": "com.gehc.gibs.scs.dosewatch.commons",
+      "size_gb": 0.0,
+      "components": 2
+    }
+  ]
+}

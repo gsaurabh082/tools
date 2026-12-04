@@ -201,6 +201,20 @@ class BulkCreateRequest(BaseModel):
     stories: list[BulkStoryRow] = Field(default_factory=list, max_length=300)
 
 
+class StoryCreateRequest(BaseModel):
+    base_url: str = Field(min_length=8, max_length=500)
+    api_mode: Literal["auto", "cloud", "server"] = "auto"
+    auth_type: Literal["auto", "bearer", "basic"] = "auto"
+    username: str = Field(default="", max_length=300)
+    token: SecretStr | None = None
+    save_token: bool = True
+    project_key: str = Field(min_length=1, max_length=30)
+    summary: str = Field(min_length=1, max_length=500)
+    description: str = Field(min_length=1, max_length=8000)
+    assignee: str = Field(min_length=1, max_length=200)
+    fix_version: str = Field(min_length=1, max_length=200)
+
+
 class AssignmentRequest(BaseModel):
     base_url: str = Field(min_length=8, max_length=500)
     api_mode: Literal["auto", "cloud", "server"] = "auto"
@@ -481,6 +495,77 @@ def _resolve_assignee_field(client: JiraClient, person: str) -> tuple[dict[str, 
     return None, f"No confident Jira user match for '{person}'; created unassigned."
 
 
+def _build_story_issue_payload(
+    client: JiraClient,
+    project_key: str,
+    summary: str,
+    description: str,
+    assignee: str,
+    fix_version: str,
+) -> dict[str, Any]:
+    """Resolve the requested Jira identities and build a single Story payload."""
+    assignee_field, assignee_note = _resolve_assignee_field(client, assignee)
+    if not assignee_field:
+        raise ReportError(assignee_note or f"Could not resolve Jira assignee '{assignee}'.")
+
+    api = f"/rest/api/{client.api_version}"
+    current_user = client.request("GET", f"{api}/myself")
+    user_key = "accountId" if client.mode == "cloud" else "name"
+    reporter_id = str(current_user.get(user_key, "")).strip()
+    if not reporter_id and client.mode != "cloud":
+        reporter_id = str(current_user.get("key", "")).strip()
+    if not reporter_id:
+        raise ReportError("Jira did not return the current user's reporter ID.")
+
+    version_path = f"{api}/project/{quote(project_key, safe='')}/versions"
+    versions = client.request("GET", version_path)
+    matching_versions = [
+        version for version in versions if str(version.get("name", "")).strip().casefold()
+        == fix_version.strip().casefold()
+    ] if isinstance(versions, list) else []
+    if len(matching_versions) != 1:
+        raise ReportError(
+            f"Expected one fix version named '{fix_version}' in project {project_key}; "
+            f"found {len(matching_versions)}."
+        )
+    version_id = str(matching_versions[0].get("id", "")).strip()
+    if not version_id:
+        raise ReportError(f"Jira did not return an ID for fix version '{fix_version}'.")
+
+    fields: dict[str, Any] = {
+        "project": {"key": project_key},
+        "summary": summary.strip(),
+        "description": (
+            text_to_adf(description.strip()) if client.api_version == 3 else description.strip()
+        ),
+        "issuetype": {"name": "Story"},
+        "assignee": assignee_field,
+        "reporter": {user_key: reporter_id},
+        "fixVersions": [{"id": version_id}],
+    }
+    return {"fields": fields}
+
+
+def _create_story_issue(
+    client: JiraClient,
+    project_key: str,
+    summary: str,
+    description: str,
+    assignee: str,
+    fix_version: str,
+) -> str:
+    payload = _build_story_issue_payload(
+        client, project_key, summary, description, assignee, fix_version
+    )
+    response = client.request(
+        "POST", f"/rest/api/{client.api_version}/issue", payload
+    )
+    issue_key = str(response.get("key", "")) if isinstance(response, dict) else ""
+    if not issue_key:
+        raise JiraError("Jira did not return an issue key after creating the story.")
+    return issue_key
+
+
 def _resolve_epic_field_id(resolver: FieldResolver, epic_candidates: list[str]) -> str | None:
     """Prefer a dedicated custom field ('Epic Link', 'Parent Link', ...) —
     that's what classic/company-managed projects use to link a story to an
@@ -681,6 +766,14 @@ async def assignments_page() -> FileResponse:
 async def bulk_create_page() -> FileResponse:
     return FileResponse(
         STATIC_DIR / "bulk_create.html",
+        headers={"Cache-Control": "no-store"},
+    )
+
+
+@app.get("/create-story", include_in_schema=False)
+async def create_story_page() -> FileResponse:
+    return FileResponse(
+        STATIC_DIR / "create_story.html",
         headers={"Cache-Control": "no-store"},
     )
 
@@ -1542,4 +1635,70 @@ async def bulk_create_issues(request: BulkCreateRequest, http_request: Request) 
         "created_count": created_count,
         "failed_count": len(results) - created_count,
         "credential_saved": bool(credential_save_succeeded or saved_matches),
+    }
+
+
+@app.post("/api/create-story")
+async def create_story(request: StoryCreateRequest, http_request: Request) -> dict:
+    if http_request.headers.get("X-Jira-Friday-Action") != "create-story":
+        raise HTTPException(status_code=400, detail="Creation confirmation header is missing.")
+
+    requested_base_url = normalize_jira_base_url(request.base_url)
+    provided_token = request.token.get_secret_value().strip() if request.token else ""
+    saved = load_credentials()
+    saved_matches = bool(
+        saved and normalize_jira_base_url(saved.get("base_url", "")) == requested_base_url
+    )
+    token = provided_token or (saved.get("token", "") if saved_matches else "")
+    if not token:
+        message = "Enter a Jira API token or PAT."
+        if saved and not saved_matches:
+            message = "The saved token belongs to another Jira URL. Enter the token for this Jira site."
+        raise HTTPException(status_code=422, detail=message)
+
+    local_config = copy.deepcopy(CONFIG)
+    local_config["base_url"] = requested_base_url
+    local_config["api_mode"] = request.api_mode
+    local_config.setdefault("auth", {})["type"] = request.auth_type
+    username = request.username.strip() or (
+        saved.get("username", "") if saved_matches and saved else ""
+    )
+    credentials = {"username": username, "token": token}
+
+    if request.save_token and provided_token:
+        try:
+            save_credentials({
+                "base_url": requested_base_url,
+                "username": username,
+                "auth_type": request.auth_type,
+                "token": provided_token,
+            })
+        except (OSError, RuntimeError) as exc:
+            logger.warning("Credential saving failed: %s", exc)
+
+    try:
+        client = await run_in_threadpool(JiraClient, local_config, credentials)
+        issue_key = await run_in_threadpool(
+            _create_story_issue,
+            client,
+            request.project_key.strip().upper(),
+            request.summary,
+            request.description,
+            request.assignee,
+            request.fix_version,
+        )
+    except (ReportError, JiraError) as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except Exception as exc:  # noqa: BLE001 - keep internal traces out of the UI
+        logger.exception("Unexpected story creation failure")
+        raise HTTPException(
+            status_code=500,
+            detail="Story creation failed. Check the server window for details.",
+        ) from exc
+
+    return {
+        "issue_key": issue_key,
+        "issue_url": f"{client.base_url}/browse/{issue_key}",
+        "project_key": request.project_key.strip().upper(),
+        "reporter": "current Jira user",
     }

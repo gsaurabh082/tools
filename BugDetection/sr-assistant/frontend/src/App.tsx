@@ -1,35 +1,37 @@
 import { useState } from 'react';
-import Header from './components/Header';
+import Header, { View } from './components/Header';
 import SRInputPanel from './components/SRInputPanel';
 import AnalysisReport from './components/AnalysisReport';
+import HistoryPanel from './components/HistoryPanel';
 import SettingsPanel from './components/SettingsPanel';
 import { AnalyzeResponse } from './types';
 
-type View = 'input' | 'report' | 'settings';
-
 export default function App() {
-  const [view, setView] = useState<View>('input');
+  const [view, setView] = useState<View>('investigate');
   const [analysis, setAnalysis] = useState<AnalyzeResponse | null>(null);
 
-  function handleAnalysisComplete(result: AnalyzeResponse) {
+  function open(result: AnalyzeResponse) {
     setAnalysis(result);
     setView('report');
+    window.scrollTo({ top: 0 });
   }
 
   return (
     <div className="min-h-screen flex flex-col">
-      <Header view={view} onNavigate={(v) => setView(v as View)} hasReport={analysis !== null} />
+      <Header view={view} onNavigate={setView} hasReport={analysis !== null} />
 
-      <main className="flex-1 container mx-auto px-4 py-6 max-w-6xl">
-        {view === 'input'    && <SRInputPanel onComplete={handleAnalysisComplete} />}
-        {view === 'report'   && analysis && (
-          <AnalysisReport analysis={analysis} onNewAnalysis={() => setView('input')} />
+      <main className="flex-1 mx-auto w-full max-w-5xl px-5 py-8">
+        {/* Keep the form mounted so a half-filled ticket survives a trip to History or Settings. */}
+        <div hidden={view !== 'investigate'}><SRInputPanel onComplete={open} /></div>
+        {view === 'report' && analysis && (
+          <AnalysisReport analysis={analysis} onNewAnalysis={() => setView('investigate')} />
         )}
+        {view === 'history' && <HistoryPanel onOpen={open} />}
         {view === 'settings' && <SettingsPanel />}
       </main>
 
-      <footer className="text-center text-xs text-gray-400 py-4 border-t border-gray-100">
-        DoseWatch SR-to-Fix Engineering Assistant
+      <footer className="border-t border-line py-4 text-center text-xs text-gray-600">
+        Read-only against your code and Jira. Nothing is posted to a ticket unless you confirm.
       </footer>
     </div>
   );

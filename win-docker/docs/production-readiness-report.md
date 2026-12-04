@@ -1,7 +1,6 @@
 # WinColima production-readiness assessment
 
-Assessment date: 2026-08-01  
-Product owner: Saurabh  
+Assessment date: 2026-08-01
 Assessor role: Principal QA / Security / Windows platform review
 
 ## Executive decision

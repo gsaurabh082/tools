@@ -2,6 +2,7 @@ package api
 
 import (
 	"bufio"
+	"bytes"
 	"context"
 	"crypto/subtle"
 	"encoding/json"
@@ -14,6 +15,8 @@ import (
 	pathpkg "path"
 	"path/filepath"
 	"regexp"
+	"runtime"
+	"strconv"
 	"strings"
 	"time"
 
@@ -310,8 +313,12 @@ var (
 	safePort          = regexp.MustCompile(`^((\d{1,3}(\.\d{1,3}){3}):)?(\d{1,5}:)?\d{1,5}(/(tcp|udp|sctp))?$`)
 	safeEnv           = regexp.MustCompile(`^[A-Za-z_][A-Za-z0-9_]*=.*$`)
 	// Named-pipe relay errors that warrant a single transparent retry.
-	pipeRetry         = regexp.MustCompile(`(?i)pipe has been ended|error during connect|npipe`)
-	streamedActions   = map[string]bool{"up": true, "down": true, "pull": true, "restart": true}
+	pipeRetry = regexp.MustCompile(`(?i)pipe has been ended|error during connect|npipe`)
+	// Docker emits this while dockerd is being gracefully restarted (for
+	// example immediately after a WSL runtime repair). Compose Up/Down/Pull is
+	// declarative and safe to retry once after that short restart window.
+	daemonRestartRetry = regexp.MustCompile(`(?i)grpc:.*client connection is closing|grpc:.*context canceled|daemon (?:is )?restarting|context canceled`)
+	streamedActions    = map[string]bool{"up": true, "down": true, "pull": true, "restart": true, "stop": true}
 	// Daemon-level collisions from a previous run's containers that were never
 	// (or not yet) recognized as this project's own - either a reused fixed
 	// container_name, or a still-bound host port from a container that never
@@ -394,12 +401,14 @@ func (c Controller) composeAction(w http.ResponseWriter, r *http.Request) {
 		}
 	case "restart":
 		args = []string{"restart"}
+	case "stop":
+		args = []string{"stop"}
 	case "pull":
 		args = []string{"pull"}
 	case "logs":
 		args = []string{"logs", "--tail", "500"}
 	case "ps":
-		args = []string{"ps", "--all"}
+		args = []string{"ps", "--all", "--format", "json"}
 	default:
 		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "unknown Compose action"})
 		return
@@ -441,7 +450,7 @@ func (c Controller) composeStream(w http.ResponseWriter, r *http.Request, file s
 		flusher.Flush()
 	}
 
-	ctx, cancel := context.WithTimeout(r.Context(), 5*time.Minute)
+	ctx, cancel := context.WithTimeout(r.Context(), 15*time.Minute)
 	defer cancel()
 	staged, cleanup, err := c.stageComposeFile(ctx, file, action)
 	if err != nil {
@@ -458,6 +467,7 @@ func (c Controller) composeStream(w http.ResponseWriter, r *http.Request, file s
 	runOnce := func(commandArgs ...string) error {
 		base := []string{"--context", c.ContextName, "compose", "--progress", "plain", "--project-directory", projectDirectory, "--file", staged}
 		cmd := exec.CommandContext(ctx, "docker.exe", append(base, commandArgs...)...)
+		configureComposeCancellation(cmd)
 		cmd.Env = composeEnvironment(os.Environ())
 		pr, pw := io.Pipe()
 		cmd.Stdout = pw
@@ -469,12 +479,23 @@ func (c Controller) composeStream(w http.ResponseWriter, r *http.Request, file s
 		go func() { done <- cmd.Wait(); pw.Close() }()
 
 		var lines []string
+		defer pr.Close()
 		scanner := bufio.NewScanner(pr)
+		scanner.Buffer(make([]byte, 64*1024), 1024*1024)
 		for scanner.Scan() {
 			if line := strings.TrimSpace(scanner.Text()); line != "" {
 				lines = append(lines, line)
+				if len(lines) > 2000 {
+					lines = lines[len(lines)-2000:]
+				}
 				send("log", line)
 			}
+		}
+		if scanErr := scanner.Err(); scanErr != nil {
+			_ = cmd.Process.Kill()
+			_ = pr.Close()
+			<-done
+			return fmt.Errorf("read Compose output: %w", scanErr)
 		}
 		if cmdErr := <-done; cmdErr != nil {
 			msg := "Compose command failed"
@@ -523,29 +544,8 @@ func (c Controller) composeStream(w http.ResponseWriter, r *http.Request, file s
 		}
 		runErr = runOnce(args...)
 	}
-	if runErr != nil && action == "up" && (containerNameConflict.MatchString(runErr.Error()) || portBindConflict.MatchString(runErr.Error())) {
-		// A previous run (often one that failed partway through, or was
-		// stopped outside WinDock) left containers behind under the fixed
-		// names this project uses, or still holding one of its host ports.
-		// Tear the project down and retry once instead of forcing the user
-		// to clean this up by hand.
-		send("log", "Found containers left over from a previous run holding onto names or ports this project needs. Removing them and retrying…")
-		if downErr := runOnce("down", "--remove-orphans"); downErr != nil {
-			sendFailure(runErr)
-			return
-		}
-		// A stopped container's host port is not always released the instant
-		// "down" returns - WSL2's port-forwarding teardown can lag slightly
-		// behind the container actually stopping. A short pause here avoids
-		// immediately re-hitting the same "address already in use" race.
-		select {
-		case <-ctx.Done():
-			sendFailure(runErr)
-			return
-		case <-time.After(2 * time.Second):
-		}
-		runErr = runOnce(args...)
-	}
+	// Conflicts must be resolved explicitly; never tear down a project as a retry.
+
 	if runErr != nil {
 		sendFailure(runErr)
 		return
@@ -741,7 +741,12 @@ func (c Controller) createContainer(w http.ResponseWriter, r *http.Request) {
 			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "invalid volume mapping"})
 			return
 		}
-		args = append(args, "--volume", volume)
+		translated, err := c.translateManualVolume(r.Context(), volume)
+		if err != nil {
+			writeJSON(w, http.StatusBadRequest, map[string]string{"error": err.Error()})
+			return
+		}
+		args = append(args, "--volume", translated)
 	}
 	for _, argument := range request.Command {
 		if len(argument) > 4096 || strings.ContainsAny(argument, "\r\n\x00") {
@@ -757,6 +762,35 @@ func (c Controller) createContainer(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]string{"output": out})
+}
+
+// translateManualVolume gives the dashboard's "Run a container" form the same
+// Windows bind-mount behavior as Compose. Docker Engine runs inside WSL, so a
+// raw C:\\path is not a valid Linux daemon bind source. Named volumes and
+// already-Linux paths are deliberately left unchanged.
+func (c Controller) translateManualVolume(ctx context.Context, volume string) (string, error) {
+	return translateWindowsBindVolume(volume, func(hostPath string) (string, error) {
+		return c.windowsToWSLPath(ctx, hostPath)
+	})
+}
+
+// translateWindowsBindVolume contains the platform-neutral part of manual
+// bind-mount conversion. Keeping it independent of WSL command execution
+// lets the exact C:\\path syntax accepted by the dashboard stay unit-tested.
+func translateWindowsBindVolume(volume string, translate func(string) (string, error)) (string, error) {
+	source, _, ok := splitComposeShortVolume(volume)
+	if !ok {
+		return "", errors.New("invalid volume mapping")
+	}
+	hostPath, windowsPath := composeWindowsHostPath("", source)
+	if !windowsPath {
+		return volume, nil
+	}
+	translated, err := translate(hostPath)
+	if err != nil || !strings.HasPrefix(translated, "/") {
+		return "", fmt.Errorf("could not map the Windows bind mount %q into the WinColima WSL filesystem. Use a path on a local drive (for example C:\\projects\\app), not a UNC/network share, mapped drive, or cloud-synced folder such as OneDrive; or use a named volume", hostPath)
+	}
+	return translated + volume[len(source):], nil
 }
 
 func (c Controller) dockerJSON(args ...string) http.HandlerFunc {
@@ -800,6 +834,7 @@ func (c Controller) dockerAt(ctx context.Context, timeout time.Duration, dir, st
 	defer cancel()
 	base := []string{"--context", c.ContextName}
 	cmd := exec.CommandContext(ctx, "docker.exe", append(base, args...)...)
+	configureComposeCancellation(cmd)
 	cmd.Dir = dir
 	if stdin != "" {
 		cmd.Stdin = strings.NewReader(stdin)
@@ -813,12 +848,14 @@ func (c Controller) dockerAt(ctx context.Context, timeout time.Duration, dir, st
 
 func (c Controller) compose(ctx context.Context, file string, action string, args ...string) (string, error) {
 	out, err := c.composeExec(ctx, file, action, args...)
-	if err != nil && pipeRetry.MatchString(err.Error()) {
-		// Named-pipe relay dropped; give the background healer a moment then retry once.
+	if err != nil && (pipeRetry.MatchString(err.Error()) || daemonRestartRetry.MatchString(err.Error())) {
+		// The named-pipe relay or Docker daemon was restarted. Give the managed
+		// runtime time to become ready, then retry the declarative Compose action
+		// once. This avoids surfacing a transient gRPC cancellation to the UI.
 		select {
 		case <-ctx.Done():
 			return "", ctx.Err()
-		case <-time.After(3 * time.Second):
+		case <-time.After(5 * time.Second):
 		}
 		out, err = c.composeExec(ctx, file, action, args...)
 	}
@@ -836,7 +873,19 @@ func (c Controller) composeExec(ctx context.Context, file string, action string,
 	base := []string{"--context", c.ContextName, "compose", "--project-directory", filepath.Dir(file), "--file", staged}
 	cmd := exec.CommandContext(ctx, "docker.exe", append(base, args...)...)
 	cmd.Env = composeEnvironment(os.Environ())
-	out, err := cmd.CombinedOutput()
+	var out []byte
+	var commandErr error
+	if action == "ps" {
+		var stderr bytes.Buffer
+		cmd.Stderr = &stderr
+		out, commandErr = cmd.Output()
+		if commandErr != nil {
+			out = append(out, stderr.Bytes()...)
+		}
+	} else {
+		out, commandErr = cmd.CombinedOutput()
+	}
+	err = commandErr
 	if err != nil {
 		return "", fmt.Errorf("Compose command failed: %s", strings.TrimSpace(string(out)))
 	}
@@ -1095,7 +1144,7 @@ func (c Controller) translateComposeBindPath(ctx context.Context, projectDirecto
 	}
 	translated, err := c.windowsToWSLPath(ctx, hostPath)
 	if err != nil || !strings.HasPrefix(translated, "/") {
-		return "", false, fmt.Errorf("could not map the Windows bind mount %q into the WinDock WSL filesystem. Use a path on a local drive (for example C:\\projects\\app), not a UNC/network share, mapped drive, or cloud-synced folder such as OneDrive; or switch the service to a named volume", hostPath)
+		return "", false, fmt.Errorf("could not map the Windows bind mount %q into the WinColima WSL filesystem. Use a path on a local drive (for example C:\\projects\\app), not a UNC/network share, mapped drive, or cloud-synced folder such as OneDrive; or switch the service to a named volume", hostPath)
 	}
 	return translated, true, nil
 }
@@ -1115,7 +1164,7 @@ func composeEnvironment(environment []string) []string {
 
 func (c Controller) windowsToWSLPath(ctx context.Context, file string) (string, error) {
 	if c.Distro == "" {
-		return "", errors.New("WinDock distro is not configured")
+		return "", errors.New("WinColima distro is not configured")
 	}
 	ctx, cancel := context.WithTimeout(ctx, 15*time.Second)
 	defer cancel()
@@ -1131,7 +1180,7 @@ func (c Controller) windowsToWSLPath(ctx context.Context, file string) (string, 
 	if manual := manualWindowsToWSLPath(file); manual != "" {
 		return manual, nil
 	}
-	return "", errors.New("could not access the path from WinDock WSL")
+	return "", errors.New("could not access the path from WinColima WSL")
 }
 
 // manualWindowsToWSLPath converts an absolute Windows drive path such as
@@ -1215,4 +1264,21 @@ func cleanDockerOutput(raw string) string {
 		kept = append(kept, line)
 	}
 	return strings.Join(kept, "\n")
+}
+
+// Cancel the Compose plugin process tree, while preserving Docker containers.
+func configureComposeCancellation(cmd *exec.Cmd) {
+	cmd.WaitDelay = 3 * time.Second
+	if runtime.GOOS == "windows" {
+		cmd.Cancel = func() error {
+			if cmd.Process == nil {
+				return nil
+			}
+			kill := exec.Command("taskkill.exe", "/PID", strconv.Itoa(cmd.Process.Pid), "/T", "/F")
+			if err := kill.Run(); err != nil {
+				return cmd.Process.Kill()
+			}
+			return nil
+		}
+	}
 }

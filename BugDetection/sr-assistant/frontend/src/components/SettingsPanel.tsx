@@ -5,7 +5,7 @@ import { AppSettings } from '../types';
 const DEFAULTS: AppSettings = {
   llm: {
     type: 'anthropic',
-    anthropic: { apiKey: '', model: 'claude-opus-4-5' },
+    anthropic: { apiKey: '', model: 'claude-sonnet-5-5' },
     ollama:    { baseUrl: 'http://localhost:11434', model: 'llama3.2' },
   },
   jira: { baseUrl: '', username: '', apiToken: '', authType: 'bearer' as const },
@@ -57,29 +57,29 @@ export default function SettingsPanel() {
     setSettings((s) => ({ ...s, llm: { ...s.llm, [key]: value } }));
   }
 
-  if (loading) return <div className="text-center py-12 text-gray-500 text-sm">Loading…</div>;
+  if (loading) return <div className="text-center py-12 text-gray-600 text-sm">Loading…</div>;
 
   return (
     <form onSubmit={handleSave} className="space-y-6 max-w-2xl mx-auto">
 
       {/* LLM */}
       <div className="card p-6">
-        <h2 className="text-base font-semibold text-gray-800 mb-4">LLM Provider</h2>
+        <h2 className="text-base font-semibold text-black mb-4">Model provider</h2>
 
         <div className="mb-4 flex gap-6">
-          {(['anthropic', 'ollama'] as const).map((type) => (
+          {(['anthropic', 'claude-cli', 'ollama'] as const).map((type) => (
             <label key={type} className="flex items-center gap-2 cursor-pointer">
               <input type="radio" name="llmType" value={type}
                 checked={settings.llm.type === type}
                 onChange={() => patchLLM('type', type)}
                 className="text-brand focus:ring-brand" />
-              <span className="text-sm">{type === 'anthropic' ? 'Anthropic (Claude)' : 'Ollama (Local)'}</span>
+              <span className="text-sm">{type === 'anthropic' ? 'Anthropic API key' : type === 'claude-cli' ? 'Claude CLI login (no key)' : 'Ollama (Local)'}</span>
             </label>
           ))}
         </div>
 
         {settings.llm.type === 'anthropic' && (
-          <div className="space-y-3 border-t border-gray-100 pt-4">
+          <div className="space-y-3 border-t border-line pt-4">
             <div>
               <label className="label">API Key</label>
               <input type="password" className="input" placeholder="sk-ant-…"
@@ -96,7 +96,7 @@ export default function SettingsPanel() {
         )}
 
         {settings.llm.type === 'ollama' && (
-          <div className="space-y-3 border-t border-gray-100 pt-4">
+          <div className="space-y-3 border-t border-line pt-4">
             <div>
               <label className="label">Ollama Base URL</label>
               <input className="input" placeholder="http://localhost:11434"
@@ -115,7 +115,7 @@ export default function SettingsPanel() {
 
       {/* Jira */}
       <div className="card p-6">
-        <h2 className="text-base font-semibold text-gray-800 mb-4">Jira Server / Data Center</h2>
+        <h2 className="text-base font-semibold text-black mb-4">Jira connection</h2>
         <div className="space-y-3">
           <div>
             <label className="label">Auth Type</label>
@@ -153,10 +153,10 @@ export default function SettingsPanel() {
           </div>
           <div className="flex items-center gap-3 pt-1">
             <button type="button" className="btn-secondary" onClick={handleTestJira} disabled={testing}>
-              {testing ? 'Testing…' : 'Test Connection'}
+              {testing ? 'Testing…' : 'Test connection'}
             </button>
             {testResult && (
-              <span className={`text-sm ${testResult.startsWith('Connected') ? 'text-green-700' : 'text-red-600'}`}>
+              <span className={`text-sm ${testResult.startsWith('Connected') ? 'font-semibold' : 'font-semibold'}`}>
                 {testResult}
               </span>
             )}
@@ -166,8 +166,8 @@ export default function SettingsPanel() {
 
       {/* DoseWatch workspace path */}
       <div className="card p-6">
-        <h2 className="text-base font-semibold text-gray-800 mb-1">DoseWatch Codebase Path</h2>
-        <p className="text-xs text-gray-500 mb-3">
+        <h2 className="text-base font-semibold text-black mb-1">DoseWatch code location</h2>
+        <p className="text-xs text-gray-600 mb-3">
           Read-only reference. The backend scans this path for entities, migrations, and services
           matching the SR keywords and includes them as context in the analysis prompt.
         </p>
@@ -179,7 +179,7 @@ export default function SettingsPanel() {
 
       <div className="flex justify-end">
         <button type="submit" className="btn-primary px-6" disabled={saving}>
-          {saving ? 'Saving…' : saved ? 'Saved!' : 'Save Settings'}
+          {saving ? 'Saving…' : saved ? 'Saved' : 'Save settings'}
         </button>
       </div>
     </form>

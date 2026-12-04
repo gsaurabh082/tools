@@ -36,7 +36,7 @@ class GitLabClient:
         self.settings = settings
         verify = build_verify(settings.gitlab_verify_ssl, settings.gitlab_ca_bundle)
         self._client = httpx.AsyncClient(
-            headers={"PRIVATE-TOKEN": settings.gitlab_token, "Accept": "application/json"},
+            headers={"Accept": "application/json"},
             timeout=settings.request_timeout,
             follow_redirects=False,
             verify=verify,
@@ -45,7 +45,42 @@ class GitLabClient:
     async def close(self) -> None:
         await self._client.aclose()
 
+    async def test_login(self) -> dict[str, Any]:
+        """Check the saved GitLab token and return the authenticated account."""
+        if not self.settings.gitlab_configured:
+            return {
+                "authenticated": False,
+                "message": "Enter and save a GitLab personal access token first.",
+            }
+        url = f"{self._api_base(self.settings.gitlab_default_origin)}/user"
+        try:
+            response = await self._request("GET", url)
+        except GitLabError as exc:
+            if exc.status_code == 401:
+                return {"authenticated": False, "message": "GitLab rejected the saved access token."}
+            if exc.status_code == 403:
+                return {"authenticated": False, "message": "GitLab denied access to the current-user endpoint."}
+            if exc.status_code == 404:
+                return {"authenticated": False, "message": "GitLab current-user endpoint was not found. Check the GitLab server URL."}
+            raise
+        try:
+            identity = response.json()
+        except ValueError:
+            return {"authenticated": False, "message": "GitLab returned an unexpected response."}
+        username = identity.get("username") or identity.get("name")
+        if not username:
+            return {"authenticated": False, "message": "GitLab did not return an authenticated user."}
+        return {
+            "authenticated": True,
+            "username": username,
+            "message": f"Authenticated to GitLab as {username}.",
+        }
+
     async def _request(self, method: str, url: str, **kwargs: Any) -> httpx.Response:
+        headers = dict(kwargs.pop("headers", {}) or {})
+        if self.settings.gitlab_token:
+            headers["PRIVATE-TOKEN"] = self.settings.gitlab_token
+        kwargs["headers"] = headers
         try:
             response = await self._client.request(method, url, **kwargs)
         except httpx.RequestError as exc:
@@ -110,6 +145,28 @@ class GitLabClient:
         )
         response = await self._request("GET", url)
         return response.json()
+
+    async def get_commit_branches(self, origin: str, project_path: str, sha: str) -> list[str]:
+        """Names of branches that contain the given commit (read-only)."""
+        url = (
+            f"{self._api_base(origin)}/projects/{self._project_ref(project_path)}"
+            f"/repository/commits/{quote(sha, safe='')}/refs"
+        )
+        response = await self._request("GET", url, params={"type": "branch", "per_page": "100"})
+        refs = response.json()
+        if not isinstance(refs, list):
+            return []
+        return [ref["name"] for ref in refs if isinstance(ref, dict) and ref.get("name")]
+
+    async def find_project_by_name(self, origin: str, name: str) -> dict[str, Any] | None:
+        """Search GitLab for a project whose name matches 'name'; returns first hit or None."""
+        url = f"{self._api_base(origin)}/projects"
+        response = await self._request(
+            "GET", url,
+            params={"search": name, "membership": "true", "archived": "false", "per_page": "5"},
+        )
+        projects = response.json()
+        return projects[0] if isinstance(projects, list) and projects else None
 
     async def search_merge_requests(
         self, origin: str, project_path: str, query: str, *, state: str = "opened"

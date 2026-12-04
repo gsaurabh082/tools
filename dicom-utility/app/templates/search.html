@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Search indexed DICOM files</h1>
+<p class="hint">Search file metadata or DICOM tags. Select a result to inspect the instance; use a preset to fill common QA criteria.</p>
+
+<form id="search-form" class="search-bar">
+  <input id="q" name="q" placeholder="Search tags or metadata" autocomplete="off">
+  <button type="submit">Search</button>
+  <a id="export-csv" class="button secondary">CSV</a>
+  <a id="export-json" class="button secondary">JSON</a>
+</form>
+
+<section class="search-presets" aria-label="Search presets">
+  <label for="search-preset">Useful search preset</label>
+  <select id="search-preset">
+    <option value="">Choose a preset...</option>
+    <option value="ct-dose">CT dose review</option>
+    <option value="pixel-pipeline">Pixel pipeline QA</option>
+    <option value="series-qa">Series QA</option>
+    <option value="mr-protocol">MR protocol review</option>
+    <option value="vendor-triage">Vendor/device triage</option>
+    <option value="recent-studies">Studies from the last 30 days</option>
+    <option value="recent-ct">CT studies from the last 30 days</option>
+    <option value="parse-errors">Files with parse errors</option>
+    <option value="missing-accession">Missing accession number</option>
+    <option value="duplicate-sop">Duplicate SOP Instance UID</option>
+  </select>
+  <button id="load-preset" type="button" class="secondary">Fill search details</button>
+  <span id="preset-description" class="hint" aria-live="polite">Presets fill the query builder; review or adjust criteria before running.</span>
+</section>
+
+<details id="advanced-panel" class="advanced">
+  <summary>Developer query builder</summary>
+  <p class="hint">Tag conditions, modality, dates, and quality flags are separate filters combined with AND. Modality is not added to the DICOM tag chips.</p>
+  <div class="form-grid">
+    <label>Tag keyword or number<input id="tag" list="tag-suggestions" autocomplete="off" placeholder="e.g. CTDIvol or 0018,9345"><datalist id="tag-suggestions"></datalist></label>
+    <label>Match<select id="operator"><option value="exists" selected>exists</option><option value="contains">contains</option><option value="equals">equals</option><option value="starts_with">starts with</option><option value="missing">missing</option></select></label>
+    <label>Value<input id="value" placeholder="Optional for exists/missing"></label>
+    <label>Modality<input id="modality" placeholder="CT"></label>
+    <label>Study date from<input id="date_from" type="date"></label>
+    <label>Study date to<input id="date_to" type="date"></label>
+    <label class="check-label"><input id="errors_only" type="checkbox"> Parse errors only</label>
+    <label class="check-label"><input id="duplicate_sop" type="checkbox"> Duplicate SOP UID</label>
+  </div>
+  <button id="add-tag-filter" type="button" class="secondary">Add tag condition</button>
+  <div id="tag-filter-list" class="tag-filter-list"></div>
+  <button id="advanced-go" type="button">Run developer query</button>
+</details>
+
+<div class="results-toolbar">
+  <p id="result-count" aria-live="polite">Ready to search.</p>
+  <label class="page-size-control">Rows per page
+    <select id="page-size"><option>25</option><option selected>50</option><option>100</option></select>
+  </label>
+</div>
+
+<div class="table-wrap results-table-wrap">
+  <table>
+    <thead><tr><th class="select-column">Select</th><th>File</th><th>Patient ID</th><th>Study date</th><th>Description</th><th>Modality</th><th>Series</th><th>Status</th></tr></thead>
+    <tbody id="results"><tr><td colspan="8">Run a search to see indexed files.</td></tr></tbody>
+  </table>
+</div>
+<nav class="pagination" aria-label="Search results pages">
+  <button id="previous-page" type="button" class="secondary" disabled>Previous</button>
+  <span id="page-status">Page 1 of 1</span>
+  <button id="next-page" type="button" class="secondary" disabled>Next</button>
+</nav>
+
+<section class="bulk-edit-panel" aria-label="Correct indexed summary fields">
+  <h2>Correct indexed summary only</h2>
+  <div class="bulk-edit-head">
+    <label class="check-label"><input id="select-visible" type="checkbox"> Select valid results on this page</label>
+    <span id="selection-count">0 selected</span>
+  </div>
+  <form id="bulk-edit-form" class="bulk-edit-form">
+    <label>Indexed field
+      <select id="bulk-field">
+        <option value="study_description">Study description</option>
+        <option value="accession_number">Accession number</option>
+        <option value="series_description">Series description</option>
+        <option value="protocol_name">Protocol name</option>
+        <option value="body_part">Body part examined</option>
+        <option value="manufacturer">Manufacturer</option>
+      </select>
+    </label>
+    <label>Replace value with<input id="bulk-value" maxlength="256" required></label>
+    <button id="bulk-apply" type="submit" disabled>Apply to index</button>
+  </form>
+  <p class="notice">This catalog correction does not change source DICOM files and will be overwritten by re-indexing.</p>
+</section>
+{% set tag_edit_scope = "selection" %}
+{% include "tag_editor.html" %}
+{% endblock %}
+{% block scripts %}<script src="/static/js/search.js"></script><script src="/static/js/tag_editor.js"></script>{% endblock %}

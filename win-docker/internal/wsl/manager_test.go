@@ -103,4 +103,10 @@ func TestBootstrapEnablesMetadataForWindowsBindMounts(t *testing.T) {
 	if !strings.Contains(script, "kubernetes-bootstrap-version") || !strings.Contains(script, "\"3\"") {
 		t.Fatal("bootstrap version must be updated when the WSL mount configuration changes")
 	}
+	if !strings.Contains(script, "flock -w 240") || !strings.Contains(script, "bootstrap.lock") {
+		t.Fatal("bootstrap must serialize concurrent package configuration")
+	}
+	if !strings.Contains(script, "apt_run()") || !strings.Contains(script, "Could not get lock") {
+		t.Fatal("bootstrap must retry transient APT lock contention")
+	}
 }

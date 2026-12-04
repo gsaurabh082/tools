@@ -1,0 +1,39 @@
+[hub] 2026-12-01T12:27:34.783926 launching dicom-utility
+[hub] cwd: C:\Users\250020392\OneDrive - GE HealthCare\Desktop\local-setup\dicom-utility
+[hub] cmd: C:\Users\250020392\OneDrive - GE HealthCare\Desktop\local-setup\dicom-utility\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 0
+
+INFO:     Started server process [61248]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:63816 (Press CTRL+C to quit)
+INFO:     127.0.0.1:58820 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58821 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58048 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58048 - "GET /static/css/app.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50745 - "GET /static/css/layout.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64538 - "GET /static/js/app.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64538 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50745 - "GET /api/dashboard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50745 - "GET /api/dashboard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50745 - "GET /settings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50745 - "GET /api/settings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50745 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50745 - "GET /api/dashboard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50745 - "GET /api/dashboard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50745 - "GET /hierarchy HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50745 - "GET /api/studies HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50745 - "GET /api/series?study_uid=1.2.840.113619.2.492.3.3087669192.643.1776333209.580 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50745 - "GET /api/instances?series_uid=1.2.840.113619.2.492.3.3087669192.643.1776333209.583 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50745 - "GET /files/5110 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50745 - "GET /static/js/viewer.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52785 - "GET /static/js/tag_editor.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52785 - "GET /api/files/5110 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52785 - "GET /api/files/5110/tags HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50745 - "GET /api/files/5110/neighbors HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52785 - "GET /api/files/5110/preview.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55040 - "GET /prepare HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55040 - "GET /static/js/prepare_dataset.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64934 - "GET /hierarchy HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64934 - "GET /api/studies HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64934 - "GET /compare HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64934 - "GET /static/js/compare.js HTTP/1.1" 200 OK

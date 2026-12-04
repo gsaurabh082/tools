@@ -1,0 +1,167 @@
+From 2762cba9ada8c2ed9885e3228bb373513ae6ede8 Mon Sep 17 00:00:00 2001
+From: Gupta <250020392@gehealthcare.com>
+Date: Mon, 1 Jun 2026 16:08:22 +0530
+Subject: [PATCH] fix: update pom.xml files for build compatibility
+(regenerated 2026-09-08 against current repo state - original patch's
+context had drifted after upstream edits to Maven/DoseWatchBom/pom.xml
+and Maven/MavenConfig/pom.xml)
+
+---
+diff --git a/Maven/DoseWatchBom/pom.xml b/Maven/DoseWatchBom/pom.xml
+index a53c2054956..1afb881d7c2 100644
+--- a/Maven/DoseWatchBom/pom.xml
++++ b/Maven/DoseWatchBom/pom.xml
+@@ -58,7 +58,7 @@
+         <!-- CXF is pinned above the 4.0.5 version bundled by the WildFly BOMs to clear the SCA/Apache-DC
+              CXF CVEs (see the org.apache.cxf managed entries at the top of dependencyManagement). -->
+         <org.apache.cxf.version>4.1.7</org.apache.cxf.version>
+-        <testcontainers.version>1.19.8</testcontainers.version>
++        <testcontainers.version>1.21.4</testcontainers.version>
+         <jakarta.platform.version>10.0.0</jakarta.platform.version>
+         <jakarta.mail.version>2.1.2</jakarta.mail.version>
+         <jakarta.el-api.version>6.0.1</jakarta.el-api.version>
+@@ -1594,6 +1594,16 @@
+                 <type>pom</type>
+                 <scope>import</scope>
+             </dependency>
++            <!-- Testcontainers BOM: pins docker-java and all testcontainers modules to a
++                 version that supports Docker Engine 28+ (API >= 1.44). Must be imported
++                 BEFORE spring-boot-dependencies so our version wins. -->
++            <dependency>
++                <groupId>org.testcontainers</groupId>
++                <artifactId>testcontainers-bom</artifactId>
++                <version>${testcontainers.version}</version>
++                <type>pom</type>
++                <scope>import</scope>
++            </dependency>
+             <dependency>
+                 <groupId>org.springframework.boot</groupId>
+                 <artifactId>spring-boot-dependencies</artifactId>
+diff --git a/Maven/MavenConfig/pom.xml b/Maven/MavenConfig/pom.xml
+index d6a3dc64af5..4446c1d2be9 100644
+--- a/Maven/MavenConfig/pom.xml
++++ b/Maven/MavenConfig/pom.xml
+@@ -28,6 +28,10 @@
+         <npm.version>6.14.18</npm.version>
+         <springboot.version>3.4.6</springboot.version>
+         <undertow.version>2.3.21.Final</undertow.version>
++        <!-- Docker Engine 28+ requires API >= 1.44; testcontainers 1.20.0+ uses docker-java 3.4.0+
++             which defaults to API 1.44. Defined here (not just in DoseWatchBom) so plugin
++             <dependencies> sections can reference ${testcontainers.version}. -->
++        <testcontainers.version>1.21.4</testcontainers.version>
+         <jasypt.version>3.0.3</jasypt.version>
+         <!--suppress UnresolvedMavenProperty -->
+         <jacoco.work.dir>${maven.multiModuleProjectDirectory}/.jacoco</jacoco.work.dir>
+diff --git a/commons/serphydose-jooq-model/pom.xml b/commons/serphydose-jooq-model/pom.xml
+index 99b8baf822f..e03a8bc2851 100644
+--- a/commons/serphydose-jooq-model/pom.xml
++++ b/commons/serphydose-jooq-model/pom.xml
+@@ -128,6 +128,20 @@
+                         <artifactId>log4j-slf4j2-impl</artifactId>
+                         <version>${log4j.version}</version>
+                     </dependency>
++                    <!-- Force testcontainers to a version using docker-java 3.4.0+ (API 1.44).
++                         db-utils transitively pulls an old testcontainers/docker-java (API 1.32)
++                         incompatible with Docker Engine 28+. Direct plugin deps override
++                         transitive ones, so this pins testcontainers ahead of db-utils. -->
++                    <dependency>
++                        <groupId>org.testcontainers</groupId>
++                        <artifactId>testcontainers</artifactId>
++                        <version>${testcontainers.version}</version>
++                    </dependency>
++                    <dependency>
++                        <groupId>org.testcontainers</groupId>
++                        <artifactId>mariadb</artifactId>
++                        <version>${testcontainers.version}</version>
++                    </dependency>
+                 </dependencies>
+             </plugin>
+             <plugin>
+diff --git a/dose/dose-database/pom.xml b/dose/dose-database/pom.xml
+index b8580eece22..64c5794babb 100644
+--- a/dose/dose-database/pom.xml
++++ b/dose/dose-database/pom.xml
+@@ -185,6 +185,20 @@
+                         <artifactId>log4j-slf4j2-impl</artifactId>
+                         <version>${log4j.version}</version>
+                     </dependency>
++                    <!-- Force testcontainers to a version using docker-java 3.4.0+ (API 1.44).
++                         db-utils transitively pulls an old testcontainers/docker-java (API 1.32)
++                         incompatible with Docker Engine 28+. Direct plugin deps override
++                         transitive ones, so this pins testcontainers ahead of db-utils. -->
++                    <dependency>
++                        <groupId>org.testcontainers</groupId>
++                        <artifactId>testcontainers</artifactId>
++                        <version>${testcontainers.version}</version>
++                    </dependency>
++                    <dependency>
++                        <groupId>org.testcontainers</groupId>
++                        <artifactId>mariadb</artifactId>
++                        <version>${testcontainers.version}</version>
++                    </dependency>
+                 </dependencies>
+             </plugin>
+             <plugin>
+diff --git a/dose/dose-mr/mr-worklist/mr-worklist-database/pom.xml b/dose/dose-mr/mr-worklist/mr-worklist-database/pom.xml
+index 3aadf1def74..fb8534f6df0 100644
+--- a/dose/dose-mr/mr-worklist/mr-worklist-database/pom.xml
++++ b/dose/dose-mr/mr-worklist/mr-worklist-database/pom.xml
+@@ -123,6 +123,20 @@
+                         <artifactId>log4j-slf4j2-impl</artifactId>
+                         <version>${log4j.version}</version>
+                     </dependency>
++                    <!-- Force testcontainers to a version using docker-java 3.4.0+ (API 1.44).
++                         db-utils transitively pulls an old testcontainers/docker-java (API 1.32)
++                         incompatible with Docker Engine 28+. Direct plugin deps override
++                         transitive ones, so this pins testcontainers ahead of db-utils. -->
++                    <dependency>
++                        <groupId>org.testcontainers</groupId>
++                        <artifactId>testcontainers</artifactId>
++                        <version>${testcontainers.version}</version>
++                    </dependency>
++                    <dependency>
++                        <groupId>org.testcontainers</groupId>
++                        <artifactId>mariadb</artifactId>
++                        <version>${testcontainers.version}</version>
++                    </dependency>
+                 </dependencies>
+             </plugin>
+             <plugin>
+diff --git a/dose/dose-mr/mr-worklist/mr-worklist-infrastructure/pom.xml b/dose/dose-mr/mr-worklist/mr-worklist-infrastructure/pom.xml
+index 67fd263e276..03b579d3672 100644
+--- a/dose/dose-mr/mr-worklist/mr-worklist-infrastructure/pom.xml
++++ b/dose/dose-mr/mr-worklist/mr-worklist-infrastructure/pom.xml
+@@ -124,12 +124,9 @@
+             <artifactId>spring-test</artifactId>
+             <scope>test</scope>
+         </dependency>
+-        <dependency>
+-            <groupId>io.github.microcks</groupId>
+-            <artifactId>microcks-testcontainers</artifactId>
+-            <version>0.2.8</version>
+-            <scope>test</scope>
+-        </dependency>
++        <!-- microcks-testcontainers removed: all usage was commented out in OpenApiConformanceTest,
++             and version 0.2.8 transitively pulled docker-java 3.1.x which only supports
++             Docker API 1.32 — incompatible with Docker Engine 28+ (requires API >= 1.44). -->
+         <dependency>
+             <groupId>com.ge.health.services.dose</groupId>
+             <artifactId>mr-worklist-adapter</artifactId>
+diff --git a/dose/pom.xml b/dose/pom.xml
+index c7882ee9f2d..be40530c7cb 100644
+--- a/dose/pom.xml
++++ b/dose/pom.xml
+@@ -64,8 +64,8 @@
+         <sonar.coverage.jacoco.xmlReportPaths>${jacoco.work.dir}/**/jacoco.xml</sonar.coverage.jacoco.xmlReportPaths>
+         <!-- Do not set below 2.22.1 to avoid security issue -->
+         <org.apache.activemq.artemis.version>2.53.0</org.apache.activemq.artemis.version>
+-        <microcks.testcontainers.version>0.2.8</microcks.testcontainers.version>
+-        <testcontainers.activemq.version>1.19.7</testcontainers.activemq.version>
++        <!-- microcks.testcontainers.version removed: the only usage (OpenApiConformanceTest) is fully commented out -->
++        <!-- testcontainers.activemq.version: now managed by testcontainers-bom imported in DoseWatchBom -->
+         <assertj.version>3.26.3</assertj.version>
+     </properties>
+ 
+-- 
+GitLab
+

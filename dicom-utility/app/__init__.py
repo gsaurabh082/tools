@@ -1,0 +1,1 @@
+"""Dicom Insight local application."""

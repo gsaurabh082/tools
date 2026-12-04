@@ -1,0 +1,36 @@
+{% extends "base.html" %}{% block content %}
+<div class="page-actions"><a href="/search">Back to search</a><button id="copy-path" class="secondary">Copy path</button><button id="open-viewer" class="secondary">Open local viewer</button><button id="open-folder" class="secondary">Open folder</button><a id="tag-csv" class="button secondary">Export tags CSV</a></div>
+<h1 id="title">DICOM instance</h1>
+<div id="summary" class="summary">Loading...</div>
+{% set tag_edit_scope = "single" %}
+{% include "tag_editor.html" %}
+<section class="preview-layout">
+	<article>
+		<h2>Image preview</h2>
+		<div id="preview-message" class="hint">Loading preview...</div>
+		<img id="preview" alt="DICOM preview" hidden>
+		<form id="window-form" class="inline-form">
+			<label>Center <input id="center" type="number" step="any"></label>
+			<label>Width <input id="width" type="number" step="any"></label>
+			<button>Apply</button>
+			<button id="reset-window" type="button" class="secondary">Reset</button>
+		</form>
+		<div id="neighbors"></div>
+	</article>
+	<article>
+		<h2>Claude CLI script generator</h2>
+		<p class="hint">Disabled by default. It does not send DICOM files. If metadata is explicitly enabled, only selected technical metadata is sent to your configured Claude CLI.</p>
+		<textarea id="script-request" placeholder="Example: make a script to report CTDIvol and DLP for a folder"></textarea>
+		<div class="script-controls">
+			<label class="check-label"><input id="include-metadata" type="checkbox"> Include this instance's technical metadata</label>
+			<button id="generate-script">Generate local analysis script</button>
+		</div>
+		<textarea id="script-output" readonly placeholder="Generated script appears here"></textarea>
+	</article>
+</section>
+<section>
+	<h2>All DICOM tags</h2>
+	<div class="tag-toolbar"><input id="tag-filter" placeholder="Filter tag, keyword, name, or value"><button id="copy-json" class="secondary">Copy tags JSON</button></div>
+	<div class="table-wrap"><table><thead><tr><th>Path</th><th>Tag</th><th>Keyword</th><th>Name</th><th>VR</th><th>Value</th><th>Private</th></tr></thead><tbody id="tags"></tbody></table></div>
+</section>
+{% endblock %}{% block scripts %}<script>window.FILE_ID={{ file_id }};</script><script src="/static/js/viewer.js"></script><script src="/static/js/tag_editor.js"></script>{% endblock %}

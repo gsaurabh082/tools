@@ -96,6 +96,27 @@ export class JiraClient {
     return issue;
   }
 
+  /** Read-only JQL search; returns compact rows for similar-issue lookups. */
+  async searchIssues(jql: string, maxResults = 10): Promise<Array<Record<string, string>>> {
+    const { data } = await this.http.get('/rest/api/2/search', {
+      params: { jql, maxResults: Math.min(maxResults, 20), fields: 'summary,status,resolution,issuetype,components,fixVersions,updated' },
+    });
+    const name = (v: unknown): string => String((v as Record<string, unknown> | null)?.name ?? '');
+    return ((data.issues ?? []) as Array<Record<string, unknown>>).map((i) => {
+      const f = i.fields as Record<string, unknown>;
+      return {
+        key: String(i.key),
+        summary: String(f.summary ?? ''),
+        type: name(f.issuetype),
+        status: name(f.status),
+        resolution: name(f.resolution),
+        components: ((f.components as unknown[]) ?? []).map(name).join(', '),
+        fixVersions: ((f.fixVersions as unknown[]) ?? []).map(name).join(', '),
+        updated: String(f.updated ?? ''),
+      };
+    });
+  }
+
   async addComment(issueKey: string, body: string): Promise<void> {
     await this.http.post(`/rest/api/2/issue/${issueKey}/comment`, { body });
   }

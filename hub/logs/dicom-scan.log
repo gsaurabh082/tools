@@ -1,0 +1,9 @@
+[hub] 2026-10-30T20:53:56.125768 launching dicom-scan
+[hub] cwd: C:\Users\250020392\OneDrive - GE HealthCare\Desktop\local-setup\dicomScan
+[hub] cmd: C:\Users\250020392\AppData\Local\Python\pythoncore-3.14-64\python.exe -m uvicorn scanweb.main:app --host 127.0.0.1 --port 0
+
+INFO:     Started server process [56692]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:61333 (Press CTRL+C to quit)
+INFO:     127.0.0.1:61335 - "GET / HTTP/1.1" 200 OK

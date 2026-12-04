@@ -36,6 +36,17 @@ export interface AnalyzeResponse {
   jiraKey?: string;
   report: AnalysisReport;
   rawMarkdown: string;
+  trace?: ToolTraceEntry[];
+  citations?: { total: number; verified: number; invalid: string[] };
+  meta?: { model: string; agentic: boolean; iterations: number; budgetExhausted: boolean; durationMs: number };
+}
+
+export interface ToolTraceEntry {
+  step: number;
+  name: string;
+  input: Record<string, unknown>;
+  resultPreview: string;
+  isError: boolean;
 }
 
 export interface JiraIssue {
@@ -60,11 +71,13 @@ export interface JiraIssue {
   linkedIssues: { linkType: string; key: string; summary: string; status: string; issueType: string }[];
   comments: { id: string; author: string; created: string; body: string }[];
   namedCustomFields: Record<string, string>;
+  /** Form values the backend derived from the issue (description sections, custom fields, stack trace, env). */
+  suggestedSR?: SRInput;
 }
 
 export interface AppSettings {
   llm: {
-    type: 'anthropic' | 'ollama';
+    type: 'anthropic' | 'ollama' | 'claude-cli';
     anthropic?: { apiKey: string; model: string };
     ollama?: { baseUrl: string; model: string };
   };
@@ -75,4 +88,14 @@ export interface AppSettings {
     authType: 'bearer' | 'basic';
   };
   workspacePath: string;
+}
+
+export interface AnalysisSummary {
+  analysisId: string;
+  jiraKey?: string;
+  timestamp: string;
+  model?: string;
+  durationMs?: number;
+  citations?: { verified: number; total: number };
+  headline?: string;
 }

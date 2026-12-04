@@ -1,0 +1,13 @@
+[hub] 2026-09-30T17:17:40.990430 launching win-tool
+[hub] cwd: C:\Users\250020392\OneDrive - GE HealthCare\Desktop\local-setup\win-tool
+[hub] cmd: C:\Users\250020392\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe -m uvicorn app:app --host 127.0.0.1 --port 0
+
+INFO:     Started server process [34948]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:64641 (Press CTRL+C to quit)
+INFO:     127.0.0.1:64642 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53907 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63777 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:59040 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53907 - "GET /api/ports?port=&process= HTTP/1.1" 200 OK

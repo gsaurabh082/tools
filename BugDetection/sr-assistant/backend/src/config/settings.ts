@@ -1,4 +1,5 @@
 import * as fs from 'fs';
+import * as os from 'os';
 import * as path from 'path';
 import { AppSettings } from '../types';
 
@@ -6,10 +7,11 @@ const SETTINGS_FILE = path.join(__dirname, '../../data/settings.json');
 
 const DEFAULT_SETTINGS: AppSettings = {
   llm: {
-    type: 'anthropic',
+    type: (process.env.LLM_PROVIDER ?? 'anthropic') as 'anthropic' | 'ollama' | 'claude-cli',
+    claudeCli: { model: process.env.CLAUDE_CLI_MODEL || undefined },
     anthropic: {
       apiKey: process.env.ANTHROPIC_API_KEY ?? '',
-      model: process.env.ANTHROPIC_MODEL ?? 'claude-opus-4-5',
+      model: process.env.ANTHROPIC_MODEL ?? 'claude-sonnet-5-5',
     },
     ollama: {
       baseUrl: process.env.OLLAMA_BASE_URL ?? 'http://localhost:11434',
@@ -22,7 +24,7 @@ const DEFAULT_SETTINGS: AppSettings = {
     apiToken: process.env.JIRA_API_TOKEN ?? '',
     authType: (process.env.JIRA_AUTH_TYPE ?? 'bearer') as 'bearer' | 'basic',
   },
-  workspacePath: process.env.DOSEWATCH_WORKSPACE ?? 'C:\\Users\\250020392\\project',
+  workspacePath: process.env.DOSEWATCH_WORKSPACE ?? path.join(os.homedir(), 'project'),
 };
 
 export function loadSettings(): AppSettings {

@@ -1,0 +1,9 @@
+.packages/
+.venv/
+__pycache__/
+tmp/
+defaults.json
+*.log
+*.pid
+data/
+.ui-test-deps/

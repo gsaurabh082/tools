@@ -1,0 +1,30 @@
+<section class="tag-editor" data-scope="{{ tag_edit_scope }}" data-file-id="{{ file_id if file_id is defined else '' }}">
+  <h2>Edit source DICOM tags</h2>
+  <p class="notice">This changes the selected source DICOM file(s), then refreshes the index. Every edit creates a verified backup outside the DICOM folder. Pixel data, private tags, sequences, file-meta tags, and identity UIDs are protected. Removing a required attribute can make a DICOM file non-conformant.</p>
+  <form class="dicom-tag-edit-form">
+    <div class="tag-edit-fields">
+      <label>Operation
+        <select class="tag-edit-operation">
+          <option value="set">Set (add or update)</option>
+          <option value="update">Update existing tag</option>
+          <option value="add">Add missing tag</option>
+          <option value="remove">Remove tag</option>
+        </select>
+      </label>
+      <label>Tag keyword or number
+        <input class="tag-edit-identifier" list="tag-edit-suggestions" autocomplete="off" placeholder="e.g. StudyDescription or 0008,1030" required>
+        <datalist id="tag-edit-suggestions"></datalist>
+      </label>
+      <label>VR (resolved from DICOM dictionary)
+        <input class="tag-edit-vr" readonly placeholder="Select a standard tag">
+      </label>
+      <label class="tag-edit-value-label">Value
+        <input class="tag-edit-value" maxlength="4000" placeholder="Separate multiple values with \\" required>
+      </label>
+    </div>
+    <div class="tag-edit-actions">
+      <button type="submit" class="tag-edit-submit">Apply tag edit</button>
+      <button type="button" class="secondary tag-edit-restore" hidden>Restore last backup</button>
+    </div>
+  </form>
+</section>

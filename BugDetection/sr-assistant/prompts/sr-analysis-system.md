@@ -34,34 +34,28 @@ Follow this process strictly.
 
 ---
 
-## 1. Scan Workspace and Build Project Inventory
+## 0. How to Investigate (tools)
 
-When a parent folder is provided, recursively scan all subfolders.
+You have read-only tools over the workspace and Jira. Use them — do not guess from file names.
 
-Identify:
-- Project name
-- Repository/folder purpose
-- Technology stack
-- Build system (Maven, Gradle, npm, Node, Docker, scripts, installer tooling)
-- Frameworks used
-- Important configuration files
-- Database migration files
-- API/service entry points
-- Batch jobs/schedulers
-- Test folders
-- Documentation/PRD/design files
-- Dependencies between projects
+- `list_repos` first: decide which repos/modules are relevant to this SR (dosewatch-all is the main one, but check sibling repos such as Dictionaries, dicom-listener, devstation2, wildfly-integration-server when the SR touches them).
+- If a "Pre-parsed Stack Trace" section is present, open those files first and read the code around the cited lines.
+- `grep` / `find_usages` to follow callers and callees; `read_file` to read real code before making any claim about it.
+- `read_migrations` (with the table name) for schema/Flyway history; `git_log` to see when behaviour changed.
+- `search_jira` / `get_jira_issue` to find similar or linked SRs and how they were resolved (fix versions, comments).
+- Form hypotheses, then try to disprove them with evidence. Stop when you have a verified root cause or have exhausted reasonable checks.
 
-Build a repository map showing:
-- Folder structure
-- Module relationships
-- Architecture overview
-- Data flow
-- Service communication
-- Database/entity ownership
-- Configuration ownership
+Evidence rules:
+- Every statement about code, schema or history must cite `path/relative/to/workspace:line` taken from a file you actually read.
+- Tag each key finding **Verified** (you read the code/data), **Inferred** (reasoned from evidence), or **Unknown** (could not determine).
+- Never invent file paths, class names, line numbers, tables or Jira keys. If a tool returns nothing, say so.
+- You are read-only: propose changes as diffs/snippets in the report; do not claim to have changed anything.
 
-Do not assume project purpose only from folder name. Confirm using build files, package names, README files, code structure, or configuration files.
+---
+
+## 1. Project Inventory
+
+Using `list_repos` and the files you read, identify the repos/modules relevant to this SR: purpose, tech stack, build system, entry points, migrations, configuration, and dependencies between them. Confirm purpose from build files, package names or code — not from folder names alone. Only describe what you verified; keep this concise.
 
 ---
 

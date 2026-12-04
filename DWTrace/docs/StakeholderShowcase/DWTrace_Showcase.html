@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DWTrace | See which DICOM tags DoseWatch uses, and where</title>
+<meta name="description" content="Interactive overview of DWTrace for stakeholders.">
+<style>
+:root{
+  --purple:#6022A6; --turquoise:#45B2C5; --yellow:#F8D754; --green:#19BB7C; --coral:#F37F63;
+  --gray:#E4E4E4; --white:#FFFFFF; --black:#000000;
+  --font:"Source Sans Pro",Calibri,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);color:var(--black);background:var(--white);line-height:1.45;font-size:18px}
+h1,h2,h3{font-weight:700;margin:0;line-height:1.15}
+h1{font-size:clamp(34px,5vw,56px)}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:12px}
+h3{font-size:20px}
+p{margin:0 0 12px}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+section{padding:72px 0}
+.lead{font-size:20px;max-width:760px}
+.purple{background:var(--purple);color:var(--white)}
+.gray{background:var(--gray)}
+/* top navigation */
+nav{position:sticky;top:0;z-index:5;background:var(--purple);color:var(--white)}
+nav .wrap{display:flex;gap:6px;align-items:center;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+nav strong{margin-right:14px;white-space:nowrap}
+nav a{color:var(--white);text-decoration:none;padding:6px 12px;border-radius:999px;white-space:nowrap;font-size:16px}
+nav a:hover,nav a:focus-visible{background:var(--white);color:var(--black);outline:none}
+/* hero */
+.hero{padding:88px 0 96px}
+.hero p{font-size:22px;max-width:700px;margin-top:18px}
+.hero .dots{display:flex;gap:14px;margin-top:40px;align-items:center}
+.hero .dots i{display:block;width:34px;height:34px;border-radius:50%}
+.hero .dots b{display:block;height:3px;width:40px;background:var(--white)}
+/* cards */
+.grid{display:grid;gap:20px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.g6{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.card{background:var(--gray);border-radius:14px;padding:24px}
+.card.white{background:var(--white)}
+.num{display:inline-flex;width:40px;height:40px;border-radius:50%;background:var(--purple);color:var(--white);font-weight:700;align-items:center;justify-content:center;margin-bottom:14px}
+.chip{display:inline-block;border-radius:999px;padding:4px 14px;font-size:15px;font-weight:700;color:var(--black)}
+.chip.configured{background:var(--turquoise)}.chip.stored{background:var(--green)}
+.chip.observed{background:var(--purple);color:var(--white)}.chip.unknown{background:var(--gray)}
+.chip.warn{background:var(--coral)}.chip.ok{background:var(--green)}.chip.hi{background:var(--yellow)}
+.chip.off{background:var(--white);color:var(--black);border:2px solid var(--gray)}
+/* segmented controls */
+.seg{display:inline-flex;flex-wrap:wrap;gap:8px;margin:18px 0 26px}
+.seg button{font:inherit;font-weight:700;border:2px solid var(--purple);background:var(--white);color:var(--black);border-radius:999px;padding:8px 18px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--purple);color:var(--white)}
+.seg button:focus-visible{outline:3px solid var(--black);outline-offset:2px}
+/* sources diagram */
+.flow{display:grid;grid-template-columns:1fr 70px 190px 70px 1fr;align-items:center;gap:8px}
+.flow .srcs{display:grid;gap:12px}
+.src{border-radius:12px;padding:14px 16px;color:var(--black)}
+.src small{display:block;font-size:15px}
+.arrow{font-size:34px;text-align:center;font-weight:700}
+.hub{background:var(--purple);color:var(--white);border-radius:14px;padding:30px 12px;text-align:center;font-size:26px;font-weight:700;transition:opacity .3s}
+.out{background:var(--gray);border-radius:14px;padding:20px}
+.out li{margin:6px 0}
+.today .hub,.today .out,.today .arrow.r{opacity:.25}
+.scatter{display:none;margin-top:18px;font-size:19px}
+.today .scatter{display:block}
+.with .only-today{display:none}
+@media (max-width:860px){.flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg)}}
+/* pipeline */
+.pipe{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.pipe button{font:inherit;text-align:left;border:0;border-radius:12px;background:var(--gray);padding:14px 14px 16px;cursor:pointer;color:var(--black)}
+.pipe button .num{margin-bottom:8px}
+.pipe button[aria-pressed="true"]{background:var(--purple);color:var(--white)}
+.pipe button[aria-pressed="true"] .num{background:var(--white);color:var(--black)}
+.pipe button:focus-visible{outline:3px solid var(--black);outline-offset:2px}
+@media (max-width:900px){.pipe{grid-template-columns:repeat(2,1fr)}}
+.panel{margin-top:22px;border-radius:14px;background:var(--gray);padding:26px;display:grid;grid-template-columns:1.3fr 1fr;gap:26px}
+.panel h3{margin-bottom:8px}
+.panel dl{margin:0}.panel dt{font-weight:700;margin-top:12px}.panel dd{margin:2px 0 0}
+@media (max-width:760px){.panel{grid-template-columns:1fr}}
+/* evidence demo */
+.demo{display:grid;grid-template-columns:300px 1fr;gap:24px}
+@media (max-width:820px){.demo{grid-template-columns:1fr}}
+.cases{display:grid;gap:10px;align-content:start}
+.cases button{font:inherit;text-align:left;border:2px solid var(--white);background:var(--white);border-radius:12px;padding:12px 14px;cursor:pointer;color:var(--black)}
+.cases button[aria-pressed="true"]{border-color:var(--purple)}
+.cases button small{display:block;font-size:15px}
+.cases button:focus-visible{outline:3px solid var(--black);outline-offset:2px}
+.stage{background:var(--white);border-radius:14px;padding:26px}
+.layers{display:grid;gap:12px;margin-top:14px}
+.layer{display:grid;grid-template-columns:200px 1fr;gap:14px;align-items:center;padding:12px 14px;border-radius:12px;background:var(--gray);opacity:.35;transition:opacity .3s}
+.layer.on{opacity:1}
+.verdict{margin-top:18px;padding:16px 18px;border-radius:12px;background:var(--purple);color:var(--white);font-size:19px}
+.tag{font-size:26px;font-weight:700}
+.tag small{font-size:17px;font-weight:400;display:block}
+@media (max-width:620px){.layer{grid-template-columns:1fr}}
+/* stats */
+.stat{background:var(--white);border-radius:14px;padding:22px}
+.stat b{display:block;font-size:46px;color:var(--purple);line-height:1.05}
+/* architecture */
+.arch{display:grid;grid-template-columns:1fr 60px 1fr 60px 1fr;gap:8px;align-items:stretch}
+.arch .box{background:var(--gray);border-radius:14px;padding:20px}
+.arch .box ul{margin:8px 0 0;padding-left:20px}
+.arch .item{background:var(--white);border-radius:10px;padding:8px 12px;margin-top:8px}
+.arch .mid{display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:700;position:relative}
+.pulse{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--purple);left:6px;animation:move 2.4s linear infinite}
+@keyframes move{0%{left:2px;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:40px;opacity:0}}
+@media (max-width:860px){.arch{grid-template-columns:1fr}.arch .mid{transform:rotate(90deg);height:40px}}
+@media (prefers-reduced-motion:reduce){.pulse{animation:none;opacity:1}html{scroll-behavior:auto}.layer{transition:none}}
+.safety{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.safety .chip{font-size:16px;padding:8px 16px}
+/* roles */
+.roles{display:grid;grid-template-columns:260px 1fr;gap:24px}
+@media (max-width:820px){.roles{grid-template-columns:1fr}}
+.rolelist{display:grid;gap:8px;align-content:start}
+.rolelist button{font:inherit;font-weight:700;text-align:left;border:0;background:var(--white);border-radius:12px;padding:12px 14px;cursor:pointer;color:var(--black)}
+.rolelist button[aria-pressed="true"]{background:var(--purple);color:var(--white)}
+.rolelist button:focus-visible{outline:3px solid var(--black);outline-offset:2px}
+/* timeline */
+.weeks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+@media (max-width:760px){.two{grid-template-columns:1fr}}
+.item-chip{display:block;border-radius:12px;padding:14px 16px;margin-bottom:12px;color:var(--black);font-weight:600}
+.item-chip.ok{background:var(--green)}.item-chip.warn{background:var(--coral)}
+footer{padding:40px 0}
+.note{font-size:15px}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><div class="wrap">
+  <strong>DWTrace</strong>
+  <a href="#problem">Problem</a><a href="#sources">Four sources</a><a href="#journey">Journey</a><a href="#evidence">Evidence</a><a href="#investigate">Investigate</a>
+  <a href="#scale">Scale</a><a href="#runtime">Runtime</a><a href="#who">Who it helps</a><a href="#status">Status</a><a href="#pilot">Pilot</a>
+</div></nav>
+
+<header class="purple hero"><div class="wrap">
+  <h1>See which DICOM tags DoseWatch uses, and where</h1>
+  <p>DWTrace follows one study from ingestion to result and labels every fact as configured, stored or observed, so a rule is never mistaken for an event.</p>
+  <div class="dots" aria-hidden="true">
+    <i style="background:var(--turquoise)"></i><b></b><i style="background:var(--green)"></i><b></b><i style="background:var(--yellow)"></i><b></b><i style="background:var(--coral)"></i><b></b><i style="background:var(--white)"></i>
+  </div>
+</div></header>
+
+<section id="problem"><div class="wrap">
+  <h2>Three questions with no single place to answer them today</h2>
+  <p class="lead">The answers exist, but they are spread across the translator dictionary, the Java source, the database and the logs.</p>
+  <div class="grid g3" style="margin-top:28px">
+    <div class="card"><span class="num">1</span><h3>Which DICOM tags did DoseWatch use for this study?</h3><p style="margin-top:10px">Today: read translator rules in the dictionary, then the Java source, then the stored DICOM.</p></div>
+    <div class="card"><span class="num">2</span><h3>Why is a result missing or a value empty?</h3><p style="margin-top:10px">Today: compare rules, the payload, algorithm code and logs by hand.</p></div>
+    <div class="card"><span class="num">3</span><h3>What happened to an object that never showed up?</h3><p style="margin-top:10px">Today: check the listener queue, processing states and logs separately.</p></div>
+  </div>
+</div></section>
+
+<section id="sources" class="gray"><div class="wrap">
+  <h2>DWTrace joins four sources into one study view</h2>
+  <p class="lead">Each source answers part of the question. DWTrace keeps them apart and labelled.</p>
+  <div class="seg" role="group" aria-label="Compare today with DWTrace">
+    <button type="button" id="btn-today" aria-pressed="false">Today</button>
+    <button type="button" id="btn-with" aria-pressed="true">With DWTrace</button>
+  </div>
+  <div id="sourcesFlow" class="with">
+    <div class="flow">
+      <div class="srcs">
+        <div class="src" style="background:var(--turquoise)"><b>Translator dictionary</b><small>452 translators, 10,535 rules, 1,113 DICOM and SR paths</small></div>
+        <div class="src" style="background:var(--turquoise)"><b>DoseWatch source code</b><small>21 calculation families, 4,895 log statements</small></div>
+        <div class="src" style="background:var(--green)"><b>Database</b><small>Studies, messages, stored DICOM, processing states</small></div>
+        <div class="src" style="background:var(--purple);color:var(--white)"><b>Runtime agent</b><small>Tag reads and ingestion decisions as they happen</small></div>
+      </div>
+      <div class="arrow r" aria-hidden="true">&rarr;</div>
+      <div class="hub">DWTrace</div>
+      <div class="arrow r" aria-hidden="true">&rarr;</div>
+      <div class="out"><b>One study view</b><ul><li>Tags used by a study</li><li>Translator selection</li><li>Ingestion outcome</li><li>Matching log lines</li></ul></div>
+    </div>
+    <div class="scatter card white"><b>Today a person does the joining.</b> They open the dictionary SQL, search the Java source, query the database and grep the logs, then reconcile the four by hand. Each step is a separate tool and a separate chance to mix up what is configured with what happened.</div>
+  </div>
+</div></section>
+
+<section id="journey"><div class="wrap">
+  <h2>One trace from ingestion to result</h2>
+  <p class="lead">Select a stage to see what DWTrace shows and which kind of evidence backs it.</p>
+  <div class="pipe" id="pipe" role="group" aria-label="Processing stages"></div>
+  <div class="panel" id="panel" aria-live="polite"></div>
+</div></section>
+
+<section id="evidence" class="gray"><div class="wrap">
+  <h2>Presence is not use: every row carries an evidence label</h2>
+  <p class="lead">A tag in a file does not mean it was used. A rule existing does not mean it ran. DWTrace never turns a gap into a zero.</p>
+  <div class="grid g4" style="margin:26px 0 34px">
+    <div class="card white"><span class="chip configured">Configured</span><p style="margin-top:10px">A rule or source code says it should be read.</p></div>
+    <div class="card white"><span class="chip stored">Stored</span><p style="margin-top:10px">The value or state is in a database row or payload.</p></div>
+    <div class="card white"><span class="chip observed">Observed at runtime</span><p style="margin-top:10px">The running code read it, recorded by the agent.</p></div>
+    <div class="card white"><span class="chip unknown">Unknown</span><p style="margin-top:10px">No evidence either way. Never shown as zero.</p></div>
+  </div>
+  <h3>Try it: build up the evidence for one tag</h3>
+  <div class="demo" style="margin-top:14px">
+    <div class="cases" id="cases" role="group" aria-label="Example tags"></div>
+    <div class="stage">
+      <div class="tag" id="tagName"></div>
+      <div class="seg" role="group" aria-label="Evidence layers" style="margin:14px 0 0">
+        <button type="button" id="step1" aria-pressed="false">1 Add configured</button>
+        <button type="button" id="step2" aria-pressed="false">2 Add stored</button>
+        <button type="button" id="step3" aria-pressed="false">3 Add observed</button>
+      </div>
+      <div class="layers" id="layers"></div>
+      <div class="verdict" id="verdict" aria-live="polite"></div>
+      <p class="note" id="provenance" style="margin-top:12px"></p>
+    </div>
+  </div>
+</div></section>
+
+<section id="investigate"><div class="wrap">
+  <h2>From a question to a shareable answer</h2>
+  <p class="lead">The Investigate tab starts with what to look at first, then lets you dig in. No database yet? A synthetic demo study lets anyone try all of it.</p>
+  <div class="grid g3" style="margin-top:26px">
+    <div class="card"><span class="num">1</span><h3>What to look at first</h3><p style="margin-top:8px">A short, ranked list of issues with the reason and the next step.</p></div>
+    <div class="card"><span class="num">2</span><h3>Why is this missing?</h3><p style="margin-top:8px">A step-by-step answer: rule, payload, runtime read, calculations, storage.</p></div>
+    <div class="card"><span class="num">3</span><h3>Compare two studies</h3><p style="margin-top:8px">The differences in translators, tags, rules and outcomes.</p></div>
+    <div class="card"><span class="num">4</span><h3>Check a tag\u2019s reach</h3><p style="margin-top:8px">Which translators, calculations and columns a tag affects before you change it.</p></div>
+    <div class="card"><span class="num">5</span><h3>Share the result</h3><p style="margin-top:8px">CSV, a ticket note, or a customer-safe report with identifiers left out.</p></div>
+    <div class="card"><span class="num">6</span><h3>Try it without a database</h3><p style="margin-top:8px">A synthetic study that uses a real translator from your dictionary.</p></div>
+  </div>
+</div></section>
+
+<section id="scale"><div class="wrap">
+  <h2>The scale it works at</h2>
+  <p class="lead">These are the sizes of what a person would otherwise search by hand. They are inventories from the local dictionary and source checkout, not production usage counts.</p>
+  <div class="grid g6" id="stats" style="margin-top:26px"></div>
+</div></section>
+
+<section id="runtime" class="gray"><div class="wrap">
+  <h2>The runtime part changes no DoseWatch code</h2>
+  <p class="lead">A small Java agent is attached when DoseWatch starts. It records metadata about which tags are read and which ingestion decisions are made. DWTrace reads the result.</p>
+  <div class="arch" style="margin-top:26px">
+    <div class="box"><h3>DoseWatch JVMs</h3>
+      <div class="item">Translator host</div><div class="item">SerphyLink</div><div class="item">dicom-listener</div>
+      <div style="margin-top:12px"><span class="chip observed">DWTrace agent (-javaagent)</span></div></div>
+    <div class="mid" aria-hidden="true"><span class="pulse"></span>&rarr;</div>
+    <div class="box"><h3>Event files</h3><ul><li>JSON lines</li><li>Metadata only</li><li>Hashed identifiers</li><li>No DICOM values</li></ul></div>
+    <div class="mid" aria-hidden="true"><span class="pulse"></span>&rarr;</div>
+    <div class="box"><h3>DWTrace</h3><ul><li>Reads the files</li><li>Labels each tag</li><li>Shows the study trace</li><li>Reports coverage</li></ul></div>
+  </div>
+  <div class="safety">
+    <span class="chip ok">Off by default</span><span class="chip ok">No DICOM values</span><span class="chip ok">Hashed identifiers</span>
+    <span class="chip ok">Drops rather than blocks</span><span class="chip ok">A failure never stops DoseWatch</span><span class="chip ok">No DoseWatch code change</span>
+  </div>
+</div></section>
+
+<section id="who"><div class="wrap">
+  <h2>Who it helps</h2>
+  <p class="lead">Intended uses to confirm in a pilot. Select a role.</p>
+  <div class="roles" style="margin-top:22px">
+    <div class="rolelist" id="rolelist" role="group" aria-label="Roles"></div>
+    <div class="card" id="roleCard" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section id="status" class="gray"><div class="wrap">
+  <h2>What is proven, and what is not yet</h2>
+  <div class="two" style="margin-top:22px">
+    <div><h3 style="margin-bottom:12px">Shown so far</h3>
+      <span class="item-chip ok">91 DWTrace tests and 12 agent tests pass</span>
+      <span class="item-chip ok">Agent run on the real translator class: reads recorded, values unchanged</span>
+      <span class="item-chip ok">DWTrace reads the agent output and labels tags and ingestion decisions</span>
+      <span class="item-chip ok">Read-only run on three real studies in a DoseWatch database; the defects it exposed were fixed</span></div>
+    <div><h3 style="margin-bottom:12px">Not yet done</h3>
+      <span class="item-chip warn">No run on a live DoseWatch server (WildFly, listener) yet</span>
+      <span class="item-chip warn">SerphyLink and listener hooks checked on stand-ins with the real class names</span>
+      <span class="item-chip warn">Refusals inside the external C-STORE library stay unknown</span>
+      <span class="item-chip warn">Studies from before the agent was attached stay unknown</span></div>
+  </div>
+</div></section>
+
+<section id="pilot"><div class="wrap">
+  <h2>Proposed pilot: four weeks on a test system</h2>
+  <p class="lead">A proposal to agree. The aim is to measure, not assume.</p>
+  <div class="weeks" style="margin-top:24px">
+    <div class="card"><span class="num">1</span><h3>Week 1</h3><p>Attach the agent to a test environment.</p></div>
+    <div class="card"><span class="num">2</span><h3>Week 2</h3><p>Process representative studies from two devices.</p></div>
+    <div class="card"><span class="num">3</span><h3>Week 3</h3><p>Answer ten real support questions with and without DWTrace.</p></div>
+    <div class="card"><span class="num">4</span><h3>Week 4</h3><p>Review gaps and decide the next step.</p></div>
+  </div>
+  <div class="two" style="margin-top:26px">
+    <div class="card"><h3>What we would measure</h3><p style="margin-top:8px">Time to answer · answers backed by evidence · links left unresolved</p></div>
+    <div class="card"><h3>What we need</h3><p style="margin-top:8px">A test environment · an owner · ten real questions</p></div>
+  </div>
+</div></section>
+
+<footer class="purple"><div class="wrap">
+  <h3>What DWTrace gives you</h3>
+  <p style="margin-top:10px">One place to ask which tags, which rules and which logs · Evidence you can trust: configured, stored, observed or unknown · A way to start that changes no DoseWatch code</p>
+  <p class="note">Figures are measured from the local dictionary and source checkout, October 2026. The worked examples come from a run on the real translator class with a synthetic DICOM file; no patient data is shown.</p>
+</div></footer>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; };
+
+/* today vs with DWTrace */
+const flow = $('#sourcesFlow');
+function setMode(mode) {
+  flow.className = mode;
+  $('#btn-today').setAttribute('aria-pressed', mode === 'today');
+  $('#btn-with').setAttribute('aria-pressed', mode === 'with');
+}
+$('#btn-today').onclick = () => setMode('today');
+$('#btn-with').onclick = () => setMode('with');
+
+/* journey */
+const stages = [
+  { n: 'Ingestion', show: 'Objects queued, refused at the storage limit, or deferred for a retry.', label: ['observed', 'Observed at runtime'],
+    ask: 'Why did this object never arrive?', from: 'Listener and consumer events recorded by the agent; the listener queue.' },
+  { n: 'Filtering', show: 'Whether a message was discarded, ignored or was a duplicate, with the reason.', label: ['stored', 'Stored'],
+    ask: 'Why was this object not processed?', from: 'The stored processing stage and return code of each message.' },
+  { n: 'Storage', show: 'Which tags are retained in the stored payload, and whether pixel data was kept.', label: ['stored', 'Stored'],
+    ask: 'Which tags did we keep for this study?', from: 'The stored DICOM payload of each message; pixel data decisions from the agent.' },
+  { n: 'Translation', show: 'Which translator applies, which rules read which tag paths, and which tags were read.', label: ['configured', 'Configured, then observed'],
+    ask: 'Which tags does this device’s translator read?', from: 'The translator dictionary and device configuration; reads from the agent.' },
+  { n: 'Computation', show: 'Which calculation families reference each tag or field.', label: ['configured', 'Configured'],
+    ask: 'Which calculations depend on this tag?', from: 'A scan of the DoseWatch source for tag and field references.' },
+  { n: 'Results', show: 'The stored dose results for the study.', label: ['stored', 'Stored'],
+    ask: 'Is the result there, and what fed it?', from: 'Result rows in the database for the selected study.' }
+];
+const pipe = $('#pipe'), panel = $('#panel');
+stages.forEach((s, i) => {
+  const b = el('button', '', `<span class="num">${i + 1}</span><b>${s.n}</b>`);
+  b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+  b.onclick = () => select(i);
+  pipe.appendChild(b);
+});
+function select(i) {
+  [...pipe.children].forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+  const s = stages[i];
+  panel.innerHTML = `<div><h3>${s.n}</h3><p>${s.show}</p><span class="chip ${s.label[0]}">${s.label[1]}</span></div>
+    <dl><dt>A question it answers</dt><dd>${s.ask}</dd><dt>Where the evidence comes from</dt><dd>${s.from}</dd></dl>`;
+}
+select(3);
+
+/* evidence demo */
+const cases = [
+  { id: 'series', name: 'Series number', tag: '(0020,0011)', conf: 'Yes: a translator rule reads it', stored: 'Yes: present in the stored payload',
+    obs: 'Read at runtime, value found', verdict: 'Used as configured. All three layers agree.',
+    prov: 'From a run of the real translator class with a synthetic file.' , states: ['yes', 'yes', 'yes'] },
+  { id: 'absent', name: 'Absent tag', tag: '(0018,9999)', conf: 'Yes: a translator rule reads it', stored: 'No: not in the stored payload',
+    obs: 'Read at runtime, value empty', verdict: 'Configured but missing from the file. This explains an empty value.',
+    prov: 'From a run of the real translator class with a synthetic file.', states: ['yes', 'no', 'yes'] },
+  { id: 'private', name: 'Private vendor tag', tag: '(0019,10xx)', conf: 'No: no rule or source references it', stored: 'Yes: present in the stored payload',
+    obs: 'No read recorded in a traced study', verdict: 'Present but nothing reads it. Presence alone does not make it an input.',
+    prov: 'Illustrative example of the pattern; not taken from a real study.', states: ['no', 'yes', 'none'] },
+  { id: 'untraced', name: 'Study without tracing', tag: '(0018,0060)', conf: 'Yes: a translator rule reads it', stored: 'Yes: present in the stored payload',
+    obs: 'Unknown: the agent was not attached for this study', verdict: 'DWTrace says Unknown, not “not used”. It cannot tell, and it says so.',
+    prov: 'Illustrative example of the pattern; not taken from a real study.', states: ['yes', 'yes', 'unknown'] }
+];
+let current = cases[0], depth = 0;
+const casesEl = $('#cases');
+cases.forEach(c => {
+  const b = el('button', '', `<b>${c.name}</b><small>${c.tag}</small>`);
+  b.type = 'button'; b.setAttribute('aria-pressed', 'false'); b.dataset.id = c.id;
+  b.onclick = () => { current = c; depth = 0; render(); };
+  casesEl.appendChild(b);
+});
+const steps = [$('#step1'), $('#step2'), $('#step3')];
+steps.forEach((b, i) => b.onclick = () => { depth = i + 1; render(); });
+function chipFor(kind, state) {
+  const cls = { configured: 'configured', stored: 'stored', observed: 'observed' }[kind];
+  if (state === 'no' ) return `<span class="chip off">Not present</span>`;
+  if (state === 'unknown') return `<span class="chip unknown">Unknown</span>`;
+  if (state === 'none') return `<span class="chip off">No read recorded</span>`;
+  return `<span class="chip ${cls}">${{ configured: 'Configured', stored: 'Stored', observed: 'Observed at runtime' }[kind]}</span>`;
+}
+function render() {
+  [...casesEl.children].forEach(b => b.setAttribute('aria-pressed', b.dataset.id === current.id));
+  steps.forEach((b, i) => b.setAttribute('aria-pressed', depth > i));
+  $('#tagName').innerHTML = `${current.name}<small>${current.tag}</small>`;
+  const rows = [['configured', current.conf, current.states[0]], ['stored', current.stored, current.states[1]], ['observed', current.obs, current.states[2]]];
+  $('#layers').innerHTML = rows.map((r, i) => `<div class="layer ${depth > i ? 'on' : ''}">${chipFor(r[0], r[2])}<span>${r[1]}</span></div>`).join('');
+  $('#verdict').textContent = depth === 3 ? current.verdict : 'Add the layers one by one to see what each one tells you.';
+  $('#provenance').textContent = depth === 3 ? current.prov : '';
+}
+render();
+
+/* stats: static figures. No count-up animation, so a throttled tab, screenshot or print never shows a partial number. */
+const stats = [[452, 'translators'], [10535, 'translator rules'], [1113, 'DICOM and SR paths'], [2092, 'device configurations'], [4895, 'log statements indexed'], [21, 'calculation families']];
+const statsEl = $('#stats');
+stats.forEach(([n, label]) => statsEl.appendChild(el('div', 'stat', `<b>${n.toLocaleString('en-US')}</b>${label}`)));
+
+/* roles */
+const roles = [
+  ['Support and service engineers', 'Ask why a value is missing and get the rule, the payload and the read in one place.', 'Why is this study’s organ dose missing?'],
+  ['Developers and testers', 'See which tags, translators and log lines a change touches before it ships.', 'What does changing this translator rule affect?'],
+  ['Clinical applications', 'See which tags feed each dose calculation, by device and vendor.', 'Which tags does this calculation depend on for this device?'],
+  ['Quality and regulatory', 'Labels separate what was configured from what happened, so claims match evidence.', 'Was this tag configured, stored or actually read?'],
+  ['Customers', 'A customer view explains what data DoseWatch uses, without internal detail.', 'What data from my scanner does DoseWatch use?']
+];
+const roleList = $('#rolelist'), roleCard = $('#roleCard');
+roles.forEach((r, i) => {
+  const b = el('button', '', r[0]); b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+  b.onclick = () => showRole(i); roleList.appendChild(b);
+});
+function showRole(i) {
+  [...roleList.children].forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+  roleCard.innerHTML = `<h3>${roles[i][0]}</h3><p style="margin-top:10px">${roles[i][1]}</p><p><b>A question it answers</b><br>${roles[i][2]}</p>`;
+}
+showRole(0);
+</script>
+</body>
+</html>

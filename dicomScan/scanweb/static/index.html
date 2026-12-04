@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DICOM scan reports</title>
+<style>
+  :root { --purple:#6022A6; --line:#E4E4E4; --surface:#F6F6F6; --green:#19BB7C; --yellow:#F8D754; --coral:#F37F63; --turq:#45B2C5; --black:#000; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Source Sans Pro","Source Sans 3",Calibri,system-ui,sans-serif; color:var(--black); background:#fff; font-size:15px; line-height:1.5; }
+  header { background:var(--purple); color:#fff; }
+  .bar { max-width:1100px; margin:0 auto; padding:0 20px; height:64px; display:flex; align-items:center; justify-content:space-between; }
+  .brand { display:flex; align-items:center; gap:12px; }
+  .badge-logo { width:36px; height:36px; border-radius:6px; background:#fff; color:var(--purple); display:grid; place-items:center; font-weight:700; font-size:13px; }
+  .brand b { display:block; font-weight:600; line-height:1.2; } .brand small { color:rgba(255,255,255,.85); font-size:12px; }
+  nav { display:flex; gap:4px; } nav button { background:none; border:0; color:#fff; padding:8px 14px; border-radius:6px; font:inherit; font-weight:600; cursor:pointer; }
+  nav button:hover { background:rgba(255,255,255,.15); } nav button.on { background:#fff; color:var(--purple); }
+  main { max-width:1100px; margin:0 auto; padding:28px 20px 60px; }
+  h1 { font-size:30px; line-height:1.2; margin:0 0 6px; font-weight:600; } h2 { font-size:20px; margin:0 0 10px; font-weight:600; } h3 { font-size:16px; margin:0; font-weight:600; }
+  p.lead { margin:0 0 20px; color:#333; max-width:720px; }
+  .card { border:1px solid var(--line); border-radius:8px; padding:22px; background:#fff; margin-bottom:18px; }
+  label { display:block; font-weight:600; margin-bottom:6px; }
+  input[type=text] { width:100%; padding:11px 13px; border:1px solid var(--line); border-radius:6px; font:inherit; }
+  input[type=text]:focus, button:focus-visible, select:focus { outline:2px solid var(--purple); outline-offset:1px; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; } .grow { flex:1; min-width:260px; }
+  button.primary { background:var(--purple); color:#fff; border:0; border-radius:6px; padding:11px 22px; font:inherit; font-weight:600; cursor:pointer; }
+  button.secondary { background:#fff; color:var(--purple); border:1px solid var(--purple); border-radius:6px; padding:9px 16px; font:inherit; font-weight:600; cursor:pointer; }
+  button.ghost { background:none; border:0; padding:6px 10px; border-radius:6px; font:inherit; cursor:pointer; color:var(--black); } button.ghost:hover { background:var(--line); }
+  button:disabled { opacity:.4; cursor:not-allowed; } button.primary:hover { filter:brightness(.9); }
+  .hint { color:#555; font-size:13px; } .check { display:flex; gap:8px; align-items:flex-start; font-weight:400; margin-top:14px; cursor:pointer; }
+  .chip { display:inline-block; padding:1px 8px; border-radius:4px; font-size:12px; font-weight:600; background:var(--line); color:#000; white-space:nowrap; }
+  .g { background:var(--green); } .y { background:var(--yellow); } .c { background:var(--coral); } .t { background:var(--turq); }
+  .progress { height:6px; background:var(--line); border-radius:4px; overflow:hidden; margin:12px 0; } .progress > i { display:block; height:100%; background:var(--purple); transition:width .3s; }
+  .mono { font-family:Consolas,"Cascadia Code",monospace; font-size:13px; word-break:break-all; }
+  .alert { border-left:4px solid var(--coral); background:var(--surface); padding:12px 16px; margin-bottom:16px; }
+  .ok { border-left-color:var(--green); }
+  table { width:100%; border-collapse:collapse; font-size:14px; } th { background:var(--surface); text-align:left; padding:8px 10px; border:1px solid var(--line); font-weight:600; } td { padding:8px 10px; border:1px solid var(--line); vertical-align:top; }
+  .stats { display:flex; gap:12px; flex-wrap:wrap; margin:14px 0 6px; } .stat { border:1px solid var(--line); border-radius:8px; padding:10px 16px; min-width:120px; } .stat b { display:block; font-size:24px; line-height:1.1; }
+  .tabs { display:flex; gap:4px; border-bottom:1px solid var(--line); margin:18px 0 14px; } .tabs button { background:none; border:0; border-bottom:3px solid transparent; padding:9px 14px; font:inherit; font-weight:600; cursor:pointer; color:#444; } .tabs button.on { color:var(--purple); border-bottom-color:var(--purple); }
+  details { border:1px solid var(--line); border-radius:8px; margin-bottom:10px; } summary { cursor:pointer; padding:12px 16px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; } details[open] summary { border-bottom:1px solid var(--line); } .inner { padding:12px 16px; overflow-x:auto; }
+  ul.clean { margin:6px 0 0; padding-left:20px; } ul.clean li { margin-bottom:5px; }
+  .modal { position:fixed; inset:0; background:rgba(0,0,0,.45); display:none; place-items:center; z-index:10; } .modal.on { display:grid; }
+  .sheet { background:#fff; width:min(640px,94vw); max-height:84vh; border-radius:10px; display:flex; flex-direction:column; }
+  .sheet header { background:none; color:#000; padding:14px 18px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; gap:10px; }
+  .sheet .list { overflow:auto; padding:6px; } .sheet .list button { display:block; width:100%; text-align:left; padding:9px 12px; background:none; border:0; border-radius:6px; font:inherit; cursor:pointer; } .sheet .list button:hover { background:var(--surface); }
+  .sheet footer { padding:12px 18px; border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:10px; align-items:center; }
+  .empty { padding:40px 10px; text-align:center; color:#444; } [hidden] { display:none !important; }
+  .recent { display:flex; justify-content:space-between; gap:14px; align-items:flex-start; padding:14px 0; border-bottom:1px solid var(--line); }
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <div class="brand"><span class="badge-logo">DS</span><span><b>DICOM scan reports</b><small>Acquisition-duration tag availability</small></span></div>
+  <nav aria-label="Main">
+    <button data-tab="scan" class="on">Scan a folder</button>
+    <button data-tab="find">Find a study</button>
+    <button data-tab="recent">Recent</button>
+  </nav>
+</div></header>
+
+<main>
+  <!-- Scan -->
+  <section id="tab-scan">
+    <h1>Scan a folder of DICOM studies</h1>
+    <p class="lead">Reads only the DICOM headers (never pixel data). Every folder containing .dcm files is reported per study, and all series are rolled up by scanner (manufacturer, model, modality).</p>
+    <form class="card" id="scanForm">
+      <label for="root">Folder to scan</label>
+      <div class="row">
+        <input class="grow" type="text" id="root" placeholder="C:\Users\you\Downloads\Studies" autocomplete="off" spellcheck="false">
+        <button type="button" class="secondary" id="browseBtn">Browse…</button>
+        <button type="submit" class="primary" id="scanBtn">Scan</button>
+      </div>
+      <label class="check"><input type="checkbox" id="writeReports"><span>Also save report files next to each study, like the original scripts<br><span class="hint">Off by default, so scanning never changes your folders.</span></span></label>
+    </form>
+    <div id="scanError" class="alert" hidden></div>
+    <div id="scanProgress" class="card" hidden>
+      <div class="row" style="justify-content:space-between"><h2 id="progTitle">Scanning…</h2><button class="secondary" id="cancelBtn">Stop</button></div>
+      <div class="progress"><i id="progBar" style="width:3%"></i></div>
+      <div class="hint" id="progText"></div><div class="mono hint" id="progCurrent"></div>
+    </div>
+    <div id="scanResults" hidden></div>
+  </section>
+
+  <!-- Find -->
+  <section id="tab-find" hidden>
+    <h1>Find which folder holds a study</h1>
+    <p class="lead">Searches every file under a folder for a StudyInstanceUID, whatever the file extension. Handy when a study has been copied around.</p>
+    <form class="card" id="findForm">
+      <label for="findRoot">Folder to search</label>
+      <div class="row"><input class="grow" type="text" id="findRoot" autocomplete="off" spellcheck="false"><button type="button" class="secondary" id="findBrowse">Browse…</button></div>
+      <label for="uid" style="margin-top:14px">StudyInstanceUID</label>
+      <div class="row"><input class="grow mono" type="text" id="uid" placeholder="1.2.840.113619.2.…" autocomplete="off" spellcheck="false"><button type="submit" class="primary">Search</button></div>
+    </form>
+    <div id="findError" class="alert" hidden></div>
+    <div id="findProgress" class="card" hidden><h2>Searching…</h2><div class="progress"><i style="width:100%;opacity:.4"></i></div><div class="hint" id="findText"></div><button class="secondary" id="findCancel" style="margin-top:8px">Stop</button></div>
+    <div id="findResults" hidden></div>
+  </section>
+
+  <!-- Recent -->
+  <section id="tab-recent" hidden>
+    <h1>Recent scans</h1>
+    <p class="lead">Finished scans are kept on this machine so you can reopen them without scanning again.</p>
+    <div id="recentList" class="card"></div>
+  </section>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Choose a folder"><div class="sheet">
+  <header><b>Choose a folder</b><button class="ghost" id="mClose" aria-label="Close">✕</button></header>
+  <div class="row" style="padding:10px 18px 0"><button class="secondary" id="mUp">↑ Up</button><span class="mono hint grow" id="mPath"></span></div>
+  <div class="list" id="mList"></div>
+  <footer><span class="hint" id="mInfo"></span><button class="primary" id="mUse">Use this folder</button></footer>
+</div></div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function api(path, opts) {
+  const r = await fetch(path, opts);
+  if (!r.ok) { let m = 'Request failed (' + r.status + ')'; try { const j = await r.json(); m = typeof j.detail === 'string' ? j.detail : (j.detail && j.detail[0] && j.detail[0].msg) || m; } catch (e) {} throw new Error(m); }
+  return r.json();
+}
+const post = (p, body) => api(p, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+
+/* tabs */
+function show(tab) {
+  for (const t of ['scan', 'find', 'recent']) $('tab-' + t).hidden = t !== tab;
+  document.querySelectorAll('nav button').forEach((b) => b.classList.toggle('on', b.dataset.tab === tab));
+  if (tab === 'recent') loadRecent();
+}
+document.querySelectorAll('nav button').forEach((b) => b.onclick = () => show(b.dataset.tab));
+
+/* folder picker */
+let pickTarget = null, pickPath = '', pickParent = null;
+async function loadDir(path) {
+  try {
+    const d = await api('/api/browse?path=' + encodeURIComponent(path || ''));
+    pickPath = d.path; pickParent = d.parent;
+    $('mPath').textContent = d.path || 'This computer';
+    $('mUp').disabled = d.parent === null;
+    const items = (d.shortcuts || []).map((s) => '<button data-p="' + esc(s.path) + '"><b>' + esc(s.name) + '</b> <span class="hint">' + esc(s.path) + '</span></button>');
+    d.entries.forEach((e) => items.push('<button data-p="' + esc(e.path) + '">📁 ' + esc(e.name) + '</button>'));
+    $('mList').innerHTML = items.join('') || '<div class="empty">No sub-folders here.</div>';
+    $('mList').querySelectorAll('button').forEach((b) => b.onclick = () => loadDir(b.dataset.p));
+    $('mInfo').textContent = d.path ? (d.dcmHere ? d.dcmHere + ' .dcm file(s) in this folder' : 'No .dcm files directly in this folder') : '';
+    $('mUse').disabled = !d.path;
+  } catch (e) { $('mList').innerHTML = '<div class="alert">' + esc(e.message) + '</div>'; }
+}
+function openPicker(input) { pickTarget = input; $('modal').classList.add('on'); loadDir(input.value.trim()).catch(() => loadDir('')); }
+$('browseBtn').onclick = () => openPicker($('root'));
+$('findBrowse').onclick = () => openPicker($('findRoot'));
+$('mClose').onclick = () => $('modal').classList.remove('on');
+$('mUp').onclick = () => loadDir(pickParent || '');
+$('mUse').onclick = () => { pickTarget.value = pickPath; $('modal').classList.remove('on'); };
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('modal').classList.remove('on'); });
+
+/* job polling */
+let timer = null;
+function poll(id, onTick, onDone) {
+  clearInterval(timer);
+  timer = setInterval(async () => {
+    try {
+      const s = await api('/api/scans/' + id);
+      onTick(s);
+      if (['done', 'failed', 'cancelled'].includes(s.status)) { clearInterval(timer); onDone(s); }
+    } catch (e) { clearInterval(timer); onDone({ status: 'failed', error: e.message }); }
+  }, 700);
+}
+let currentJob = null;
+
+/* scan */
+$('scanForm').onsubmit = async (ev) => {
+  ev.preventDefault();
+  $('scanError').hidden = true; $('scanResults').hidden = true;
+  $('scanBtn').disabled = true;
+  try {
+    const job = await post('/api/scans', { root: $('root').value, writeReports: $('writeReports').checked });
+    currentJob = job.id; $('scanProgress').hidden = false; $('progBar').style.width = '3%';
+    poll(job.id, (s) => {
+      const pct = s.foldersTotal ? Math.max(3, Math.round(100 * s.foldersDone / s.foldersTotal)) : 3;
+      $('progBar').style.width = pct + '%';
+      $('progText').textContent = s.foldersTotal ? s.foldersDone + ' of ' + s.foldersTotal + ' folders · ' + s.filesDone + ' files' : 'Looking for DICOM folders…';
+      $('progCurrent').textContent = s.current;
+    }, async (s) => {
+      $('scanProgress').hidden = true; $('scanBtn').disabled = false;
+      if (s.status === 'failed') { showError('scanError', s.error || 'The scan failed.'); return; }
+      await renderResults(job.id, s.status === 'cancelled');
+    });
+  } catch (e) { showError('scanError', e.message); $('scanBtn').disabled = false; }
+};
+$('cancelBtn').onclick = () => currentJob && api('/api/scans/' + currentJob + '/cancel', { method: 'POST' }).catch(() => {});
+function showError(id, msg) { const el = $(id); el.hidden = false; el.innerHTML = '<b>Could not complete</b><br>' + esc(msg); }
+
+/* results */
+function availChip(txt) {
+  const m = /^(\d+)\/(\d+)/.exec(txt || '');
+  if (!m) return '<span class="chip">' + esc(txt) + '</span>';
+  const a = +m[1], b = +m[2];
+  return '<span class="chip ' + (a === 0 ? '' : a === b ? 'g' : 'y') + '">' + esc(txt) + '</span>';
+}
+function sourceChip(txt) {
+  const none = String(txt).startsWith('NONE');
+  return '<span class="chip ' + (none ? 'c' : 'g') + '">' + esc(none ? 'No usable timestamp' : 'Usable') + '</span> <span class="hint">' + esc(txt) + '</span>';
+}
+function studyHtml(study) {
+  const rows = study.series.map((s) => {
+    const avail = s.TagAvailability_usedByAcquisitionDurationFeature;
+    const present = Object.keys(avail).filter((k) => !String(avail[k]).startsWith('0/'));
+    return '<tr><td>' + esc(s.Modality) + '</td><td>' + esc(s.Manufacturer) + '<br><span class="hint">' + esc(s.ManufacturerModelName) + '</span></td>'
+      + '<td>' + esc(s.SeriesDescription || '—') + '<div class="mono hint">' + esc(s.SeriesInstanceUID) + '</div></td><td>' + s.NumInstances + '</td>'
+      + '<td>' + sourceChip(s.AcquisitionTimestampSource_asUsedByCapture) + '</td>'
+      + '<td>' + (present.length ? present.map((k) => '<div>' + esc(k) + ' ' + availChip(avail[k]) + '</div>').join('') : '<span class="hint">none of the tracked tags</span>') + '</td></tr>';
+  }).join('');
+  const errs = study.parse_errors.length ? '<div class="alert">' + study.parse_errors.length + ' file(s) could not be read, e.g. ' + esc(study.parse_errors[0][0]) + ': ' + esc(study.parse_errors[0][1]) + '</div>' : '';
+  return errs + '<table><thead><tr><th>Modality</th><th>Scanner</th><th>Series</th><th>Instances</th><th>Acquisition timestamp</th><th>Tags present</th></tr></thead><tbody>' + rows + '</tbody></table>';
+}
+function categoryHtml(cat, md) {
+  const title = cat.modality + ' - ' + cat.manufacturer + ' / ' + cat.model;
+  const section = md.split('\n## ').find((p) => p.startsWith(title)) || '';
+  const lines = section.split('\n');
+  const table = lines.filter((l) => l.startsWith('| ') && !l.startsWith('| Exact') && !l.startsWith('|---'))
+    .map((l) => l.split('|').slice(1, -1).map((c) => c.trim()));
+  const bullets = lines.filter((l) => l.startsWith('- ') || l.startsWith('  - ')).map((l) => l.trim().slice(2));
+  const rows = table.map((r) => '<tr><td class="mono">' + esc(r[0].split('`').join('')) + '</td><td>' + availChip(r[1]) + '</td><td>' + esc(r[2]) + '</td></tr>').join('');
+  return '<table><thead><tr><th>Exact tag</th><th>Present</th><th>Used for</th></tr></thead><tbody>' + rows + '</tbody></table>'
+    + '<h3 style="margin-top:14px">How the acquisition-duration feature would resolve it</h3><ul class="clean">' + bullets.map((b) => '<li>' + esc(b.split('`').join('')) + '</li>').join('') + '</ul>';
+}
+async function renderResults(id, cancelled) {
+  const d = await api('/api/scans/' + id + '/results');
+  const box = $('scanResults'); box.hidden = false;
+  if (!d.studies) { box.innerHTML = '<div class="card empty"><b>No .dcm files found</b><br>Nothing under ' + esc(d.root) + ' ends in .dcm. Check the folder, or the files may have no extension.</div>'; return; }
+  const noTs = d.studyReports.reduce((n, st) => n + st.series.filter((s) => s.AcquisitionTimestampSource_asUsedByCapture.startsWith('NONE')).length, 0);
+  box.innerHTML = (cancelled ? '<div class="alert">Stopped early. These are partial results.</div>' : '')
+    + (d.written && d.written.length ? '<div class="alert ok">Saved ' + d.written.length + ' report file(s) next to the studies.</div>' : '')
+    + '<h2>Results</h2><div class="mono hint">' + esc(d.root) + '</div>'
+    + '<div class="stats"><div class="stat"><b>' + d.studies + '</b>study folders</div><div class="stat"><b>' + d.series + '</b>series</div><div class="stat"><b>' + d.categories + '</b>scanner categories</div><div class="stat"><b>' + d.filesDone + '</b>files read</div>'
+    + '<div class="stat"><b>' + noTs + '</b>series without a usable timestamp</div></div>'
+    + '<div class="row" style="margin:10px 0"><span class="hint">Download:</span>'
+    + ['studies-csv:Series (CSV)', 'category-csv:Scanner tags (CSV)', 'category-md:Scanner report (Markdown)', 'json:Everything (JSON)'].map((x) => { const [k, l] = x.split(':'); return '<a class="secondary" style="text-decoration:none;padding:7px 12px;border:1px solid var(--purple);border-radius:6px;color:var(--purple);font-weight:600" href="/api/scans/' + id + '/export?kind=' + k + '">' + l + '</a>'; }).join('') + '</div>'
+    + '<div class="tabs"><button class="on" data-r="study">By study</button><button data-r="cat">By scanner</button></div>'
+    + '<div id="rStudy"><input type="text" id="filter" placeholder="Filter by folder, scanner, modality or series" style="margin-bottom:12px">'
+    + d.studyReports.map((st, i) => '<details data-i="' + i + '"' + (d.studyReports.length <= 3 ? ' open' : '') + '><summary><b class="mono">' + esc(st.folder.split('\\').join('/').split('/').slice(-2).join('/')) + '</b>'
+      + '<span class="chip">' + st.num_series + ' series</span><span class="chip">' + st.num_dcm_files + ' files</span>'
+      + (st.series.some((s) => s.AcquisitionTimestampSource_asUsedByCapture.startsWith('NONE')) ? '<span class="chip c">timestamp gap</span>' : '<span class="chip g">timestamps ok</span>')
+      + '<span class="hint mono">' + esc(st.folder) + '</span></summary><div class="inner">' + studyHtml(st) + '</div></details>').join('') + '</div>'
+    + '<div id="rCat" hidden>' + (d.categoryReports.length ? d.categoryReports.map((c) => '<details open><summary><b>' + esc(c.modality) + '</b> ' + esc(c.manufacturer) + ' / ' + esc(c.model)
+      + '<span class="chip">' + c.series.length + ' series</span><span class="chip">' + c.series.reduce((n, s) => n + s.n, 0) + ' instances</span></summary><div class="inner">' + categoryHtml(c, d.categoryMarkdown) + '</div></details>').join('') : '<div class="empty">No scanner categories found.</div>') + '</div>';
+  box.querySelectorAll('.tabs button').forEach((b) => b.onclick = () => {
+    box.querySelectorAll('.tabs button').forEach((x) => x.classList.toggle('on', x === b));
+    $('rStudy').hidden = b.dataset.r !== 'study'; $('rCat').hidden = b.dataset.r !== 'cat';
+  });
+  const f = $('filter');
+  if (f) f.oninput = () => { const q = f.value.toLowerCase(); box.querySelectorAll('#rStudy details').forEach((el) => { el.hidden = q && !el.textContent.toLowerCase().includes(q); }); };
+}
+
+/* find */
+let findJob = null;
+$('findForm').onsubmit = async (ev) => {
+  ev.preventDefault(); $('findError').hidden = true; $('findResults').hidden = true;
+  try {
+    const job = await post('/api/find', { root: $('findRoot').value, studyUid: $('uid').value });
+    findJob = job.id; $('findProgress').hidden = false;
+    poll(job.id, (s) => { $('findText').textContent = s.foldersDone + ' folders · ' + s.filesDone + ' files checked'; }, async (s) => {
+      $('findProgress').hidden = true;
+      if (s.status === 'failed') return showError('findError', s.error);
+      const d = await api('/api/scans/' + job.id + '/results');
+      const box = $('findResults'); box.hidden = false;
+      box.innerHTML = d.matchList.length
+        ? '<div class="card"><h2>' + d.matchList.length + ' folder(s) contain this study</h2>' + d.matchList.map((m) => '<div class="recent"><div><div class="mono">' + esc(m.folder) + '</div><span class="hint">' + m.files + ' matching file(s)</span></div><button class="secondary" data-c="' + esc(m.folder) + '">Copy path</button></div>').join('') + '</div>'
+        : '<div class="card empty"><b>Not found</b><br>No file under ' + esc(d.root) + ' contains that UID in its first 1 MB' + (s.status === 'cancelled' ? ' (search was stopped early)' : '') + '.</div>';
+      box.querySelectorAll('button[data-c]').forEach((b) => b.onclick = () => { navigator.clipboard.writeText(b.dataset.c); b.textContent = 'Copied'; });
+    });
+  } catch (e) { showError('findError', e.message); }
+};
+$('findCancel').onclick = () => findJob && api('/api/scans/' + findJob + '/cancel', { method: 'POST' }).catch(() => {});
+
+/* recent */
+async function loadRecent() {
+  const list = await api('/api/scans').catch(() => []);
+  $('recentList').innerHTML = list.length ? list.map((j) => '<div class="recent"><div><b>' + (j.kind === 'find' ? 'Find ' + esc(j.params.studyUid || '') : 'Scan') + '</b> <span class="chip ' + (j.status === 'done' ? 'g' : j.status === 'failed' ? 'c' : '') + '">' + esc(j.status) + '</span>'
+    + '<div class="mono hint">' + esc(j.root) + '</div><div class="hint">' + new Date(j.started * 1000).toLocaleString() + (j.kind === 'scan' ? ' · ' + j.studies + ' studies · ' + j.series + ' series' : ' · ' + j.matches + ' match(es)') + '</div></div>'
+    + (j.status === 'done' || j.status === 'cancelled' ? '<button class="secondary" data-open="' + j.id + '" data-kind="' + j.kind + '">Open</button>' : '') + '</div>').join('') : '<div class="empty">No scans yet.</div>';
+  $('recentList').querySelectorAll('button[data-open]').forEach((b) => b.onclick = async () => {
+    if (b.dataset.kind === 'scan') { show('scan'); await renderResults(b.dataset.open, false); window.scrollTo(0, 0); }
+    else { show('find'); const d = await api('/api/scans/' + b.dataset.open + '/results'); $('findRoot').value = d.root; $('uid').value = d.params.studyUid || ''; }
+  });
+}
+show('scan');
+</script>
+</body>
+</html>

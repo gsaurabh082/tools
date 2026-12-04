@@ -56,6 +56,7 @@ class Settings:
     jenkins_retry_delay_seconds: int = 30
     jenkins_max_wait_minutes: int = 180
     jenkins_default_origin: str = "https://jenkins-dose.apps.ge-healthcare.net"
+    jenkins_allowed_origins: tuple[str, ...] = ()
 
     gitlab_token: str = ""
     gitlab_default_origin: str = "https://gitlab.apps.ge-healthcare.net"
@@ -85,6 +86,11 @@ class Settings:
             jenkins_default_origin=os.getenv(
                 "JENKINS_DEFAULT_ORIGIN", "https://jenkins-dose.apps.ge-healthcare.net"
             ).rstrip("/"),
+            jenkins_allowed_origins=tuple(
+                origin.strip().rstrip("/")
+                for origin in os.getenv("JENKINS_ALLOWED_ORIGINS", "").split(",")
+                if origin.strip()
+            ),
             gitlab_token=os.getenv("GITLAB_TOKEN", "").strip(),
             gitlab_default_origin=os.getenv(
                 "GITLAB_DEFAULT_ORIGIN", "https://gitlab.apps.ge-healthcare.net"
@@ -112,6 +118,10 @@ def _save(env_path: Path, key: str, value: str) -> None:
 def save_jenkins_credentials(env_path: Path, user: str, token: str) -> None:
     _save(env_path, "JENKINS_USER", user)
     _save(env_path, "JENKINS_API_TOKEN", token)
+
+
+def save_jenkins_user(env_path: Path, user: str) -> None:
+    _save(env_path, "JENKINS_USER", user)
 
 
 def save_gitlab_token(env_path: Path, token: str) -> None:

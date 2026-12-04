@@ -1,6 +1,6 @@
 # WinColima requirements and prerequisites
 
-WinColima is created and owned by Saurabh. The standalone installer embeds the desktop application, Go control plane, self-recovery logic, and WSL bootstrap script; the source checkout is not needed after installation.
+The standalone installer embeds the desktop application, Go control plane, self-recovery logic, and WSL bootstrap script; the source checkout is not needed after installation.
 
 ## Supported host
 

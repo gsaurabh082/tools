@@ -1,0 +1,133 @@
+[11:18:28] 51 repos total; scanning 45 (hosted+proxy), skipping groups
+[11:18:30]   DONE ehl-iso-release [raw]: 6 comps / 6 assets / 5.838 GB
+[11:18:31]   DONE helm [helm]: 15 comps / 15 assets / 0.000 GB
+[11:18:31]   DONE maven.ej-technologies.com [maven2]: 2 comps / 6 assets / 0.004 GB
+[11:18:32]   DONE jzy3d.org [maven2]: 4 comps / 14 assets / 0.001 GB
+[11:18:32]   DONE database-dumps [raw]: 16 comps / 16 assets / 37.207 GB
+[11:18:33]   DONE jfrog [maven2]: 5 comps / 24 assets / 0.008 GB
+[11:18:33]   DONE jaspersoft [maven2]: 4 comps / 5 assets / 0.000 GB
+[11:18:34]   DONE confluent_maven [maven2]: 11 comps / 27 assets / 0.000 GB
+[11:18:34]   DONE quarkus [maven2]: 0 comps / 0 assets / 0.000 GB
+[11:18:37]   DONE spring-proxy [maven2]: 0 comps / 0 assets / 0.000 GB
+[11:18:42]   DONE third-party-npm [npm]: 103 comps / 103 assets / 0.063 GB
+[11:18:50]   DONE third_party [maven2]: 33 comps / 197 assets / 1.547 GB
+[11:18:53]   DONE talend-releases [maven2]: 0 comps / 0 assets / 0.000 GB
+[11:18:56]   DONE talend-custom-libs-snapshot [maven2]: 114 comps / 684 assets / 1.742 GB
+[11:18:58]   DONE dictionaries-snapshot [maven2]: 21 comps / 126 assets / 0.384 GB
+[11:19:02]   DONE eds2-repository [npm]: 267 comps / 267 assets / 1.118 GB
+[11:19:08]   DONE cicd-tools [raw]: 85 comps / 85 assets / 14.380 GB
+[11:19:10]   DONE ehl-iso [raw]: 9 comps / 9 assets / 3.877 GB
+[11:19:19]   DONE dcm4che [maven2]: 238 comps / 995 assets / 0.097 GB
+[11:19:20]   DONE redhat-proxy [maven2]: 279 comps / 651 assets / 0.031 GB
+[11:19:22]   … docker-private: 500 comps, 0.00 GB so far
+[11:19:22]   DONE nroduit_dcm4che [maven2]: 34 comps / 204 assets / 0.836 GB
+[11:19:24]   DONE docker-dose-all [docker]: 0 comps / 0 assets / 0.000 GB
+[11:19:25]   DONE spring-snap [maven2]: 0 comps / 0 assets / 0.000 GB
+[11:19:25]   DONE built-artifacts-npm [npm]: 140 comps / 140 assets / 0.350 GB
+[11:19:28]   DONE talend-snapshots [maven2]: 0 comps / 0 assets / 0.000 GB
+[11:19:32]   DONE jboss [maven2]: 305 comps / 1028 assets / 0.109 GB
+[11:19:34]   DONE dictionaries-release [maven2]: 20 comps / 120 assets / 0.294 GB
+[11:19:37]   DONE jitpack.io [maven2]: 59 comps / 238 assets / 0.019 GB
+[11:19:38]   DONE atlassian [maven2]: 354 comps / 1062 assets / 0.044 GB
+[11:19:47]   DONE atlassian-legacy [maven2]: 258 comps / 692 assets / 0.022 GB
+[11:19:49]   DONE primefaces [maven2]: 3 comps / 10 assets / 0.000 GB
+[11:19:54]   DONE docker-private [docker]: 794 comps / 794 assets / 0.003 GB
+[11:19:56]   DONE imagej [maven2]: 446 comps / 1608 assets / 0.098 GB
+[11:19:58]   DONE talend-updates [maven2]: 8 comps / 16 assets / 2.482 GB
+[11:20:03]   … jenkins-ci: 500 comps, 0.23 GB so far
+[11:20:05]   DONE ge-artifactory-eds-us-east [npm]: 244 comps / 244 assets / 3.756 GB
+[11:20:13]   DONE PIA_packages [raw]: 215 comps / 215 assets / 46.071 GB
+[11:20:24]   … built-artifacts-release: 500 comps, 25.50 GB so far
+[11:20:32]   DONE jenkins-ci [maven2]: 662 comps / 2160 assets / 0.347 GB
+[11:20:40]   … python-private: 490 comps, 2.55 GB so far
+[11:20:40]   DONE python-private [pypi]: 490 comps / 490 assets / 2.545 GB
+[11:20:49]   DONE legacy-serphydose [maven2]: 385 comps / 2147 assets / 4.079 GB
+[11:21:00]   … npm-central-registry: 500 comps, 0.03 GB so far
+[11:21:06]   … pypi: 500 comps, 2.32 GB so far
+[11:21:06]   … built-artifacts-snapshot: 500 comps, 28.81 GB so far
+[11:21:16]   … talend-custom-libs-release: 500 comps, 0.42 GB so far
+[11:21:18]   DONE talend-custom-libs-release [maven2]: 502 comps / 2948 assets / 0.443 GB
+[11:21:30]   … maven-central: 500 comps, 0.38 GB so far
+[11:21:57]   … built-artifacts-release: 1000 comps, 54.25 GB so far
+[11:22:13]   … pypi: 1000 comps, 4.42 GB so far
+[11:22:18]   … npm-central-registry: 1000 comps, 0.06 GB so far
+[11:22:46]   … built-artifacts-snapshot: 1000 comps, 68.93 GB so far
+[11:23:20]   … pypi: 1500 comps, 6.63 GB so far
+[11:23:36]   … built-artifacts-release: 1500 comps, 69.36 GB so far
+[11:23:36]   … npm-central-registry: 1500 comps, 0.11 GB so far
+[11:23:57]   … maven-central: 1000 comps, 0.61 GB so far
+[11:24:28]   … pypi: 2000 comps, 8.18 GB so far
+[11:24:30]   … built-artifacts-snapshot: 1500 comps, 119.99 GB so far
+[11:24:56]   … npm-central-registry: 2000 comps, 0.15 GB so far
+[11:25:14]   … built-artifacts-release: 2000 comps, 89.30 GB so far
+[11:25:36]   … pypi: 2500 comps, 12.61 GB so far
+[11:26:11]   … built-artifacts-snapshot: 2000 comps, 145.98 GB so far
+[11:26:16]   … npm-central-registry: 2500 comps, 0.21 GB so far
+[11:26:22]   … maven-central: 1500 comps, 0.83 GB so far
+[11:26:40]   DONE built-artifacts-snapshot [maven2]: 2150 comps / 13497 assets / 155.024 GB
+[11:26:43]   … pypi: 3000 comps, 14.64 GB so far
+[11:26:51]   … built-artifacts-release: 2500 comps, 137.54 GB so far
+[11:27:31]   … npm-central-registry: 3000 comps, 0.33 GB so far
+[11:27:49]   … pypi: 3500 comps, 15.83 GB so far
+[11:28:28]   … built-artifacts-release: 3000 comps, 160.68 GB so far
+[11:28:39]   … maven-central: 2000 comps, 1.36 GB so far
+[11:28:48]   … npm-central-registry: 3500 comps, 0.59 GB so far
+[11:28:55]   … pypi: 4000 comps, 21.08 GB so far
+[11:30:02]   … pypi: 4500 comps, 22.88 GB so far
+[11:30:05]   … npm-central-registry: 4000 comps, 0.79 GB so far
+[11:30:07]   … built-artifacts-release: 3500 comps, 189.38 GB so far
+[11:30:57]   … maven-central: 2500 comps, 1.63 GB so far
+[11:31:09]   … pypi: 5000 comps, 25.60 GB so far
+[11:31:21]   … npm-central-registry: 4500 comps, 0.86 GB so far
+[11:31:42]   … built-artifacts-release: 4000 comps, 205.17 GB so far
+[11:32:15]   … pypi: 5500 comps, 27.75 GB so far
+[11:32:29]   DONE pypi [pypi]: 5603 comps / 6484 assets / 28.239 GB
+[11:32:37]   … npm-central-registry: 5000 comps, 1.00 GB so far
+[11:33:15]   … built-artifacts-release: 4500 comps, 228.12 GB so far
+[11:33:17]   … maven-central: 3000 comps, 2.12 GB so far
+[11:33:52]   … npm-central-registry: 5500 comps, 1.09 GB so far
+[11:34:52]   … built-artifacts-release: 5000 comps, 255.15 GB so far
+[11:35:04]   … npm-central-registry: 6000 comps, 1.11 GB so far
+[11:35:30]   … maven-central: 3500 comps, 2.31 GB so far
+[11:36:15]   … npm-central-registry: 6500 comps, 1.16 GB so far
+[11:36:23]   … built-artifacts-release: 5500 comps, 290.95 GB so far
+[11:37:26]   … npm-central-registry: 7000 comps, 1.20 GB so far
+[11:37:41]   … maven-central: 4000 comps, 2.51 GB so far
+[11:37:56]   … built-artifacts-release: 6000 comps, 310.78 GB so far
+[11:38:39]   … npm-central-registry: 7500 comps, 1.27 GB so far
+[11:39:31]   … built-artifacts-release: 6500 comps, 334.95 GB so far
+[11:39:53]   … maven-central: 4500 comps, 2.90 GB so far
+[11:39:54]   … npm-central-registry: 8000 comps, 1.42 GB so far
+[11:40:40]   DONE built-artifacts-release [maven2]: 6850 comps / 41103 assets / 353.184 GB
+[11:41:06]   … npm-central-registry: 8500 comps, 1.57 GB so far
+[11:42:04]   … maven-central: 5000 comps, 3.16 GB so far
+[11:42:18]   … npm-central-registry: 9000 comps, 1.79 GB so far
+[11:43:29]   … npm-central-registry: 9500 comps, 1.90 GB so far
+[11:44:12]   … maven-central: 5500 comps, 3.37 GB so far
+[11:44:39]   … npm-central-registry: 10000 comps, 2.00 GB so far
+[11:45:49]   … npm-central-registry: 10500 comps, 2.15 GB so far
+[11:46:21]   … maven-central: 6000 comps, 3.63 GB so far
+[11:46:58]   … npm-central-registry: 11000 comps, 2.17 GB so far
+[11:48:18]   … npm-central-registry: 11500 comps, 2.22 GB so far
+[11:48:46]   … maven-central: 6500 comps, 3.90 GB so far
+[11:49:32]   … npm-central-registry: 12000 comps, 2.29 GB so far
+[11:50:43]   … npm-central-registry: 12500 comps, 2.35 GB so far
+[11:50:58]   … maven-central: 7000 comps, 4.21 GB so far
+[11:51:56]   … npm-central-registry: 13000 comps, 2.46 GB so far
+[11:53:02]   … npm-central-registry: 13500 comps, 2.55 GB so far
+[11:53:07]   … maven-central: 7500 comps, 4.56 GB so far
+[11:54:10]   … npm-central-registry: 14000 comps, 2.78 GB so far
+[11:55:16]   … maven-central: 8000 comps, 4.89 GB so far
+[11:55:20]   … npm-central-registry: 14500 comps, 2.92 GB so far
+[11:56:27]   … npm-central-registry: 15000 comps, 3.02 GB so far
+[11:57:22]   … maven-central: 8500 comps, 5.09 GB so far
+[11:57:35]   … npm-central-registry: 15500 comps, 3.10 GB so far
+[11:58:45]   … npm-central-registry: 16000 comps, 3.13 GB so far
+[11:59:32]   … maven-central: 9000 comps, 5.55 GB so far
+[11:59:53]   … npm-central-registry: 16500 comps, 3.15 GB so far
+[12:01:04]   … npm-central-registry: 17000 comps, 3.22 GB so far
+[12:01:43]   … maven-central: 9500 comps, 6.08 GB so far
+[12:02:14]   … npm-central-registry: 17500 comps, 3.26 GB so far
+[12:03:30]   … npm-central-registry: 18000 comps, 3.34 GB so far
+[12:04:04]   … maven-central: 10000 comps, 6.38 GB so far
+[12:04:39]   … npm-central-registry: 18500 comps, 3.45 GB so far

@@ -1,4 +1,4 @@
-type View = 'input' | 'report' | 'settings';
+export type View = 'investigate' | 'report' | 'history' | 'settings';
 
 interface Props {
   view: View;
@@ -6,27 +6,35 @@ interface Props {
   hasReport: boolean;
 }
 
+const TABS: Array<{ id: View; label: string }> = [
+  { id: 'investigate', label: 'Investigate' },
+  { id: 'report', label: 'Report' },
+  { id: 'history', label: 'History' },
+  { id: 'settings', label: 'Settings' },
+];
+
 export default function Header({ view, onNavigate, hasReport }: Props) {
   return (
-    <header className="bg-brand text-white shadow-md">
-      <div className="container mx-auto px-4 max-w-6xl flex items-center justify-between h-14">
-        <div className="flex items-center gap-3">
-          <svg className="w-5 h-5 opacity-90" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
-              d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-          </svg>
-          <span className="font-semibold text-sm tracking-wide">DoseWatch SR Assistant</span>
-        </div>
-        <nav className="flex items-center gap-1">
-          {(['input', ...(hasReport ? ['report'] : []), 'settings'] as View[]).map((v) => (
+    <header className="bg-brand text-white">
+      <div className="mx-auto max-w-5xl px-5 flex items-center justify-between h-16">
+        <button className="flex items-center gap-3 text-left" onClick={() => onNavigate('investigate')} aria-label="Go to Investigate">
+          <span className="grid place-items-center w-9 h-9 rounded-md bg-white text-brand font-bold text-sm">SR</span>
+          <span>
+            <span className="block font-semibold leading-tight">DoseWatch SR assistant</span>
+            <span className="block text-xs text-white/80 leading-tight">From ticket to root cause and fix</span>
+          </span>
+        </button>
+        <nav className="flex items-center gap-1" aria-label="Main">
+          {TABS.filter((t) => t.id !== 'report' || hasReport).map((t) => (
             <button
-              key={v}
-              onClick={() => onNavigate(v)}
-              className={`px-3 py-1.5 rounded text-sm font-medium transition-colors ${
-                view === v ? 'bg-white text-brand' : 'text-white hover:bg-brand-dark'
+              key={t.id}
+              onClick={() => onNavigate(t.id)}
+              aria-current={view === t.id ? 'page' : undefined}
+              className={`px-3.5 py-2 rounded-md text-sm font-semibold transition ${
+                view === t.id ? 'bg-white text-brand' : 'text-white hover:bg-white/15'
               }`}
             >
-              {v === 'input' ? 'New Analysis' : v === 'report' ? 'Report' : 'Settings'}
+              {t.label}
             </button>
           ))}
         </nav>

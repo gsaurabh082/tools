@@ -1,0 +1,346 @@
+[
+  {
+    "name": "built-artifacts-release",
+    "format": "maven2",
+    "components": 6850,
+    "assets": 41103,
+    "size_gb": 353.184,
+    "owner": "DoseWatch(hosted)"
+  },
+  {
+    "name": "built-artifacts-snapshot",
+    "format": "maven2",
+    "components": 2150,
+    "assets": 13497,
+    "size_gb": 155.024,
+    "owner": "DoseWatch(hosted)"
+  },
+  {
+    "name": "PIA_packages",
+    "format": "raw",
+    "components": 215,
+    "assets": 215,
+    "size_gb": 46.071,
+    "owner": "DoseWatch(hosted)"
+  },
+  {
+    "name": "database-dumps",
+    "format": "raw",
+    "components": 16,
+    "assets": 16,
+    "size_gb": 37.207,
+    "owner": "DoseWatch(hosted)"
+  },
+  {
+    "name": "pypi",
+    "format": "pypi",
+    "components": 5603,
+    "assets": 6484,
+    "size_gb": 28.239,
+    "owner": "proxy(public)"
+  },
+  {
+    "name": "cicd-tools",
+    "format": "raw",
+    "components": 85,
+    "assets": 85,
+    "size_gb": 14.38,
+    "owner": "DoseWatch(hosted)"
+  },
+  {
+    "name": "ehl-iso-release",
+    "format": "raw",
+    "components": 6,
+    "assets": 6,
+    "size_gb": 5.838,
+    "owner": "DoseWatch(hosted)"
+  },
+  {
+    "name": "legacy-serphydose",
+    "format": "maven2",
+    "components": 385,
+    "assets": 2147,
+    "size_gb": 4.079,
+    "owner": "DoseWatch(hosted)"
+  },
+  {
+    "name": "ehl-iso",
+    "format": "raw",
+    "components": 9,
+    "assets": 9,
+    "size_gb": 3.877,
+    "owner": "DoseWatch(hosted)"
+  },
+  {
+    "name": "ge-artifactory-eds-us-east",
+    "format": "npm",
+    "components": 244,
+    "assets": 244,
+    "size_gb": 3.756,
+    "owner": "proxy(public)"
+  },
+  {
+    "name": "python-private",
+    "format": "pypi",
+    "components": 490,
+    "assets": 490,
+    "size_gb": 2.545,
+    "owner": "DoseWatch(hosted)"
+  },
+  {
+    "name": "talend-updates",
+    "format": "maven2",
+    "components": 8,
+    "assets": 16,
+    "size_gb": 2.482,
+    "owner": "DoseWatch(hosted)"
+  },
+  {
+    "name": "talend-custom-libs-snapshot",
+    "format": "maven2",
+    "components": 114,
+    "assets": 684,
+    "size_gb": 1.742,
+    "owner": "DoseWatch(hosted)"
+  },
+  {
+    "name": "third_party",
+    "format": "maven2",
+    "components": 33,
+    "assets": 197,
+    "size_gb": 1.547,
+    "owner": "DoseWatch(hosted)"
+  },
+  {
+    "name": "eds2-repository",
+    "format": "npm",
+    "components": 267,
+    "assets": 267,
+    "size_gb": 1.118,
+    "owner": "proxy(public)"
+  },
+  {
+    "name": "nroduit_dcm4che",
+    "format": "maven2",
+    "components": 34,
+    "assets": 204,
+    "size_gb": 0.836,
+    "owner": "proxy(public)"
+  },
+  {
+    "name": "talend-custom-libs-release",
+    "format": "maven2",
+    "components": 502,
+    "assets": 2948,
+    "size_gb": 0.443,
+    "owner": "DoseWatch(hosted)"
+  },
+  {
+    "name": "dictionaries-snapshot",
+    "format": "maven2",
+    "components": 21,
+    "assets": 126,
+    "size_gb": 0.384,
+    "owner": "DoseWatch(hosted)"
+  },
+  {
+    "name": "built-artifacts-npm",
+    "format": "npm",
+    "components": 140,
+    "assets": 140,
+    "size_gb": 0.35,
+    "owner": "DoseWatch(hosted)"
+  },
+  {
+    "name": "jenkins-ci",
+    "format": "maven2",
+    "components": 662,
+    "assets": 2160,
+    "size_gb": 0.347,
+    "owner": "proxy(public)"
+  },
+  {
+    "name": "dictionaries-release",
+    "format": "maven2",
+    "components": 20,
+    "assets": 120,
+    "size_gb": 0.294,
+    "owner": "DoseWatch(hosted)"
+  },
+  {
+    "name": "jboss",
+    "format": "maven2",
+    "components": 305,
+    "assets": 1028,
+    "size_gb": 0.109,
+    "owner": "proxy(public)"
+  },
+  {
+    "name": "imagej",
+    "format": "maven2",
+    "components": 446,
+    "assets": 1608,
+    "size_gb": 0.098,
+    "owner": "proxy(public)"
+  },
+  {
+    "name": "dcm4che",
+    "format": "maven2",
+    "components": 238,
+    "assets": 995,
+    "size_gb": 0.097,
+    "owner": "proxy(public)"
+  },
+  {
+    "name": "third-party-npm",
+    "format": "npm",
+    "components": 103,
+    "assets": 103,
+    "size_gb": 0.063,
+    "owner": "DoseWatch(hosted)"
+  },
+  {
+    "name": "atlassian",
+    "format": "maven2",
+    "components": 354,
+    "assets": 1062,
+    "size_gb": 0.044,
+    "owner": "proxy(public)"
+  },
+  {
+    "name": "redhat-proxy",
+    "format": "maven2",
+    "components": 279,
+    "assets": 651,
+    "size_gb": 0.031,
+    "owner": "proxy(public)"
+  },
+  {
+    "name": "atlassian-legacy",
+    "format": "maven2",
+    "components": 258,
+    "assets": 692,
+    "size_gb": 0.022,
+    "owner": "proxy(public)"
+  },
+  {
+    "name": "jitpack.io",
+    "format": "maven2",
+    "components": 59,
+    "assets": 238,
+    "size_gb": 0.019,
+    "owner": "proxy(public)"
+  },
+  {
+    "name": "jfrog",
+    "format": "maven2",
+    "components": 5,
+    "assets": 24,
+    "size_gb": 0.008,
+    "owner": "proxy(public)"
+  },
+  {
+    "name": "maven.ej-technologies.com",
+    "format": "maven2",
+    "components": 2,
+    "assets": 6,
+    "size_gb": 0.004,
+    "owner": "proxy(public)"
+  },
+  {
+    "name": "docker-private",
+    "format": "docker",
+    "components": 794,
+    "assets": 794,
+    "size_gb": 0.003,
+    "owner": "DoseWatch(hosted)"
+  },
+  {
+    "name": "jzy3d.org",
+    "format": "maven2",
+    "components": 4,
+    "assets": 14,
+    "size_gb": 0.001,
+    "owner": "proxy(public)"
+  },
+  {
+    "name": "helm",
+    "format": "helm",
+    "components": 15,
+    "assets": 15,
+    "size_gb": 0.0,
+    "owner": "DoseWatch(hosted)"
+  },
+  {
+    "name": "jaspersoft",
+    "format": "maven2",
+    "components": 4,
+    "assets": 5,
+    "size_gb": 0.0,
+    "owner": "proxy(public)"
+  },
+  {
+    "name": "confluent_maven",
+    "format": "maven2",
+    "components": 11,
+    "assets": 27,
+    "size_gb": 0.0,
+    "owner": "proxy(public)"
+  },
+  {
+    "name": "quarkus",
+    "format": "maven2",
+    "components": 0,
+    "assets": 0,
+    "size_gb": 0.0,
+    "owner": "proxy(public)"
+  },
+  {
+    "name": "spring-proxy",
+    "format": "maven2",
+    "components": 0,
+    "assets": 0,
+    "size_gb": 0.0,
+    "owner": "proxy(public)"
+  },
+  {
+    "name": "talend-releases",
+    "format": "maven2",
+    "components": 0,
+    "assets": 0,
+    "size_gb": 0.0,
+    "owner": "DoseWatch(hosted)"
+  },
+  {
+    "name": "docker-dose-all",
+    "format": "docker",
+    "components": 0,
+    "assets": 0,
+    "size_gb": 0.0,
+    "owner": "DoseWatch(hosted)"
+  },
+  {
+    "name": "spring-snap",
+    "format": "maven2",
+    "components": 0,
+    "assets": 0,
+    "size_gb": 0.0,
+    "owner": "proxy(public)"
+  },
+  {
+    "name": "talend-snapshots",
+    "format": "maven2",
+    "components": 0,
+    "assets": 0,
+    "size_gb": 0.0,
+    "owner": "DoseWatch(hosted)"
+  },
+  {
+    "name": "primefaces",
+    "format": "maven2",
+    "components": 3,
+    "assets": 10,
+    "size_gb": 0.0,
+    "owner": "proxy(public)"
+  }
+]

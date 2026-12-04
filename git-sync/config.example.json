@@ -1,0 +1,13 @@
+{
+  "root": "C:/Users/you/project",
+  "remote": "origin",
+  "max_depth": 4,
+  "exclude": ["**/node_modules/**", "**/.venv/**", "**/venv/**", "**/__pycache__/**"],
+  "branches": [
+    { "name": "main", "sync": true },
+    { "name": "develop", "sync": false },
+    { "name": "release/2026.1", "sync": false }
+  ],
+  "stash_local_changes": false,
+  "allow_hard_reset": false
+}

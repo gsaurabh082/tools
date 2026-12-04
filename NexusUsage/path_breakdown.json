@@ -1,0 +1,4058 @@
+{
+  "built-artifacts-release": {
+    "scanned_gb": 145.71,
+    "done": false,
+    "top": [
+      {
+        "path": "com/gehc/services/dose",
+        "size_gb": 56.638,
+        "assets": 240
+      },
+      {
+        "path": "com/ge/health/services",
+        "size_gb": 25.287,
+        "assets": 5586
+      },
+      {
+        "path": "com/gehc/dwetl/etl-agent-installer",
+        "size_gb": 5.143,
+        "assets": 74
+      },
+      {
+        "path": "com/gehc/dwetl/etl-agent-updater",
+        "size_gb": 4.497,
+        "assets": 30
+      },
+      {
+        "path": "com/gehc/gibs/monitoring",
+        "size_gb": 4.031,
+        "assets": 525
+      },
+      {
+        "path": "com/gehc/installerscs/scs-installer-install4j",
+        "size_gb": 3.691,
+        "assets": 36
+      },
+      {
+        "path": "com/serphydose/pdfplugins/IFUPlugin",
+        "size_gb": 3.15,
+        "assets": 72
+      },
+      {
+        "path": "com/gehc/gibs/dwib",
+        "size_gb": 3.058,
+        "assets": 513
+      },
+      {
+        "path": "com/gehc/dwetl/job",
+        "size_gb": 2.649,
+        "assets": 288
+      },
+      {
+        "path": "com/gehc/gibs/scs",
+        "size_gb": 1.956,
+        "assets": 57
+      },
+      {
+        "path": "com/gehc/testing/teepee-core",
+        "size_gb": 1.22,
+        "assets": 54
+      },
+      {
+        "path": "com/gehc/dwetl/validation-tool-db-analyse",
+        "size_gb": 1.142,
+        "assets": 117
+      },
+      {
+        "path": "com/gehc/testing/teepee-server",
+        "size_gb": 0.973,
+        "assets": 36
+      },
+      {
+        "path": "com/gehc/dbutils/db-compare",
+        "size_gb": 0.95,
+        "assets": 84
+      },
+      {
+        "path": "com/gehc/installerscs/host-upgrade",
+        "size_gb": 0.94,
+        "assets": 12
+      },
+      {
+        "path": "com/serphydose/DoseWatch-ear/2020.2.3",
+        "size_gb": 0.91,
+        "assets": 6
+      },
+      {
+        "path": "com/gehc/gibs/proxy",
+        "size_gb": 0.811,
+        "assets": 114
+      },
+      {
+        "path": "com/gehc/datahub/api",
+        "size_gb": 0.785,
+        "assets": 282
+      },
+      {
+        "path": "com/serphydose/DoseWatch-ear/2023.2.0",
+        "size_gb": 0.711,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatch-test-ear/2020.2.1",
+        "size_gb": 0.678,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatch-ear/2020.2.0",
+        "size_gb": 0.676,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatch-ear/2020.2.2",
+        "size_gb": 0.672,
+        "assets": 6
+      },
+      {
+        "path": "com/gehc/gibs/piper",
+        "size_gb": 0.622,
+        "assets": 87
+      },
+      {
+        "path": "com/serphydose/DoseWatch-test-ear/2020.2.5.1",
+        "size_gb": 0.576,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatch-test-ear/2020.2.4",
+        "size_gb": 0.569,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatch-test-ear/2020.1.4",
+        "size_gb": 0.568,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatch-test-ear/2020.2.2",
+        "size_gb": 0.565,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/Datalink-test-ear/2025.1.0",
+        "size_gb": 0.484,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatch-test-ear/2020.1.2",
+        "size_gb": 0.476,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatch-test-ear/2020.1.3",
+        "size_gb": 0.474,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatch-test-ear/2020.1.1",
+        "size_gb": 0.456,
+        "assets": 6
+      },
+      {
+        "path": "com/gehc/dwetl/validation-tool-dwh-ui",
+        "size_gb": 0.454,
+        "assets": 72
+      },
+      {
+        "path": "com/gehc/testing/teepee-tests",
+        "size_gb": 0.445,
+        "assets": 18
+      },
+      {
+        "path": "com/serphydose/DoseWatch-ear/2020.1.3",
+        "size_gb": 0.444,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyLink-ear/2025.1.0",
+        "size_gb": 0.436,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatch-ear/2020.1.0",
+        "size_gb": 0.422,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatch-ear/2020.1.0.1",
+        "size_gb": 0.422,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatch-ear/3.1.3",
+        "size_gb": 0.409,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatch-ear/3.1.4",
+        "size_gb": 0.404,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/Datalink-test-ear/2024.2.0",
+        "size_gb": 0.397,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatch-ear/3.1.0",
+        "size_gb": 0.379,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyLink-ear/2024.2.0",
+        "size_gb": 0.356,
+        "assets": 6
+      },
+      {
+        "path": "com/gehc/installermonitoring/monitoring-install4j",
+        "size_gb": 0.327,
+        "assets": 13
+      },
+      {
+        "path": "com/serphydose/WildFlyIntegrationServer/1.20.5",
+        "size_gb": 0.307,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/WildFlyIntegrationServer/1.20.1",
+        "size_gb": 0.307,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/WildFlyIntegrationServer/1.20.2",
+        "size_gb": 0.307,
+        "assets": 6
+      },
+      {
+        "path": "com/gehc/iiconfig/iiconfig",
+        "size_gb": 0.3,
+        "assets": 30
+      },
+      {
+        "path": "com/serphydose/SerphyLink-web/2023.2.1",
+        "size_gb": 0.299,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/Datalink-test-ear/2020.2.0",
+        "size_gb": 0.297,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/Datalink-test-ear/2020.2.1",
+        "size_gb": 0.297,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/Datalink-test-ear/2020.2.1.1",
+        "size_gb": 0.297,
+        "assets": 6
+      },
+      {
+        "path": "com/gehc/installercommons/InstallerCommons",
+        "size_gb": 0.284,
+        "assets": 114
+      },
+      {
+        "path": "com/serphydose/WildFlyIntegrationServer/2.36.1",
+        "size_gb": 0.273,
+        "assets": 6
+      },
+      {
+        "path": "com/gehc/dwib/dwib-micro-services",
+        "size_gb": 0.252,
+        "assets": 12
+      },
+      {
+        "path": "com/gehc/dbutils/db-utils",
+        "size_gb": 0.251,
+        "assets": 99
+      },
+      {
+        "path": "com/serphydose/DataLink-front/2023.2.0",
+        "size_gb": 0.238,
+        "assets": 6
+      },
+      {
+        "path": "com/gehc/monitoring/monitoring-agent-launcher",
+        "size_gb": 0.227,
+        "assets": 27
+      },
+      {
+        "path": "com/serphydose/WildFlyIntegrationServer/1.26.15",
+        "size_gb": 0.227,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/WildFlyIntegrationServer/1.26.23",
+        "size_gb": 0.227,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/WildFlyIntegrationServer/1.26.2",
+        "size_gb": 0.225,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/WildFlyIntegrationServer/1.26.4",
+        "size_gb": 0.225,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/WildFlyIntegrationServer/1.26.12",
+        "size_gb": 0.225,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/WildFlyIntegrationServer/1.26.6",
+        "size_gb": 0.225,
+        "assets": 6
+      },
+      {
+        "path": "com/gehc/installercommons/dosewatch",
+        "size_gb": 0.222,
+        "assets": 60
+      },
+      {
+        "path": "com/gehc/services/objectiveiq",
+        "size_gb": 0.197,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/Datalink-test-ear/2020.2.5",
+        "size_gb": 0.196,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/WildFlyIntegrationServer/1.18.0",
+        "size_gb": 0.194,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/WildFlyIntegrationServer/1.18.2",
+        "size_gb": 0.193,
+        "assets": 6
+      },
+      {
+        "path": "com/gehc/dwetl/SourceProject",
+        "size_gb": 0.191,
+        "assets": 54
+      },
+      {
+        "path": "com/serphydose/WildFlyIntegrationServer/1.1.0",
+        "size_gb": 0.191,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatch-core-ejb/3.1.2",
+        "size_gb": 0.191,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/WildFlyIntegrationServer/1.2.0",
+        "size_gb": 0.191,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatch-core-ejb/2020.1.0.1",
+        "size_gb": 0.19,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatch-core-ejb/2020.1.2",
+        "size_gb": 0.19,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatch-core-ejb/2020.2.1",
+        "size_gb": 0.19,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatch-core-ejb/2020.2.1.1",
+        "size_gb": 0.19,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatch-core-ejb/2020.2.3",
+        "size_gb": 0.19,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatch-core-ejb/2020.2.4",
+        "size_gb": 0.19,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatch-core-ejb/2020.2.5",
+        "size_gb": 0.19,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatch-core-ejb/2020.1.1.1",
+        "size_gb": 0.19,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatch-core-ejb/2020.2.2",
+        "size_gb": 0.19,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/WildFlyIntegrationServer/1.2.2",
+        "size_gb": 0.189,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/WildFlyIntegrationServer/1.14.2",
+        "size_gb": 0.187,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/WildFlyIntegrationServer/1.2.4",
+        "size_gb": 0.187,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/WildFlyIntegrationServer/1.2.5",
+        "size_gb": 0.187,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatch-core-ejb/3.1.5",
+        "size_gb": 0.185,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/Datalink-test-ear/2020.2.3",
+        "size_gb": 0.185,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/Datalink-test-ear/2020.2.2",
+        "size_gb": 0.184,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/Datalink-test-ear/2020.2.6",
+        "size_gb": 0.175,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatch-core-ejb/3.1.1",
+        "size_gb": 0.168,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/IFUPlugin/3.0.0",
+        "size_gb": 0.165,
+        "assets": 6
+      },
+      {
+        "path": "com/gehc/installermonitoring/monitoring-install4j-2.4.0",
+        "size_gb": 0.164,
+        "assets": 4
+      },
+      {
+        "path": "com/serphydose/DoseWatch-ear/3.0.2",
+        "size_gb": 0.163,
+        "assets": 6
+      },
+      {
+        "path": "com/gehc/gibs/daq",
+        "size_gb": 0.151,
+        "assets": 45
+      },
+      {
+        "path": "com/serphydose/DoseWatch-ear/2.5.1",
+        "size_gb": 0.151,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/IFUPlugin/3.1.2",
+        "size_gb": 0.151,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/IFUPlugin/3.1.1",
+        "size_gb": 0.145,
+        "assets": 6
+      },
+      {
+        "path": "com/ge/observability/observability-installer",
+        "size_gb": 0.145,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/SerphyLink-ear/2020.2.6",
+        "size_gb": 0.132,
+        "assets": 6
+      },
+      {
+        "path": "com/gehc/remoteagentinstaller/remote-agent-installer",
+        "size_gb": 0.109,
+        "assets": 9
+      },
+      {
+        "path": "com/gehc/dwetl/validation-tool",
+        "size_gb": 0.108,
+        "assets": 42
+      },
+      {
+        "path": "com/gehc/monitoring/monitoring-proxy",
+        "size_gb": 0.108,
+        "assets": 12
+      },
+      {
+        "path": "com/gehc/monitoring/monitoring-agent",
+        "size_gb": 0.095,
+        "assets": 12
+      },
+      {
+        "path": "org/dcm4che/dcm4che-assembly/5.22.6-DW-2020.2.0",
+        "size_gb": 0.094,
+        "assets": 9
+      },
+      {
+        "path": "com/serphydose/Datalink-test-ear/2020.1.1",
+        "size_gb": 0.089,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-assembly/5.17.0-DW-2020.1.4",
+        "size_gb": 0.084,
+        "assets": 9
+      },
+      {
+        "path": "org/dcm4che/dcm4che-assembly/5.17.0-DW-2019.1.0",
+        "size_gb": 0.084,
+        "assets": 9
+      },
+      {
+        "path": "com/serphydose/pdfplugins/XAStandardReportPDFPlugin",
+        "size_gb": 0.081,
+        "assets": 72
+      },
+      {
+        "path": "com/serphydose/SerphyLink-ear/3.0.2",
+        "size_gb": 0.079,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyLink-ear/2.5.1",
+        "size_gb": 0.078,
+        "assets": 6
+      },
+      {
+        "path": "com/gehc/dwetl/etlUtils",
+        "size_gb": 0.077,
+        "assets": 63
+      },
+      {
+        "path": "com/gehc/installerscs/scs-installer-commons",
+        "size_gb": 0.071,
+        "assets": 24
+      },
+      {
+        "path": "com/gehc/dwib/dwib-ui",
+        "size_gb": 0.068,
+        "assets": 12
+      },
+      {
+        "path": "com/gehc/dwetl/installer-etl-commons",
+        "size_gb": 0.068,
+        "assets": 18
+      },
+      {
+        "path": "com/serphydose/SerphyLink-ear/2020.2.0",
+        "size_gb": 0.067,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyLink-ear/2020.2.1",
+        "size_gb": 0.067,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/pdfplugins/CTStandardReportPDFPlugin",
+        "size_gb": 0.066,
+        "assets": 90
+      },
+      {
+        "path": "com/serphydose/DoseWatch-web/2023.2.0",
+        "size_gb": 0.066,
+        "assets": 9
+      },
+      {
+        "path": "com/serphydose/DoseWatch-web/2020.2.1.1",
+        "size_gb": 0.062,
+        "assets": 9
+      },
+      {
+        "path": "com/serphydose/DoseWatch-web/2020.2.2",
+        "size_gb": 0.062,
+        "assets": 9
+      },
+      {
+        "path": "com/serphydose/DoseWatch-web/2020.2.0",
+        "size_gb": 0.062,
+        "assets": 9
+      },
+      {
+        "path": "com/serphydose/DoseWatch-web/2020.2.3",
+        "size_gb": 0.062,
+        "assets": 9
+      },
+      {
+        "path": "com/serphydose/SerphyLink-ear/2020.2.3",
+        "size_gb": 0.062,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyLink-ear/2020.2.1.1",
+        "size_gb": 0.061,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyLink-ear/2020.2.2",
+        "size_gb": 0.061,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-jboss-modules/5.23.1-DW-2020.2.0-17",
+        "size_gb": 0.06,
+        "assets": 12
+      },
+      {
+        "path": "com/gehc/dwetl/encryptionUi",
+        "size_gb": 0.059,
+        "assets": 48
+      },
+      {
+        "path": "com/gehc/dwetl/db-compare",
+        "size_gb": 0.057,
+        "assets": 42
+      },
+      {
+        "path": "com/gehc/dwetl/gehc-dwetl-common-lib",
+        "size_gb": 0.057,
+        "assets": 48
+      },
+      {
+        "path": "com/serphydose/SerphyLink-ear/3.1.3",
+        "size_gb": 0.056,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyLink-ear/3.1.4",
+        "size_gb": 0.056,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyLink-ear/3.1.0",
+        "size_gb": 0.054,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-jboss-modules/5.19.1-DW-2020.2.0",
+        "size_gb": 0.053,
+        "assets": 12
+      },
+      {
+        "path": "com/serphydose/SerphyLink-ear/2020.1.3",
+        "size_gb": 0.051,
+        "assets": 6
+      },
+      {
+        "path": "com/gehc/dwetl/db-utils",
+        "size_gb": 0.048,
+        "assets": 48
+      },
+      {
+        "path": "org/dcm4che/dcm4che-jboss-modules/5.17.0-DW-2020.1.0",
+        "size_gb": 0.047,
+        "assets": 12
+      },
+      {
+        "path": "ca/uhn/hapi/fhir",
+        "size_gb": 0.047,
+        "assets": 195
+      },
+      {
+        "path": "org/dcm4che/dcm4che-jboss-modules/5.17.0-DW-2020.1.4",
+        "size_gb": 0.047,
+        "assets": 12
+      },
+      {
+        "path": "com/serphydose/SerphyLink-ear/2020.1.1",
+        "size_gb": 0.046,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyLink-ear/2020.1.0",
+        "size_gb": 0.046,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatch-web/3.1.1",
+        "size_gb": 0.044,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatch-web/3.1.5",
+        "size_gb": 0.044,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatch-web/3.1.2",
+        "size_gb": 0.044,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatch-web/3.0.0",
+        "size_gb": 0.043,
+        "assets": 6
+      },
+      {
+        "path": "com/gehc/dbutils/gehc-common-lib",
+        "size_gb": 0.043,
+        "assets": 75
+      },
+      {
+        "path": "com/serphydose/DoseWatch-web/3.0.1",
+        "size_gb": 0.043,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatch-web/2020.1.0",
+        "size_gb": 0.043,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatch-core-ejb/2023.1.2",
+        "size_gb": 0.041,
+        "assets": 6
+      },
+      {
+        "path": "com/gehc/dwetl/peakSkinDose",
+        "size_gb": 0.04,
+        "assets": 36
+      },
+      {
+        "path": "com/gehc/dwib/serialnumber",
+        "size_gb": 0.04,
+        "assets": 12
+      },
+      {
+        "path": "org/dcm4che/dcm4che-assembly/5.10.6",
+        "size_gb": 0.032,
+        "assets": 9
+      },
+      {
+        "path": "com/gehc/dwetl/etlScriptGenerator",
+        "size_gb": 0.031,
+        "assets": 72
+      },
+      {
+        "path": "com/serphydose/SerphyCommons/3.0.2",
+        "size_gb": 0.023,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyCommons/2.5.1",
+        "size_gb": 0.023,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyLink-web/3.1.3",
+        "size_gb": 0.014,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyLink-web/3.1.0",
+        "size_gb": 0.014,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyLink-web/3.1.4",
+        "size_gb": 0.014,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatch-core-ejb/3.0.0",
+        "size_gb": 0.013,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatch-core-ejb/3.0.1",
+        "size_gb": 0.013,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyLink-web/3.0.2",
+        "size_gb": 0.012,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyLink-web/2020.2.3",
+        "size_gb": 0.012,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyLink-web/2.5.1",
+        "size_gb": 0.012,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyLink-web/2020.1.0",
+        "size_gb": 0.01,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyLink-web/2020.1.3",
+        "size_gb": 0.01,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyLink-web/2020.1.4",
+        "size_gb": 0.01,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyLink-ejb/3.1.5",
+        "size_gb": 0.008,
+        "assets": 6
+      },
+      {
+        "path": "gehc/csvReformatter/2.2.0/csvReformatter-2.2.0.jar",
+        "size_gb": 0.008,
+        "assets": 1
+      },
+      {
+        "path": "gehc/csvReformatter/2.4.1/csvReformatter-2.4.1.jar",
+        "size_gb": 0.008,
+        "assets": 1
+      },
+      {
+        "path": "microsoft/service/wrapper/dosewatch-openbao",
+        "size_gb": 0.008,
+        "assets": 10
+      },
+      {
+        "path": "com/serphydose/SerphyLink-ejb/3.1.2",
+        "size_gb": 0.008,
+        "assets": 6
+      },
+      {
+        "path": "gehc/csvReformatter/2.1.0/csvReformatter-2.1.0.jar",
+        "size_gb": 0.008,
+        "assets": 1
+      },
+      {
+        "path": "gehc/csvReformatter/2.3.0/csvReformatter-2.3.0.jar",
+        "size_gb": 0.008,
+        "assets": 1
+      },
+      {
+        "path": "gehc/csvReformatter/2.4.0/csvReformatter-2.4.0.jar",
+        "size_gb": 0.008,
+        "assets": 1
+      },
+      {
+        "path": "gehc/csvReformatter/2.7.0/csvReformatter-2.7.0.jar",
+        "size_gb": 0.008,
+        "assets": 1
+      },
+      {
+        "path": "com/serphydose/pdfplugins/MultisiteXASummaryPDFPlugin",
+        "size_gb": 0.007,
+        "assets": 90
+      },
+      {
+        "path": "com/serphydose/pdfplugins/CTMonthlyReportPDFPlugin",
+        "size_gb": 0.006,
+        "assets": 78
+      },
+      {
+        "path": "com/serphydose/pdfplugins/TriggeredAlertsPDFPlugin",
+        "size_gb": 0.006,
+        "assets": 66
+      },
+      {
+        "path": "com/serphydose/DoseWatchTranslator/3.1.5",
+        "size_gb": 0.005,
+        "assets": 9
+      },
+      {
+        "path": "com/serphydose/pdfplugins/CTMonthlyByProtocolPDFPlugin",
+        "size_gb": 0.005,
+        "assets": 84
+      },
+      {
+        "path": "com/serphydose/pdfplugins/CTTechnologistPDFPlugin",
+        "size_gb": 0.005,
+        "assets": 36
+      },
+      {
+        "path": "com/serphydose/pdfplugins/MultisiteCTSummaryPDFPlugin",
+        "size_gb": 0.005,
+        "assets": 60
+      },
+      {
+        "path": "org/dcm4che/dcm4che-test-data/5.23.1-DW-2023.1.0",
+        "size_gb": 0.005,
+        "assets": 9
+      },
+      {
+        "path": "com/gehc/installerscs/install-listener",
+        "size_gb": 0.004,
+        "assets": 12
+      },
+      {
+        "path": "com/serphydose/pdfplugins/CTDoseReportValidationPDFPlugin",
+        "size_gb": 0.004,
+        "assets": 66
+      },
+      {
+        "path": "com/serphydose/pdfplugins/CTGlobalReportPDFPlugin",
+        "size_gb": 0.004,
+        "assets": 66
+      },
+      {
+        "path": "com/serphydose/pdfplugins/CTMonthlyDetailedReportPDFPlugin",
+        "size_gb": 0.004,
+        "assets": 60
+      },
+      {
+        "path": "com/wix/wix-embedded-mysql-download-and-extract/4.2.2",
+        "size_gb": 0.003,
+        "assets": 9
+      },
+      {
+        "path": "com/serphydose/DoseWatch/3.0.1",
+        "size_gb": 0.003,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-jboss-modules/3.3.8-DW-3.1.0",
+        "size_gb": 0.003,
+        "assets": 9
+      },
+      {
+        "path": "com/serphydose/pdfplugins/DoseTrendingPDFPlugin",
+        "size_gb": 0.002,
+        "assets": 90
+      },
+      {
+        "path": "org/dcm4che/dcm4che-jboss-modules/3.3.7-DW2.2",
+        "size_gb": 0.002,
+        "assets": 9
+      },
+      {
+        "path": "com/gehc/gibs/commons",
+        "size_gb": 0.002,
+        "assets": 270
+      },
+      {
+        "path": "org/dcm4che/dcm4che-test-data/5.23.1-DW-2020.2.0",
+        "size_gb": 0.002,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-dict-priv/5.23.1-DW-2020.2.0",
+        "size_gb": 0.002,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchLanguage/2025.1.0",
+        "size_gb": 0.002,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchLanguage/2025.2.0",
+        "size_gb": 0.002,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-test-data/5.17.0-DW-2019.1.0",
+        "size_gb": 0.002,
+        "assets": 9
+      },
+      {
+        "path": "org/dcm4che/dcm4che-dict-priv/5.22.6-DW-2020.2.0",
+        "size_gb": 0.002,
+        "assets": 6
+      },
+      {
+        "path": "com/ge/hc/dosewatch",
+        "size_gb": 0.001,
+        "assets": 78
+      },
+      {
+        "path": "com/gehc/dwetl/validation-tool-ui",
+        "size_gb": 0.001,
+        "assets": 54
+      },
+      {
+        "path": "com/gehc/dwib/dwib-commons",
+        "size_gb": 0.001,
+        "assets": 12
+      },
+      {
+        "path": "com/gehc/ii-maven-plugin/1.0.0-SNPAPSHOT",
+        "size_gb": 0.001,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchLanguage/3.0.1",
+        "size_gb": 0.001,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchLanguage/3.1.2",
+        "size_gb": 0.001,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/pdfplugins/PDFPluginCommon",
+        "size_gb": 0.001,
+        "assets": 90
+      },
+      {
+        "path": "com/serphydose/SerphyCommons/3.1.3",
+        "size_gb": 0.001,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyEntities/3.0.2",
+        "size_gb": 0.001,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyEntities/3.1.3",
+        "size_gb": 0.001,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-test-data/5.10.6",
+        "size_gb": 0.001,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchLanguage/2020.1.1",
+        "size_gb": 0.001,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyEntities/2020.1.2",
+        "size_gb": 0.001,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyCommons/2020.1.2",
+        "size_gb": 0.001,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-core/5.22.6-DW-2020.2.0",
+        "size_gb": 0.001,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyDoseURLRedirector/2020.2.1",
+        "size_gb": 0.001,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyCommons/2020.2.1.1",
+        "size_gb": 0.001,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchLanguage/2020.2.4",
+        "size_gb": 0.001,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyDoseURLRedirector/2020.2.4",
+        "size_gb": 0.001,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-dict/5.23.1-DW-2020.2.0-17",
+        "size_gb": 0.001,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchLanguage/2020.2.6",
+        "size_gb": 0.001,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyCommons/2023.1.1",
+        "size_gb": 0.001,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyCommons/4.0.0-cloud",
+        "size_gb": 0.001,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyCommons/2024.2.0",
+        "size_gb": 0.001,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/dosewatch-bom/2025.1.0",
+        "size_gb": 0.001,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/translator-mapping/2025.1.0",
+        "size_gb": 0.001,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchCalculatedValues/2025.1.0",
+        "size_gb": 0.001,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatch-core-ejb-test/2025.1.0",
+        "size_gb": 0.001,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyDoseURLRedirector/2025.1.0",
+        "size_gb": 0.001,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyLink/2025.1.0",
+        "size_gb": 0.001,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/Test-ear/2025.1.0",
+        "size_gb": 0.001,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/dosewatch-bom/2025.2.0",
+        "size_gb": 0.001,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/DoseWatchIntegration/2025.2.0",
+        "size_gb": 0.001,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/Test-ear/2025.2.0",
+        "size_gb": 0.001,
+        "assets": 6
+      },
+      {
+        "path": "com/gehc/ii-maven-plugin/1.0.1-SNPAPSHOT",
+        "size_gb": 0.001,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchLanguage/3.0.2",
+        "size_gb": 0.001,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchLanguage/3.1.3",
+        "size_gb": 0.001,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyCommons/3.1.0",
+        "size_gb": 0.001,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyCommons/3.1.4",
+        "size_gb": 0.001,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyEntities/2.5.1",
+        "size_gb": 0.001,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyEntities/3.1.0",
+        "size_gb": 0.001,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyEntities/3.1.4",
+        "size_gb": 0.001,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-core/5.17.0-DW-2019.1.0",
+        "size_gb": 0.001,
+        "assets": 9
+      },
+      {
+        "path": "com/serphydose/SerphyEntities/2020.1.0",
+        "size_gb": 0.001,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyCommons/2020.1.0",
+        "size_gb": 0.001,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchLanguage/2020.1.2",
+        "size_gb": 0.001,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyEntities/2020.1.3",
+        "size_gb": 0.001,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-core/5.23.1-DW-2020.2.0",
+        "size_gb": 0.001,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyCommons/2020.1.4",
+        "size_gb": 0.001,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchLanguage/2020.2.0",
+        "size_gb": 0.001,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyCommons/2020.2.1",
+        "size_gb": 0.001,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyDoseURLRedirector/2020.2.1.1",
+        "size_gb": 0.001,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyDoseURLRedirector/2020.2.2",
+        "size_gb": 0.001,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyCommons/2020.2.3",
+        "size_gb": 0.001,
+        "assets": 6
+      },
+      {
+        "path": "com/gehc/dwetl/dwh_tools",
+        "size_gb": 0.0,
+        "assets": 30
+      },
+      {
+        "path": "com/gehc/dwetl/mapping-dwh-dw",
+        "size_gb": 0.0,
+        "assets": 54
+      },
+      {
+        "path": "com/gehc/dwetl/mr_conso",
+        "size_gb": 0.0,
+        "assets": 54
+      },
+      {
+        "path": "com/gehc/dwetl/validation-reactor",
+        "size_gb": 0.0,
+        "assets": 21
+      },
+      {
+        "path": "com/gehc/dwetl/validation-tool-dwh",
+        "size_gb": 0.0,
+        "assets": 42
+      },
+      {
+        "path": "com/gehc/gibs/jsonschema2pojoextended",
+        "size_gb": 0.0,
+        "assets": 12
+      },
+      {
+        "path": "com/gehc/installermonitoring/monitoring-agent-installer",
+        "size_gb": 0.0,
+        "assets": 9
+      },
+      {
+        "path": "com/gehc/installerscs/scripts",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/gehc/monitoring/monitoring",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/gehc/monitoring/monitoring-agent-core",
+        "size_gb": 0.0,
+        "assets": 12
+      },
+      {
+        "path": "com/gehc/monitoring/monitoring-core",
+        "size_gb": 0.0,
+        "assets": 18
+      },
+      {
+        "path": "com/gehc/monitoring/monitoring-parent",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatch/3.0.0",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/DoseWatch/3.1.1",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/DoseWatch/3.1.5",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/dosewatch-bom/3.0.2",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/dosewatch-bom/3.1.3",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/DoseWatchCalculatedValues/3.0.2",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchCalculatedValues/3.1.3",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchIntegration/3.0.1",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchIntegration/3.1.2",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchInterventional/2.5.1",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchInterventional/3.1.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchInterventional/3.1.4",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchLogsCt/2.5.1",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchLogsCt/3.1.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchLogsCt/3.1.4",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchOcr/3.0.1",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchOcr/3.1.2",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchRealmWF/1.0.1",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchSsde/3.0.2",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchSsde/3.1.3",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchTranslator/3.0.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchTranslator/3.1.1",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/libraries-bom/2.5.1",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/libraries-bom/3.1.0",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/libraries-bom/3.1.4",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/maven-config/3.0.1",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/maven-config/3.1.2",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/mojos/VersionPropertiesMojo",
+        "size_gb": 0.0,
+        "assets": 48
+      },
+      {
+        "path": "com/serphydose/pdfplugins/project-parent",
+        "size_gb": 0.0,
+        "assets": 27
+      },
+      {
+        "path": "com/serphydose/reactor/2.5.1",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/reactor/3.1.0",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/reactor/3.1.4",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/reference-schemas/3.1.5",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyDoseURLRedirector/3.0.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyDoseURLRedirector/3.1.1",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyDoseURLRedirector/3.1.5",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyLink/3.0.0",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/SerphyLink/3.1.1",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/SerphyLink/3.1.5",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/SerphyLink-ejb/3.0.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyLink-ejb/3.1.1",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyUtils/3.0.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyUtils/3.1.1",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyUtils/3.1.5",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyWebComponents/3.0.2",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyWebComponents/3.1.3",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/apache/activemq/artemis-commons",
+        "size_gb": 0.0,
+        "assets": 12
+      },
+      {
+        "path": "org/dcm4che/dcm4che-audit/3.3.7-DW2.2",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-audit/5.17.0-DW-2020.1.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-audit-keycloak/5.17.0-DW-2020.1.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-camel/5.10.6",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-cdi-device/3.3.7-DW2.2",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-cdi-echo/3.3.7-DW2.2",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-cdi-rest/3.3.7-DW2.2",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-conf/3.3.7-DW2.2",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "org/dcm4che/dcm4che-conf/5.17.0-DW-2020.1.0",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "org/dcm4che/dcm4che-conf-api/5.10.6",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-conf-api-hl7/3.3.7-DW2.2",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-conf-api-hl7/5.17.0-DW-2020.1.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-conf-core-api/3.3.7-DW2.2",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-conf-json/5.10.6",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-conf-json-schema/5.10.6",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-conf-ldap/3.3.7-DW2.2",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-conf-ldap/5.17.0-DW-2020.1.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-conf-ldap-audit/5.17.0-DW-2020.1.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-conf-ldap-hl7/5.17.0-DW-2020.1.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-conf-ldap-imageio/5.17.0-DW-2020.1.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-conf-ldap-schema/5.17.0-DW-2020.1.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-core/5.10.6",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-dcmr/5.10.6",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-deident/5.17.0-DW-2019.1.0",
+        "size_gb": 0.0,
+        "assets": 9
+      },
+      {
+        "path": "org/dcm4che/dcm4che-dict/3.3.8-DW-3.1.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-dict/5.19.1-DW-2020.2.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-dict-priv/5.19.1-DW-2020.2.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-emf/5.10.6",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-filecache/3.3.7-DW2.2",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-hl7/5.10.6",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-image/3.3.7-DW2.2",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-image/5.17.0-DW-2020.1.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-imageio/5.10.6",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-imageio-opencv/5.17.0-DW-2019.1.0",
+        "size_gb": 0.0,
+        "assets": 9
+      },
+      {
+        "path": "org/dcm4che/dcm4che-imageio-rle/3.3.8-DW-3.1.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-imageio-rle/5.19.1-DW-2020.2.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-js-dict/5.10.6",
+        "size_gb": 0.0,
+        "assets": 9
+      },
+      {
+        "path": "org/dcm4che/dcm4che-json/3.3.7-DW2.2",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-json/5.17.0-DW-2020.1.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-mime/3.3.7-DW2.2",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-mime/5.17.0-DW-2020.1.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-net/5.10.6",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-net-audit/3.3.7-DW2.2",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-net-audit/5.17.0-DW-2020.1.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-net-hl7/5.10.6",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-net-imageio/3.3.7-DW2.2",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-net-imageio/5.17.0-DW-2020.1.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-osgi-echo/3.3.7-DW2.2",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-osgi-rest/3.3.7-DW2.2",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-parent/5.10.6",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "org/dcm4che/dcm4che-servlet/3.3.7-DW2.2",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-soundex/5.10.6",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-ws-rs/3.3.7-DW2.2",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-ws-rs/5.17.0-DW-2020.1.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-xdsi/5.19.1-DW-2020.2.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/tool/dcm4che-tool",
+        "size_gb": 0.0,
+        "assets": 15
+      },
+      {
+        "path": "org/dcm4che/tool/dcm4che-tool-common",
+        "size_gb": 0.0,
+        "assets": 36
+      },
+      {
+        "path": "org/dcm4che/tool/dcm4che-tool-dcm2dcm",
+        "size_gb": 0.0,
+        "assets": 39
+      },
+      {
+        "path": "org/dcm4che/tool/dcm4che-tool-dcm2jpg",
+        "size_gb": 0.0,
+        "assets": 39
+      },
+      {
+        "path": "org/dcm4che/tool/dcm4che-tool-dcm2json",
+        "size_gb": 0.0,
+        "assets": 15
+      },
+      {
+        "path": "org/dcm4che/tool/dcm4che-tool-dcm2pdf",
+        "size_gb": 0.0,
+        "assets": 12
+      },
+      {
+        "path": "org/dcm4che/tool/dcm4che-tool-dcm2xml",
+        "size_gb": 0.0,
+        "assets": 45
+      },
+      {
+        "path": "org/dcm4che/tool/dcm4che-tool-dcmdir",
+        "size_gb": 0.0,
+        "assets": 30
+      },
+      {
+        "path": "org/dcm4che/tool/dcm4che-tool-dcmdump",
+        "size_gb": 0.0,
+        "assets": 15
+      },
+      {
+        "path": "org/dcm4che/tool/dcm4che-tool-dcmgen",
+        "size_gb": 0.0,
+        "assets": 12
+      },
+      {
+        "path": "org/dcm4che/tool/dcm4che-tool-dcmldap",
+        "size_gb": 0.0,
+        "assets": 36
+      },
+      {
+        "path": "org/dcm4che/tool/dcm4che-tool-dcmqrscp",
+        "size_gb": 0.0,
+        "assets": 36
+      },
+      {
+        "path": "org/dcm4che/tool/dcm4che-tool-dcmvalidate",
+        "size_gb": 0.0,
+        "assets": 24
+      },
+      {
+        "path": "org/dcm4che/tool/dcm4che-tool-deidentify",
+        "size_gb": 0.0,
+        "assets": 12
+      },
+      {
+        "path": "org/dcm4che/tool/dcm4che-tool-emf2sf",
+        "size_gb": 0.0,
+        "assets": 45
+      },
+      {
+        "path": "org/dcm4che/tool/dcm4che-tool-findscu",
+        "size_gb": 0.0,
+        "assets": 45
+      },
+      {
+        "path": "org/dcm4che/tool/dcm4che-tool-getscu",
+        "size_gb": 0.0,
+        "assets": 30
+      },
+      {
+        "path": "org/dcm4che/tool/dcm4che-tool-hl72xml",
+        "size_gb": 0.0,
+        "assets": 33
+      },
+      {
+        "path": "org/dcm4che/tool/dcm4che-tool-hl7pix",
+        "size_gb": 0.0,
+        "assets": 51
+      },
+      {
+        "path": "org/dcm4che/tool/dcm4che-tool-hl7rcv",
+        "size_gb": 0.0,
+        "assets": 15
+      },
+      {
+        "path": "org/dcm4che/tool/dcm4che-tool-hl7snd",
+        "size_gb": 0.0,
+        "assets": 30
+      },
+      {
+        "path": "org/dcm4che/tool/dcm4che-tool-ianscp",
+        "size_gb": 0.0,
+        "assets": 33
+      },
+      {
+        "path": "org/dcm4che/tool/dcm4che-tool-ianscu",
+        "size_gb": 0.0,
+        "assets": 51
+      },
+      {
+        "path": "org/dcm4che/tool/dcm4che-tool-jpg2dcm",
+        "size_gb": 0.0,
+        "assets": 33
+      },
+      {
+        "path": "org/dcm4che/tool/dcm4che-tool-json2dcm",
+        "size_gb": 0.0,
+        "assets": 30
+      },
+      {
+        "path": "org/dcm4che/tool/dcm4che-tool-json2index",
+        "size_gb": 0.0,
+        "assets": 18
+      },
+      {
+        "path": "org/dcm4che/tool/dcm4che-tool-json2rst",
+        "size_gb": 0.0,
+        "assets": 24
+      },
+      {
+        "path": "org/dcm4che/tool/dcm4che-tool-mkkos",
+        "size_gb": 0.0,
+        "assets": 42
+      },
+      {
+        "path": "org/dcm4che/tool/dcm4che-tool-movescu",
+        "size_gb": 0.0,
+        "assets": 51
+      },
+      {
+        "path": "org/dcm4che/tool/dcm4che-tool-mppsscp",
+        "size_gb": 0.0,
+        "assets": 21
+      },
+      {
+        "path": "org/dcm4che/tool/dcm4che-tool-mppsscu",
+        "size_gb": 0.0,
+        "assets": 24
+      },
+      {
+        "path": "org/dcm4che/tool/dcm4che-tool-pdf2dcm",
+        "size_gb": 0.0,
+        "assets": 12
+      },
+      {
+        "path": "org/dcm4che/tool/dcm4che-tool-qc",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/tool/dcm4che-tool-stgcmtscu",
+        "size_gb": 0.0,
+        "assets": 24
+      },
+      {
+        "path": "org/dcm4che/tool/dcm4che-tool-storescp",
+        "size_gb": 0.0,
+        "assets": 42
+      },
+      {
+        "path": "org/dcm4che/tool/dcm4che-tool-storescu",
+        "size_gb": 0.0,
+        "assets": 36
+      },
+      {
+        "path": "org/dcm4che/tool/dcm4che-tool-stowrs",
+        "size_gb": 0.0,
+        "assets": 27
+      },
+      {
+        "path": "org/dcm4che/tool/dcm4che-tool-swappxdata",
+        "size_gb": 0.0,
+        "assets": 27
+      },
+      {
+        "path": "org/dcm4che/tool/dcm4che-tool-syslog",
+        "size_gb": 0.0,
+        "assets": 36
+      },
+      {
+        "path": "org/dcm4che/tool/dcm4che-tool-syslogd",
+        "size_gb": 0.0,
+        "assets": 36
+      },
+      {
+        "path": "org/dcm4che/tool/dcm4che-tool-upsscu",
+        "size_gb": 0.0,
+        "assets": 12
+      },
+      {
+        "path": "org/dcm4che/tool/dcm4che-tool-wadors",
+        "size_gb": 0.0,
+        "assets": 36
+      },
+      {
+        "path": "org/dcm4che/tool/dcm4che-tool-wadows",
+        "size_gb": 0.0,
+        "assets": 42
+      },
+      {
+        "path": "org/dcm4che/tool/dcm4che-tool-xml2dcm",
+        "size_gb": 0.0,
+        "assets": 18
+      },
+      {
+        "path": "org/dcm4che/tool/dcm4che-tool-xml2hl7",
+        "size_gb": 0.0,
+        "assets": 27
+      },
+      {
+        "path": "org/dcm4che/tool/dcm4che-tool-xml2prefs",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/tool/ihe",
+        "size_gb": 0.0,
+        "assets": 33
+      },
+      {
+        "path": "com/gehc/dbutils/db-tools",
+        "size_gb": 0.0,
+        "assets": 45
+      },
+      {
+        "path": "com/serphydose/maven-config/2020.1.0",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/DoseWatchOcr/2020.1.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchLogsCt/2020.1.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyWebComponents/2020.1.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/libraries-bom/2020.1.0",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/IntegrationTest/2020.1.0",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/pdfplugins/libraries-plugins-bom",
+        "size_gb": 0.0,
+        "assets": 30
+      },
+      {
+        "path": "gehc/csvReformatter/2.2.0/csvReformatter-2.2.0.jar.md5",
+        "size_gb": 0.0,
+        "assets": 1
+      },
+      {
+        "path": "gehc/csvReformatter/2.2.0/csvReformatter-2.2.0.jar.sha1",
+        "size_gb": 0.0,
+        "assets": 1
+      },
+      {
+        "path": "gehc/csvReformatter/2.2.0/csvReformatter-2.2.0.pom",
+        "size_gb": 0.0,
+        "assets": 1
+      },
+      {
+        "path": "gehc/csvReformatter/2.2.0/csvReformatter-2.2.0.pom.md5",
+        "size_gb": 0.0,
+        "assets": 1
+      },
+      {
+        "path": "gehc/csvReformatter/2.2.0/csvReformatter-2.2.0.pom.sha1",
+        "size_gb": 0.0,
+        "assets": 1
+      },
+      {
+        "path": "com/serphydose/reactor/2020.1.1",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/DoseWatch/2020.1.1",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/DoseWatchInterventional/2020.1.1",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchTranslator/2020.1.1",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchCalculatedValues/2020.1.1",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchIntegration/2020.1.1",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/pdfplugins/plugins-reactor",
+        "size_gb": 0.0,
+        "assets": 18
+      },
+      {
+        "path": "com/serphydose/DoseWatchTranslator/2020.1.1.1",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchOcr/2020.1.0.1",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/maven-config/2020.1.2",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/DoseWatchLogsCt/2020.1.2",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyDoseURLRedirector/2020.1.2",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyLink/2020.1.2",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/reactor/2020.1.2",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/DoseWatchRealm-parent/2020.1.2",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/gehc/installerscs/scs-installer",
+        "size_gb": 0.0,
+        "assets": 9
+      },
+      {
+        "path": "com/serphydose/SerphyUtils/2020.1.3",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchIntegration/2020.1.3",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/dosewatch-bom/2020.1.3",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/IntegrationTest/2020.1.3",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "org/dcm4che/dcm4che-parent/5.22.6-DW-2020.2.0",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "org/dcm4che/dcm4che-conf-ldap/5.22.6-DW-2020.2.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-hl7/5.22.6-DW-2020.2.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-image/5.22.6-DW-2020.2.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-conf-ldap-schema/5.22.6-DW-2020.2.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-deident/5.22.6-DW-2020.2.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-imageio-rle/5.22.6-DW-2020.2.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-soundex/5.22.6-DW-2020.2.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "gehc/csvReformatter/2.4.1/csvReformatter-2.4.1.jar.md5",
+        "size_gb": 0.0,
+        "assets": 1
+      },
+      {
+        "path": "gehc/csvReformatter/2.4.1/csvReformatter-2.4.1.jar.sha1",
+        "size_gb": 0.0,
+        "assets": 1
+      },
+      {
+        "path": "gehc/csvReformatter/2.4.1/csvReformatter-2.4.1.pom",
+        "size_gb": 0.0,
+        "assets": 1
+      },
+      {
+        "path": "gehc/csvReformatter/2.4.1/csvReformatter-2.4.1.pom.md5",
+        "size_gb": 0.0,
+        "assets": 1
+      },
+      {
+        "path": "gehc/csvReformatter/2.4.1/csvReformatter-2.4.1.pom.sha1",
+        "size_gb": 0.0,
+        "assets": 1
+      },
+      {
+        "path": "com/gehc/iiconfig/iiconfig-persistence",
+        "size_gb": 0.0,
+        "assets": 18
+      },
+      {
+        "path": "com/gehc/gibs/sng",
+        "size_gb": 0.0,
+        "assets": 9
+      },
+      {
+        "path": "org/dcm4che/dcm4che-audit/5.17.0-DW-2020.1.4",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-net/5.17.0-DW-2020.1.4",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-net-audit/5.17.0-DW-2020.1.4",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-net-hl7/5.17.0-DW-2020.1.4",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-imageio/5.17.0-DW-2020.1.4",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-conf-json-schema/5.17.0-DW-2020.1.4",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-dict-arc/5.17.0-DW-2020.1.4",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-imageio-test/5.17.0-DW-2020.1.4",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-soundex/5.17.0-DW-2020.1.4",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/tool/dcm4che-tool-dcm2str",
+        "size_gb": 0.0,
+        "assets": 33
+      },
+      {
+        "path": "org/dcm4che/dcm4che-conf-api/5.23.1-DW-2020.2.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-audit-keycloak/5.23.1-DW-2020.2.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-conf-ldap-hl7/5.23.1-DW-2020.2.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-conf-ldap-imageio/5.23.1-DW-2020.2.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-dcmr/5.23.1-DW-2020.2.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-soundex/5.23.1-DW-2020.2.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-xdsi/5.23.1-DW-2020.2.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/tool/dcm4che-tool-planarconfig",
+        "size_gb": 0.0,
+        "assets": 12
+      },
+      {
+        "path": "com/gehc/testing/teepee",
+        "size_gb": 0.0,
+        "assets": 9
+      },
+      {
+        "path": "com/serphydose/maven-config-commondeps/2020.1.4",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/DoseWatchLogsCt/2020.1.4",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchIntegration/2020.1.4",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyLink-ejb/2020.1.4",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/libraries-bom/2020.1.4",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/IntegrationTest/2020.1.4",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/gehc/dbutils/db-test-utils",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/Test-resources/2020.2.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DicomMessageTest/2020.2.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchRealmWF/2020.2.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/gehc/dwetl/dwh-deliverables",
+        "size_gb": 0.0,
+        "assets": 12
+      },
+      {
+        "path": "com/serphydose/maven-config-commondeps/2020.2.1",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/DoseWatchLogsCt/2020.2.1",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchCalculatedValues/2020.2.1",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchIntegration/2020.2.1",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DicomMessageTest/2020.2.1",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/maven-config/2020.2.1.1",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/DoseWatchOcr/2020.2.1.1",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/Test-resources/2020.2.1.1",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/reactor/2020.2.1.1",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/DoseWatchTranslator/2020.2.2",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchCalculatedValues/2020.2.2",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/Test-ear/2020.2.2",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/reactor/2020.2.2",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/maven-config-commondeps/2020.2.3",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/DoseWatchLogsCt/2020.2.3",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchCalculatedValues/2020.2.3",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchRealm-parent/2020.2.3",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/SerphyWebComponents/2020.2.3",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/maven-config/2020.2.4",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/DoseWatchOcr/2020.2.4",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchTranslator/2020.2.4",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatch/2020.2.4",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/DoseWatchRealm-parent/2020.2.4",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/SerphyLink/2020.2.4",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/dosewatch-bom/2020.2.4",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/DicomMessageTest/2020.2.4",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/dosewatch-bom/2020.2.5",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/DoseWatchLogsCt/2020.2.5",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchCalculatedValues/2020.2.5",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchIntegration/2020.2.5",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyLink-ejb/2020.2.5",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DicomMessageTest/2020.2.5",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/maven-config-commondeps/2020.2.5.1",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/dosewatch-reactor/2020.2.5.1",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/DoseWatchTranslator/2020.2.5.1",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchLogsCt/2020.2.5.1",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchCalculatedValues/2020.2.5.1",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchRealm-parent/2020.2.5.1",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/DoseWatch-core-ejb-test/2020.2.5.1",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyDoseURLRedirector/2020.2.5.1",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyLink-ejb/2020.2.5.1",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DicomMessageTest/2020.2.5.1",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/tool/dcm4che-tool-json2csv",
+        "size_gb": 0.0,
+        "assets": 21
+      },
+      {
+        "path": "org/dcm4che/dcm4che-conf/5.23.1-DW-2020.2.0-17",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "org/dcm4che/dcm4che-conf-ldap-audit/5.23.1-DW-2020.2.0-17",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-conf-api-hl7/5.23.1-DW-2020.2.0-17",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-net-imageio/5.23.1-DW-2020.2.0-17",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-conf-json/5.23.1-DW-2020.2.0-17",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-emf/5.23.1-DW-2020.2.0-17",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-js-dict/5.23.1-DW-2020.2.0-17",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-xdsi/5.23.1-DW-2020.2.0-17",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/dosewatch-bom/2020.2.6",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/DoseWatch/2020.2.6",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/DoseWatch-core-ejb-test/2020.2.6",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchIntegration/2020.2.6",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyLink/2020.2.6",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/maven-config/2023.1.1",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/DoseWatchInterventional/2023.1.1",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyWebComponents/2023.1.1",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyLink/2023.1.1",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/SerphyLink-ejb/2023.1.1",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/IntegrationTest/2023.1.1",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/Test-ear/2023.1.1",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-conf-api/5.23.1-DW-2023.1.0",
+        "size_gb": 0.0,
+        "assets": 9
+      },
+      {
+        "path": "org/dcm4che/dcm4che-audit-keycloak/5.23.1-DW-2023.1.0",
+        "size_gb": 0.0,
+        "assets": 9
+      },
+      {
+        "path": "org/dcm4che/dcm4che-conf-ldap-hl7/5.23.1-DW-2023.1.0",
+        "size_gb": 0.0,
+        "assets": 9
+      },
+      {
+        "path": "org/dcm4che/dcm4che-conf-ldap-imageio/5.23.1-DW-2023.1.0",
+        "size_gb": 0.0,
+        "assets": 9
+      },
+      {
+        "path": "org/dcm4che/dcm4che-dcmr/5.23.1-DW-2023.1.0",
+        "size_gb": 0.0,
+        "assets": 9
+      },
+      {
+        "path": "org/dcm4che/dcm4che-imageio-opencv/5.23.1-DW-2023.1.0",
+        "size_gb": 0.0,
+        "assets": 9
+      },
+      {
+        "path": "org/dcm4che/dcm4che-mime/5.23.1-DW-2023.1.0",
+        "size_gb": 0.0,
+        "assets": 9
+      },
+      {
+        "path": "com/serphydose/maven-config-commondeps/4.0.0-cloud",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/DoseWatchImage/4.0.0-cloud",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchInterventional/4.0.0-cloud",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchIntegration/4.0.0-cloud",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyLink-ejb/4.0.0-cloud",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/libraries-bom/2023.1.2",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/DoseWatchOcr/2023.1.2",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchTranslator/2023.1.2",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchRealm-parent/2023.1.2",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/DoseWatchIntegration/2023.1.2",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyLink-ejb/2023.1.2",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/IntegrationTest/2023.1.2",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/Test-ear/2023.1.2",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/ge/dosewatch/maintenance",
+        "size_gb": 0.0,
+        "assets": 9
+      },
+      {
+        "path": "com/gehc/gibs/compatibility-matrix",
+        "size_gb": 0.0,
+        "assets": 5
+      },
+      {
+        "path": "com/serphydose/dosewatch-bom/2023.2.0",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/DoseWatch-core-ejb-test/2023.2.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/IntegrationTest/2023.2.0",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/Test-ear/2023.2.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/maven-config-commondeps/2024.2.0",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/DoseWatchTranslator/2024.2.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchInterventional/2024.2.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchRealmWF/2024.2.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatch-core-ejb-test/2024.2.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyDoseURLRedirector/2024.2.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyLink/2024.2.0",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/libraries-bom/2023.2.1",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/DoseWatchOcr/2023.2.1",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchTranslator/2023.2.1",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchCalculatedValues/2023.2.1",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchRealm-parent/2023.2.1",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/SerphyLink/2023.2.1",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/Test-resources/2023.2.1",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DicomMessageTest/2023.2.1",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/gehc/ansiblewrapper/ansible-wrapper-client",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatch/3.1.2",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/dosewatch-bom/2.5.1",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/dosewatch-bom/3.1.0",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/dosewatch-bom/3.1.4",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/DoseWatchCalculatedValues/2.5.1",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchCalculatedValues/3.1.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchCalculatedValues/3.1.4",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchIntegration/3.0.2",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchIntegration/3.1.3",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchInterventional/3.0.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchInterventional/3.1.1",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchInterventional/3.1.5",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchLogsCt/3.0.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchLogsCt/3.1.1",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchLogsCt/3.1.5",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchOcr/3.0.2",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchOcr/3.1.3",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchSsde/2.5.1",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchSsde/3.1.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchSsde/3.1.4",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchTranslator/3.0.1",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchTranslator/3.1.2",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/libraries-bom/3.0.0",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/libraries-bom/3.1.1",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/libraries-bom/3.1.5",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/maven-config/3.0.2",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/maven-config/3.1.3",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/reactor/3.0.0",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/reactor/3.1.1",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/reactor/3.1.5",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/SerphyDoseURLRedirector/3.0.1",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyDoseURLRedirector/3.1.2",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyLink/3.0.1",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/SerphyLink/3.1.2",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/SerphyLink-ejb/3.0.1",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyUtils/3.0.1",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyUtils/3.1.2",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyWebComponents/2.5.1",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyWebComponents/3.1.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyWebComponents/3.1.4",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-all/3.3.8-DW-3.1.0",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "org/dcm4che/dcm4che-audit/3.3.8-DW-3.1.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-audit/5.19.1-DW-2020.2.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-audit-keycloak/5.19.1-DW-2020.2.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-camel/5.17.0-DW-2019.1.0",
+        "size_gb": 0.0,
+        "assets": 9
+      },
+      {
+        "path": "org/dcm4che/dcm4che-cdi-device/3.3.8-DW-3.1.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-cdi-echo/3.3.8-DW-3.1.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-cdi-rest/3.3.8-DW-3.1.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-conf/3.3.8-DW-3.1.0",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "org/dcm4che/dcm4che-conf/5.19.1-DW-2020.2.0",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "org/dcm4che/dcm4che-conf-api/5.17.0-DW-2019.1.0",
+        "size_gb": 0.0,
+        "assets": 9
+      },
+      {
+        "path": "org/dcm4che/dcm4che-conf-api-hl7/3.3.8-DW-3.1.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-conf-api-hl7/5.19.1-DW-2020.2.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-conf-core-api/3.3.8-DW-3.1.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-conf-json/5.17.0-DW-2019.1.0",
+        "size_gb": 0.0,
+        "assets": 9
+      },
+      {
+        "path": "org/dcm4che/dcm4che-conf-json-schema/5.17.0-DW-2019.1.0",
+        "size_gb": 0.0,
+        "assets": 9
+      },
+      {
+        "path": "org/dcm4che/dcm4che-conf-ldap/3.3.8-DW-3.1.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-conf-ldap/5.19.1-DW-2020.2.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-conf-ldap-audit/5.19.1-DW-2020.2.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-conf-ldap-hl7/5.19.1-DW-2020.2.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-conf-ldap-imageio/5.19.1-DW-2020.2.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-conf-ldap-schema/5.19.1-DW-2020.2.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-dcmr/5.17.0-DW-2019.1.0",
+        "size_gb": 0.0,
+        "assets": 9
+      },
+      {
+        "path": "org/dcm4che/dcm4che-deident/5.17.0-DW-2020.1.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-dict/5.10.6",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-dict-arc/5.10.6",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-dict-private/3.3.8-DW-3.1.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-emf/5.17.0-DW-2019.1.0",
+        "size_gb": 0.0,
+        "assets": 9
+      },
+      {
+        "path": "org/dcm4che/dcm4che-filecache/3.3.8-DW-3.1.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-hl7/5.17.0-DW-2019.1.0",
+        "size_gb": 0.0,
+        "assets": 9
+      },
+      {
+        "path": "org/dcm4che/dcm4che-image/3.3.8-DW-3.1.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-image/5.19.1-DW-2020.2.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-imageio/5.17.0-DW-2019.1.0",
+        "size_gb": 0.0,
+        "assets": 9
+      },
+      {
+        "path": "org/dcm4che/dcm4che-imageio-opencv/5.17.0-DW-2020.1.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-imageio-rle/5.10.6",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-imageio-test/5.17.0-DW-2019.1.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-js-dict/5.17.0-DW-2019.1.0",
+        "size_gb": 0.0,
+        "assets": 9
+      },
+      {
+        "path": "org/dcm4che/dcm4che-json/3.3.8-DW-3.1.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-json/5.19.1-DW-2020.2.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-mime/3.3.8-DW-3.1.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-mime/5.19.1-DW-2020.2.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-net/5.17.0-DW-2019.1.0",
+        "size_gb": 0.0,
+        "assets": 9
+      },
+      {
+        "path": "org/dcm4che/dcm4che-net-audit/3.3.8-DW-3.1.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-net-audit/5.19.1-DW-2020.2.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-net-hl7/5.17.0-DW-2019.1.0",
+        "size_gb": 0.0,
+        "assets": 9
+      },
+      {
+        "path": "org/dcm4che/dcm4che-net-imageio/3.3.8-DW-3.1.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-net-imageio/5.19.1-DW-2020.2.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-osgi-echo/3.3.8-DW-3.1.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-osgi-rest/3.3.8-DW-3.1.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-parent/5.17.0-DW-2019.1.0",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "org/dcm4che/dcm4che-servlet/3.3.8-DW-3.1.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-soundex/5.17.0-DW-2019.1.0",
+        "size_gb": 0.0,
+        "assets": 9
+      },
+      {
+        "path": "org/dcm4che/dcm4che-ws-rs/3.3.8-DW-3.1.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-ws-rs/5.19.1-DW-2020.2.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/tool/dcm4che-tool-fixlo2un",
+        "size_gb": 0.0,
+        "assets": 9
+      },
+      {
+        "path": "org/dcm4che/tool/dcm4che-tool-prefs2xml",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/tool/dcm4che-tool-qidors",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "gehc/csvReformatter/2.1.0/csvReformatter-2.1.0.jar.md5",
+        "size_gb": 0.0,
+        "assets": 1
+      },
+      {
+        "path": "gehc/csvReformatter/2.1.0/csvReformatter-2.1.0.jar.sha1",
+        "size_gb": 0.0,
+        "assets": 1
+      },
+      {
+        "path": "gehc/csvReformatter/2.1.0/csvReformatter-2.1.0.pom",
+        "size_gb": 0.0,
+        "assets": 1
+      },
+      {
+        "path": "gehc/csvReformatter/2.1.0/csvReformatter-2.1.0.pom.md5",
+        "size_gb": 0.0,
+        "assets": 1
+      },
+      {
+        "path": "gehc/csvReformatter/2.1.0/csvReformatter-2.1.0.pom.sha1",
+        "size_gb": 0.0,
+        "assets": 1
+      },
+      {
+        "path": "com/serphydose/maven-config-commondeps/2020.1.0",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/DoseWatchInterventional/2020.1.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatch/2020.1.0",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/Test-resources/2020.1.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/gehc/remoteagentinstaller/remote-agent",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/libraries-bom/2020.1.1",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/Test-resources/2020.1.1",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchLogsCt/2020.1.1",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/Test-ear/2020.1.1",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchRealm-parent/2.0.0",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/SerphyUtils/2020.1.1.1",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/maven-config-commondeps/2020.1.2",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/DoseWatchTranslator/2020.1.2",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatch/2020.1.2",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/DoseWatchIntegration/2020.1.2",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyLink-ejb/2020.1.2",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/dosewatch-bom/2020.1.2",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/Test-resources/2020.1.2",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "gehc/csvReformatter/2.3.0/csvReformatter-2.3.0.jar.md5",
+        "size_gb": 0.0,
+        "assets": 1
+      },
+      {
+        "path": "gehc/csvReformatter/2.3.0/csvReformatter-2.3.0.jar.sha1",
+        "size_gb": 0.0,
+        "assets": 1
+      },
+      {
+        "path": "gehc/csvReformatter/2.3.0/csvReformatter-2.3.0.pom",
+        "size_gb": 0.0,
+        "assets": 1
+      },
+      {
+        "path": "gehc/csvReformatter/2.3.0/csvReformatter-2.3.0.pom.md5",
+        "size_gb": 0.0,
+        "assets": 1
+      },
+      {
+        "path": "gehc/csvReformatter/2.3.0/csvReformatter-2.3.0.pom.sha1",
+        "size_gb": 0.0,
+        "assets": 1
+      },
+      {
+        "path": "com/gehc/gibs/serial-number-generator",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "gehc/csvReformatter/2.4.0/csvReformatter-2.4.0.jar.md5",
+        "size_gb": 0.0,
+        "assets": 1
+      },
+      {
+        "path": "gehc/csvReformatter/2.4.0/csvReformatter-2.4.0.jar.sha1",
+        "size_gb": 0.0,
+        "assets": 1
+      },
+      {
+        "path": "gehc/csvReformatter/2.4.0/csvReformatter-2.4.0.pom",
+        "size_gb": 0.0,
+        "assets": 1
+      },
+      {
+        "path": "gehc/csvReformatter/2.4.0/csvReformatter-2.4.0.pom.md5",
+        "size_gb": 0.0,
+        "assets": 1
+      },
+      {
+        "path": "gehc/csvReformatter/2.4.0/csvReformatter-2.4.0.pom.sha1",
+        "size_gb": 0.0,
+        "assets": 1
+      },
+      {
+        "path": "com/serphydose/maven-config/2020.1.3",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/DoseWatchTranslator/2020.1.3",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyWebComponents/2020.1.3",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyLink/2020.1.3",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/libraries-bom/2020.1.3",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "org/dcm4che/dcm4che-audit/5.22.6-DW-2020.2.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-net/5.22.6-DW-2020.2.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-net-audit/5.22.6-DW-2020.2.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-net-hl7/5.22.6-DW-2020.2.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-imageio/5.22.6-DW-2020.2.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-conf-json-schema/5.22.6-DW-2020.2.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-json/5.22.6-DW-2020.2.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-ws-rs/5.22.6-DW-2020.2.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-dict/5.17.0-DW-2020.1.4",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-conf/5.17.0-DW-2020.1.4",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "org/dcm4che/dcm4che-conf-ldap-audit/5.17.0-DW-2020.1.4",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-conf-api-hl7/5.17.0-DW-2020.1.4",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-net-imageio/5.17.0-DW-2020.1.4",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-conf-json/5.17.0-DW-2020.1.4",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-emf/5.17.0-DW-2020.1.4",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-json/5.17.0-DW-2020.1.4",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-ws-rs/5.17.0-DW-2020.1.4",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-parent/5.23.1-DW-2020.2.0",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "org/dcm4che/dcm4che-conf-ldap/5.23.1-DW-2020.2.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-hl7/5.23.1-DW-2020.2.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-image/5.23.1-DW-2020.2.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-conf-ldap-schema/5.23.1-DW-2020.2.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-deident/5.23.1-DW-2020.2.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-emf/5.23.1-DW-2020.2.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-json/5.23.1-DW-2020.2.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "org/dcm4che/dcm4che-ws-rs/5.23.1-DW-2020.2.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyUtils/2020.1.4",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchOcr/2020.1.4",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchInterventional/2020.1.4",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyWebComponents/2020.1.4",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchRealmWF/2020.1.4",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/Test-ear/2020.1.4",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/maven-config/2020.2.0",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/DoseWatchOcr/2020.2.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchTranslator/2020.2.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatch/2020.2.0",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/DoseWatchIntegration/2020.2.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyLink-ejb/2020.2.0",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/reactor/2020.2.0",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "gehc/csvReformatter/2.7.0/csvReformatter-2.7.0.jar.md5",
+        "size_gb": 0.0,
+        "assets": 1
+      },
+      {
+        "path": "gehc/csvReformatter/2.7.0/csvReformatter-2.7.0.jar.sha1",
+        "size_gb": 0.0,
+        "assets": 1
+      },
+      {
+        "path": "gehc/csvReformatter/2.7.0/csvReformatter-2.7.0.pom",
+        "size_gb": 0.0,
+        "assets": 1
+      },
+      {
+        "path": "gehc/csvReformatter/2.7.0/csvReformatter-2.7.0.pom.md5",
+        "size_gb": 0.0,
+        "assets": 1
+      },
+      {
+        "path": "gehc/csvReformatter/2.7.0/csvReformatter-2.7.0.pom.sha1",
+        "size_gb": 0.0,
+        "assets": 1
+      },
+      {
+        "path": "com/serphydose/DoseWatchInterventional/2020.2.1",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyLink-ejb/2020.2.1",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/IntegrationTest/2020.2.1",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/reactor/2020.2.1",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/DoseWatchRealm-parent/2020.2.1",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/maven-config-commondeps/2020.2.1.1",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/DoseWatchIntegration/2020.2.1.1",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/dosewatch-bom/2020.2.1.1",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/dosewatch-all/2020.2.1.1",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/maven-config/2020.2.2",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/DoseWatchLogsCt/2020.2.2",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatch/2020.2.2",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/SerphyLink/2020.2.2",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/dosewatch-bom/2020.2.2",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/IntegrationTest/2020.2.2",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/DoseWatchRealm-parent/2020.2.2",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/DoseWatchRealmWF/2020.2.2",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchInterventional/2020.2.3",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchRealmWF/2020.2.3",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/IntegrationTest/2020.2.3",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/Test-ear/2020.2.3",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/maven-config-commondeps/2020.2.4",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/DoseWatchImage/2020.2.4",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchLogsCt/2020.2.4",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchCalculatedValues/2020.2.4",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchRealmWF/2020.2.4",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchIntegration/2020.2.4",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/SerphyLink-ejb/2020.2.4",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/libraries-bom/2020.2.4",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/Test-resources/2020.2.4",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/reactor/2020.2.4",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/libraries-bom/2020.2.5",
+        "size_gb": 0.0,
+        "assets": 3
+      },
+      {
+        "path": "com/serphydose/DoseWatchOcr/2020.2.5",
+        "size_gb": 0.0,
+        "assets": 6
+      },
+      {
+        "path": "com/serphydose/DoseWatchTranslator/2020.2.5",
+        "size_gb": 0.0,
+        "assets": 6
+      }
+    ]
+  }
+}

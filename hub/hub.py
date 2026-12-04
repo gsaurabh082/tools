@@ -256,12 +256,45 @@ _SERVICES: list[dict] = [
         "launch": {"type": "python", "args": ["dicom_send_web.py"]},
     },
     {
+        "id": "dicom-scan", "name": "DICOM Scan Reports",
+        "category": "Medical Imaging", "icon": "chart",
+        "description": "Scan DICOM folders: acquisition-duration tag reports by study and scanner, find a study folder",
+        "script_key": "scanweb.main:app", "proc_name": "python", "cwd_key": "dicomscan",
+        "dir": "../dicomScan",
+        "launch": {"type": "python", "args": ["-m", "uvicorn", "scanweb.main:app",
+                                                   "--host", "127.0.0.1", "--port", "0"]},
+        "timeout": 45,
+    },
+    {
+        "id": "dicom-utility", "name": "DICOM Insight Explorer",
+        "category": "Medical Imaging", "icon": "scan",
+        "description": "Index, inspect, search, and compare local DICOM studies",
+        "script_key": "app.main:app", "proc_name": "python", "cwd_key": "dicom-utility",
+        "dir": "../dicom-utility",
+        "launch": {"type": "python", "args": ["-m", "uvicorn", "app.main:app",
+                                                   "--host", "127.0.0.1", "--port", "0"]},
+        "timeout": 45,
+    },
+    {
+        "id": "dwtrace", "name": "DWTrace",
+        "category": "Medical Imaging", "icon": "chart",
+        "description": "DoseWatch data lineage explorer and customer evidence assistant",
+        "script_key": "app.main:app", "proc_name": "python", "cwd_key": "dwtrace",
+        "dir": "../DWTrace",
+        "launch": {"type": "python", "args": ["-m", "uvicorn", "app.main:app",
+                                                   "--host", "127.0.0.1", "--port", "0"]},
+        "timeout": 45,
+    },
+    {
         "id": "bugdetect", "name": "SR Assistant",
         "category": "Medical Imaging", "icon": "bug",
-        "description": "DoseWatch SR bug detection & AI assistant",
+        "description": "From an SR ticket (Jira key or exported XML) to root cause and fix, with code evidence",
         "script_key": "", "proc_name": "node", "cwd_key": "sr-assistant",
         "dir": "../BugDetection/sr-assistant",
-        "launch": {"type": "bat", "bat": "start.bat"},
+        # start.bat opens its own cmd windows + pause; start-hidden.ps1 runs both servers headless.
+        # Backend (:3001) and frontend (:5173) are both node - prefer the UI port for the link.
+        "launch": {"type": "ps1", "script": "start-hidden.ps1"},
+        "port_hint": 5173,
         "timeout": 120,
     },
     {
@@ -285,8 +318,10 @@ _SERVICES: list[dict] = [
         "description": "DoseWatch knowledge-base quick search",
         "script_key": "", "proc_name": "node", "cwd_key": "quickfind",
         "dir": "../kb/dosewatch-quickfind",
-        "launch": {"type": "bat", "bat": "Start DoseWatch Quick.bat"},
-        "port_hint": 3000,  # serves an API on 8080 too - open the UI, not the API
+        # Random free ports for API + UI (scripts/dev.mjs); the hidden launcher spawns it with no console.
+        # The API is python and the UI is node, so the node-only match below finds the UI port.
+        "launch": {"type": "ps1", "script": "start-hidden.ps1"},
+        "port_file": {"path": ".quickfind/ports.json", "key": "ui"},
         "timeout": 120,
     },
     {
@@ -303,13 +338,21 @@ _SERVICES: list[dict] = [
     # Globs use forward slashes: Windows glob accepts them and it keeps the
     # patterns free of backslash-escaping traps.
     {
-        "id": "windock", "name": "WinDock",
+        # Keep the service id stable so existing hidden-service preferences and
+        # links survive the product rename from WinDock to WinColima.
+        "id": "windock", "name": "WinColima",
         "script_key": "", "proc_name": "", "cwd_key": "", "dir": "../win-docker",
         "category": "Dev Tools", "icon": "container",
         "description": "Docker on Windows via WSL2 - no Docker Desktop",
         "launch": {
-            "type": "app", "proc": "windock.exe",
+            "type": "app", "proc": "WinColima.exe",
+            "procs": ["WinColima.exe", "WinDock.exe"],
             "exe_globs": [
+                "C:/Program Files/WinColima/WinColima.exe",
+                "C:/Program Files (x86)/WinColima/WinColima.exe",
+                str(Path.home()).replace("\\", "/") +
+                    "/AppData/Local/Programs/WinColima/WinColima.exe",
+                # Recognize installations made before the WinColima rename.
                 "C:/Program Files/WinDock*/WinDock/WinDock.exe",
                 "C:/Program Files/WinDock*/WinDock.exe",
             ],
@@ -357,6 +400,24 @@ _SERVICES: list[dict] = [
         "timeout": 45,
     },
     {
+        "id": "win-tool", "name": "Port & Process Detective",
+        "script_key": "app:app", "proc_name": "python", "cwd_key": "win-tool",
+        "dir": "../win-tool",
+        "category": "Dev Tools", "icon": "remote",
+        "description": "Inspect local listening ports and owning processes",
+        "launch": {"type": "python", "args": ["-m", "uvicorn", "app:app",
+                                                      "--host", "127.0.0.1", "--port", "0"]},
+    },
+    {
+        "id": "git-sync", "name": "Git Sync",
+        "script_key": "git_sync_web.py", "proc_name": "python", "cwd_key": "git-sync",
+        "dir": "../git-sync",
+        "category": "Dev Tools", "icon": "git",
+        "description": "Pick folders/branches per project and resync every git repo, with stash + fast-forward remediation",
+        "launch": {"type": "python", "args": ["git_sync_web.py"]},
+        "timeout": 30,
+    },
+    {
         "id": "vscode", "name": "VS Code",
         "script_key": "", "proc_name": "", "cwd_key": "", "dir": ".",
         "category": "Dev Tools", "icon": "code",
@@ -389,6 +450,26 @@ _SERVICES: list[dict] = [
         "dir": "../rdp",
         "launch": {"type": "python", "args": ["-m", "uvicorn", "rdp_manager_app:app",
                                                "--host", "127.0.0.1", "--port", "0"]},
+    },
+    {
+        "id": "dw-installer", "name": "DoseWatch Install / Uninstall",
+        "category": "Medical Imaging", "icon": "toolbox",
+        "description": "Remote DoseWatch install/uninstall with runtime options and a data-retention choice",
+        "script_key": "app:app", "proc_name": "python", "cwd_key": "dwinstaller",
+        "dir": "../DWInstaller",
+        "launch": {"type": "python", "args": ["-m", "uvicorn", "app:app",
+                                                   "--host", "127.0.0.1", "--port", "0"]},
+        "timeout": 30,
+    },
+    {
+        "id": "daily-activity", "name": "Daily Activity Tracker",
+        "category": "Personal", "icon": "chart",
+        "description": "Log Jira work, wiki updates, meetings, and daily outcomes",
+        "script_key": "activity_server:app", "proc_name": "python",
+        "cwd_key": "daily-activity-tracker", "dir": "../daily-activity-tracker",
+        "launch": {"type": "python", "args": ["-m", "uvicorn", "activity_server:app",
+                                                   "--host", "127.0.0.1", "--port", "0"]},
+        "timeout": 30,
     },
     {
         "id": "windowvm", "name": "DoseWatch Dev VM",
@@ -534,6 +615,10 @@ def _find_repo() -> Path | None:
 def _resolve_app(launch: dict) -> Path | None:
     """First existing match for an app's exe_globs. Versioned install paths move
     with every IDE update, so glob rather than hard-code."""
+    if _os.environ.get("DEVHUB_HOME") and launch.get("proc") == "WinColima.exe":
+        bundled = Path(_os.environ["DEVHUB_HOME"]) / "runtime/wincolima/WinColima.exe"
+        if bundled.is_file():
+            return bundled
     for pattern in launch.get("exe_globs", []):
         try:
             matches = sorted(glob.glob(pattern, recursive=True), reverse=True)
@@ -647,17 +732,18 @@ def _launch_mmc(svc: dict) -> None:
     subprocess.Popen([str(mmc), str(snap)], close_fds=True)
 
 
-def _app_running(proc_name: str) -> bool:
-    if not proc_name:
+def _app_running(proc_name: str | list[str] | tuple[str, ...]) -> bool:
+    names = {name.lower() for name in proc_name} if isinstance(proc_name, (list, tuple)) else {proc_name.lower()}
+    names.discard("")
+    if not names:
         return False
-    target = proc_name.lower()
     for proc in _scan_processes():
-        if proc["name"] == target:
+        if proc["name"] in names:
             return True
     # apps aren't in the watched set (python/node), so check directly
     try:
         for proc in psutil.process_iter(["name"]):
-            if (proc.info.get("name") or "").lower() == target:
+            if (proc.info.get("name") or "").lower() in names:
                 return True
     except Exception:
         pass
@@ -735,7 +821,11 @@ def _stop_service(svc: dict) -> int:
     # A script host is a generic powershell.exe with nothing service-shaped in its
     # cwd, so the cwd-based matching below can't see it. Match the script instead.
     if launch.get("type") == "ps1":
-        return _stop_by_script(("powershell.exe", "pwsh.exe"), launch.get("script", ""))
+        killed = _stop_by_script(("powershell.exe", "pwsh.exe"), launch.get("script", ""))
+        # Launchers that only spawn hidden servers and exit leave nothing to match by script, so
+        # fall through to the directory-based kill below (strict: must run out of the service dir).
+        if killed or not (svc.get("cwd_key") or svc.get("script_key")):
+            return killed
 
     script_key = (svc.get("script_key") or "").lower()
     cwd_key = (svc.get("cwd_key") or "").lower()
@@ -821,6 +911,10 @@ def _find_python(cwd: Path) -> str:
     CREATE_NO_WINDOW instead, and hand the child a real log file to write to.
     Ordered most-specific to most-generic, skipping Store stubs at every step."""
     candidates: list[Path] = []
+
+    # Installed copies use a relocatable runtime, never the original machine's venv.
+    if _os.environ.get("DEVHUB_PYTHON"):
+        candidates.append(Path(_os.environ["DEVHUB_PYTHON"]))
 
     # 1. the service's own virtualenv
     for venv_dir in (cwd / ".venv", cwd / "venv"):
@@ -911,6 +1005,7 @@ def _launch_silent(svc: dict) -> Path | None:
         subprocess.Popen(
             argv,
             cwd=str(cwd),
+            env=_service_environment(cwd),
             stdin=subprocess.DEVNULL,
             stdout=log,            # a real handle, so print() inside the service works
             stderr=subprocess.STDOUT,
@@ -920,6 +1015,21 @@ def _launch_silent(svc: dict) -> Path | None:
     finally:
         log.close()                # the child keeps its own inherited handle
     return log_path
+
+
+def _service_environment(cwd: Path) -> dict[str, str]:
+    env = dict(_os.environ)
+    if env.get("DEVHUB_HOME"):
+        packages = Path(env["DEVHUB_HOME"]) / "runtime" / "packages"
+        # Each project's original pinned dependencies remain isolated.
+        try:
+            key = str(cwd.relative_to(BASE.parent)).replace("\\", "/").replace("/", "__")
+        except ValueError:
+            return env
+        target = packages / key
+        if target.is_dir():
+            env["PYTHONPATH"] = str(target)
+    return env
 
 
 # ── patches ──────────────────────────────────────────────────────────────────
@@ -1106,6 +1216,25 @@ def quick_save(
     return RedirectResponse("/")
 
 
+def _port_from_file(svc: dict, fallback: int | None) -> int | None:
+    """Services on random ports record where they landed ({"port_file": {"path", "key"}}).
+
+    Guessing from the process's listening ports is unreliable - a node process can also hold a
+    debugger port (9229) - so trust the file, but only while its owner is alive and the port is
+    really listening. Until then report no port, so the UI keeps waiting instead of opening a wrong one."""
+    cfg = svc["port_file"]
+    try:
+        data = json.loads((BASE / svc["dir"] / cfg["path"]).read_text(encoding="utf-8"))
+        port = int(data[cfg.get("key", "port")])
+        pid = data.get("pid")
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+    if pid is not None and not psutil.pid_exists(int(pid)):
+        return None
+    _scan_processes()  # make sure the listening-port snapshot is populated
+    return port if port in _scan_cache.get("ports", set()) else None
+
+
 def _svc_payload(svc: dict) -> dict:
     launch = svc.get("launch", {})
     launch_type = launch.get("type", "python")
@@ -1119,7 +1248,8 @@ def _svc_payload(svc: dict) -> dict:
     elif launch_type == "app":
         exe = _resolve_app(launch)
         installed = exe is not None or bool(launch.get("fallback"))
-        running, port = (_app_running(launch.get("proc", "")) if installed else False), None
+        process_names = launch.get("procs", launch.get("proc", ""))
+        running, port = (_app_running(process_names) if installed else False), None
     elif launch_type == "mmc":
         installed = _resolve_msc(launch) is not None
         running, port = (_mmc_running(launch.get("msc", "")) if installed else False), None
@@ -1132,6 +1262,8 @@ def _svc_payload(svc: dict) -> dict:
             svc["script_key"], svc.get("cwd_key", ""), svc.get("proc_name", "python"),
             svc.get("port_hint"),
         )
+    if running and svc.get("port_file"):
+        port = _port_from_file(svc, port)
     return {
         "id": svc["id"],
         "name": svc["name"],
@@ -1218,11 +1350,39 @@ def one_service(svc_id: str):
     return payload
 
 
+def _protect_dw_operation(svc: dict, force: bool = False) -> None:
+    """Do not terminate a live DW installer just because another tab presses Launch."""
+    if svc.get('id') != 'dw-installer' or force:
+        return
+    payload = _svc_payload(svc)
+    port = payload.get('port')
+    if not payload.get('running') or not isinstance(port, int) or not 0 < port < 65536:
+        return
+    url = f'http://127.0.0.1:{port}/api/operations?active_only=true'
+    try:
+        with urllib.request.urlopen(url, timeout=4) as response:
+            jobs = json.loads(response.read(32 * 1024 * 1024)).get('jobs', [])
+            if not isinstance(jobs, list) or any(not isinstance(job, dict) for job in jobs):
+                raise ValueError('Invalid operation status response')
+    except urllib.error.URLError as exc:
+        # A dead listener can be restarted; a busy/unresponsive live one needs an explicit override.
+        if getattr(exc.reason, 'winerror', None) == 10061 or getattr(exc.reason, 'errno', None) in (61, 111, 10061):
+            return
+        raise HTTPException(409, 'Could not confirm that DoseWatch operations are idle. Check the running tool before restarting it; an explicit force=true override is available.') from None
+    except (OSError, ValueError, AttributeError):
+        raise HTTPException(409, 'Could not confirm that DoseWatch operations are idle. Check the running tool before restarting it; an explicit force=true override is available.') from None
+    active = [job for job in jobs if job.get('status') in ('running', 'queued', 'cancelling', 'termination_failed')]
+    if active:
+        hosts = ', '.join(sorted({str(job.get('host', 'VM')) for job in active}))
+        raise HTTPException(409, f'DoseWatch operations are active on {hosts}. Restart would interrupt them. Wait for completion, or explicitly use force=true to stop this work.')
+
+
 @app.post("/api/services/{svc_id}/launch")
-def launch_service(svc_id: str):
+def launch_service(svc_id: str, force: bool = False):
     svc = next((s for s in _SERVICES if s["id"] == svc_id), None)
     if not svc:
         raise HTTPException(404, "Unknown service")
+    _protect_dw_operation(svc, force)
     try:
         stopped = _stop_service(svc)   # idempotent: Launch and Restart behave alike
         if stopped:
@@ -1240,7 +1400,7 @@ def launch_service(svc_id: str):
 
 
 @app.post("/api/services/{svc_id}/stop")
-def stop_service(svc_id: str):
+def stop_service(svc_id: str, force: bool = False):
     """Stop a running service without relaunching it - the missing half of Launch.
 
     Without this, a stale instance from an earlier code version (or one left
@@ -1255,6 +1415,7 @@ def stop_service(svc_id: str):
     launch_type = svc.get("launch", {}).get("type")
     if launch_type in ("app", "mmc", "explorer", "jar"):
         raise HTTPException(409, f"{svc['name']} isn't something the hub can stop remotely.")
+    _protect_dw_operation(svc, force)
     try:
         stopped = _stop_service(svc)
     except Exception as exc:
@@ -1290,6 +1451,34 @@ def service_log(svc_id: str, lines: int = 40):
         raise HTTPException(500, str(exc))
     tail = "\n".join(text.splitlines()[-max(1, min(lines, 500)):])
     return {"id": svc_id, "log": tail, "exists": True}
+
+
+@app.post("/api/hub/restart")
+def restart_hub():
+    """Relaunch DevHub itself. start-hub.vbs kills whatever holds port 7272 (this
+    process) and starts a fresh one from the same _pythonw.txt path the startup
+    task uses, then reopens the browser. Other launched services are spawned in
+    their own process group (CREATE_NEW_PROCESS_GROUP) and keep running."""
+    if _os.environ.get("DEVHUB_HOME"):
+        launcher = Path(_os.environ["DEVHUB_HOME"]) / "DevHub.exe"
+        subprocess.Popen([str(launcher), "--restart", str(_os.getpid())], creationflags=CREATE_NO_WINDOW)
+        threading.Timer(0.5, lambda: _os._exit(0)).start()
+        return {"restarting": True}
+    script = BASE / "start-hub.vbs"
+    if not script.exists():
+        raise HTTPException(500, "start-hub.vbs not found next to hub.py.")
+    subprocess.Popen(["wscript.exe", str(script)], creationflags=CREATE_NO_WINDOW)
+    return {"restarting": True}
+
+
+@app.post("/api/hub/shutdown")
+def shutdown_hub():
+    """Stop DevHub without relaunching it. Already-launched services are unaffected."""
+    def _exit_soon():
+        time.sleep(0.4)  # let the HTTP response reach the browser first
+        _os._exit(0)
+    threading.Thread(target=_exit_soon, daemon=True).start()
+    return {"shutting_down": True}
 
 
 # ── entry point ───────────────────────────────────────────────────────────────

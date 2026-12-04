@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Build a WinDock release: the Go control plane + the NSIS installer (and
+# Build a WinColima release: the Go control plane + the NSIS installer (and
 # optionally an MSI), then optionally tag and push to trigger the GitHub
-# Release workflow. Created and owned by Saurabh Gupta.
+# Release workflow. .
 #
 # Usage:
 #   release.sh [version] [--patch|--minor|--major] [--msi] [--tag] [--skip-install]
@@ -64,7 +64,7 @@ if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
   echo "Version must look like 0.2.0 (no leading 'v'); got '$VERSION'." >&2; exit 1
 fi
 
-echo "== WinDock release $VERSION =="
+echo "== WinColima release $VERSION =="
 
 # 1. Bump the desktop package version (only the first "version": line).
 PKG="apps/desktop/package.json"
@@ -74,18 +74,17 @@ awk -v v="$VERSION" 'BEGIN{done=0}
 echo "package.json version -> $VERSION"
 
 # 2. Build the Go control plane (bundled into the app as extraResources).
-echo "Building control plane -> dist/wincolima.exe"
-go build -trimpath -ldflags "-s -w -X main.version=v$VERSION" -o dist/wincolima.exe ./cmd/wincolima
+echo "The desktop packager builds and verifies a fresh control plane for $VERSION."
 
 # 3. Build the Electron dashboard + NSIS installer.
 echo "Building dashboard installer (electron-builder nsis)"
 (
   cd apps/desktop
-  [[ "$SKIP_INSTALL" -eq 1 ]] || npm install
+  [[ "$SKIP_INSTALL" -eq 1 ]] || npm ci
   npm run package:nsis
 )
 
-SETUP="apps/desktop/release/WinDock-$VERSION-setup.exe"
+SETUP="apps/desktop/release/WinColima-$VERSION-setup.exe"
 [[ -f "$SETUP" ]] || { echo "Expected installer not found: $SETUP" >&2; exit 1; }
 
 # 4. Optional MSI (requires WiX v4 'wix' on PATH). build-msi.ps1 is a helper.
@@ -94,10 +93,11 @@ if [[ "$MSI" -eq 1 ]]; then
   command -v wix >/dev/null 2>&1 || { echo "WiX v4 'wix' is required for --msi. Install: dotnet tool install --global wix --version 4.*" >&2; exit 1; }
   echo "Building MSI"
   mkdir -p dist/msi-input
-  cp -f dist/wincolima.exe dist/msi-input/wincolima.exe
-  cp -f "apps/desktop/release/win-unpacked/WinDock.exe" dist/msi-input/WinDock.exe
+  cp -f apps/desktop/release/wincolima.exe dist/msi-input/wincolima.exe
+  PACKAGED_DIRECTORY="$(cat apps/desktop/release/packaged-directory.txt)"
+  cp -f "$PACKAGED_DIRECTORY/WinColima.exe" dist/msi-input/WinColima.exe
   WINROOT="$(pwd -W 2>/dev/null || pwd)"
-  MSI_PATH="dist/WinDock-$VERSION.msi"
+  MSI_PATH="dist/WinColima-$VERSION.msi"
   powershell.exe -NoProfile -ExecutionPolicy Bypass -File installer/build-msi.ps1 \
     -PublishDir "$WINROOT/dist/msi-input" -OutputPath "$WINROOT/$MSI_PATH"
 fi

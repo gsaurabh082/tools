@@ -1,0 +1,7 @@
+fastapi==0.141.1
+uvicorn==0.54.0
+pymysql==1.2.3
+httpx==0.28.1
+pydicom==3.0.2
+python-dotenv==1.2.3
+

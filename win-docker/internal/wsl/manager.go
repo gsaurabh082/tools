@@ -96,7 +96,7 @@ func (m Manager) Bootstrap(ctx context.Context, p config.Profile) error {
 
 // NeedsBootstrap detects a missing bootstrap marker or a requested runtime switch.
 func (m Manager) NeedsBootstrap(ctx context.Context, p config.Profile) (bool, error) {
-	command := fmt.Sprintf("test -f /var/lib/wincolima/runtime && test \"$(cat /var/lib/wincolima/runtime)\" = %q && test -f /var/lib/wincolima/docker-host && test \"$(cat /var/lib/wincolima/docker-host)\" = %q && test -f /var/lib/wincolima/kubernetes && test \"$(cat /var/lib/wincolima/kubernetes)\" = %q && grep -Fq %q /etc/docker/daemon.json && grep -Fq 'metadata,umask=22,fmask=11' /etc/wsl.conf", p.Runtime, p.DockerHost, fmt.Sprintf("%t", p.Kubernetes), "tcp://"+p.DockerHost)
+	command := fmt.Sprintf("test -f /var/lib/wincolima/bootstrap-version && test \"$(cat /var/lib/wincolima/bootstrap-version)\" = '4' && test -f /var/lib/wincolima/runtime && test \"$(cat /var/lib/wincolima/runtime)\" = %q && test -f /var/lib/wincolima/docker-host && test \"$(cat /var/lib/wincolima/docker-host)\" = %q && test -f /var/lib/wincolima/kubernetes && test \"$(cat /var/lib/wincolima/kubernetes)\" = %q && grep -Fq %q /etc/docker/daemon.json && grep -Fq 'metadata,umask=22,fmask=11' /etc/wsl.conf", p.Runtime, p.DockerHost, fmt.Sprintf("%t", p.Kubernetes), "tcp://"+p.DockerHost)
 	if p.Kubernetes {
 		command += " && test -x /usr/local/bin/k3s && test \"$(cat /var/lib/wincolima/kubernetes-bootstrap-version 2>/dev/null)\" = '3' && grep -Fq -- '--https-listen-port 26443' /etc/systemd/system/k3s.service"
 	}

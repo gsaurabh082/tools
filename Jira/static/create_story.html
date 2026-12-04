@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Create a Jira story with an assignee, reporter, and fix version.">
+  <title>Create Jira Story</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/create_story.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Jira Weekly Report home">
+        <span class="brand-mark" aria-hidden="true">JF</span>
+        <span><strong>Jira Weekly Report</strong><small>Story creation</small></span>
+      </a>
+      <nav class="view-nav" aria-label="Report sections">
+        <a href="/">Weekly report</a>
+        <a href="/standup">Daily standup</a>
+        <a href="/assignments">Assignment &amp; backlog</a>
+        <a href="/sd-analysis">SD analysis</a>
+        <a href="/bulk-create">Bulk create</a>
+        <a class="active" href="/create-story">Create story</a>
+      </nav>
+      <div class="topbar-status"><span class="status-dot" aria-hidden="true"></span><span>Writes one story to Jira</span></div>
+    </header>
+
+    <main>
+      <section class="workspace">
+        <aside class="setup-card" aria-labelledby="story-form-title">
+          <div class="section-heading">
+            <div><p class="eyebrow">NEW JIRA ISSUE</p><h2 id="story-form-title">Create a story</h2></div>
+            <span class="secure-note">Reporter: you</span>
+          </div>
+          <form id="story-form">
+            <label for="base-url">Jira URL</label>
+            <input id="base-url" type="url" placeholder="https://jira.your-company.com" required>
+
+            <div class="field-grid">
+              <div>
+                <label for="api-mode">Jira type</label>
+                <select id="api-mode">
+                  <option value="auto">Detect automatically</option>
+                  <option value="server">Data Center / Server</option>
+                  <option value="cloud">Jira Cloud</option>
+                </select>
+              </div>
+              <div>
+                <label for="auth-type">Authentication</label>
+                <select id="auth-type">
+                  <option value="auto">Choose automatically</option>
+                  <option value="bearer">Personal access token</option>
+                  <option value="basic">Email + API token</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="username-field">
+              <label for="username">Username / Cloud email</label>
+              <input id="username" type="text" placeholder="your.name@company.com">
+            </div>
+
+            <label for="token">API token or PAT</label>
+            <input id="token" type="password" placeholder="Saved token will be used when available" autocomplete="off">
+            <label class="check-label">
+              <input id="save-token" type="checkbox" checked>
+              <span>Remember securely on this Windows account</span>
+            </label>
+
+            <label for="project-key">Project key</label>
+            <input id="project-key" type="text" placeholder="SD" required>
+            <label for="summary">Story summary</label>
+            <input id="summary" type="text" maxlength="500" required>
+            <label for="description">Description</label>
+            <textarea id="description" rows="6" maxlength="8000" required></textarea>
+
+            <div class="field-grid">
+              <div>
+                <label for="assignee">Assign to</label>
+                <input id="assignee" type="text" placeholder="Jira display name" required>
+              </div>
+              <div>
+                <label for="fix-version">Fix version</label>
+                <input id="fix-version" type="text" placeholder="Existing project version" required>
+              </div>
+            </div>
+
+            <p class="muted">Reporter will be set to the Jira account used for this connection.</p>
+            <button id="create-button" class="primary-button" type="submit">
+              <span class="button-label">Create story</span>
+              <span class="button-loader" aria-hidden="true"></span>
+            </button>
+          </form>
+          <div id="form-error" class="error-message" role="alert" hidden></div>
+        </aside>
+
+        <section class="results" aria-live="polite">
+          <div id="empty-state" class="empty-state">
+            <p class="eyebrow">READY WHEN YOU ARE</p>
+            <h2>Your Jira story will appear here.</h2>
+            <p>Enter the story details and confirm before it is created.</p>
+          </div>
+          <section id="created-state" class="data-card" hidden>
+            <div class="card-heading">
+              <div><p class="eyebrow">CREATED</p><h3>Story added to Jira</h3></div>
+            </div>
+            <p id="created-details" class="muted"></p>
+            <a id="created-link" class="issue-key" href="#" target="_blank" rel="noopener"></a>
+          </section>
+        </section>
+      </section>
+    </main>
+    <footer>Story creation writes to Jira &middot; each submission asks for confirmation first</footer>
+  </div>
+</body>
+</html>

@@ -9,6 +9,7 @@ https_proxy="${4:-}"
 no_proxy="${5:-}"
 docker_host="${6:-127.0.0.1:23751}"
 docker_port="${docker_host##*:}"
+bootstrap_version="4"
 
 case "$docker_host" in
   127.0.0.1:[1-9]* ) ;;
@@ -17,9 +18,60 @@ esac
 
 export DEBIAN_FRONTEND=noninteractive
 
+# Only one Windows dashboard/CLI instance may configure this distribution at a
+# time. A second "Install & repair" previously raced the first apt-get call,
+# causing an avoidable `/var/lib/apt/lists/lock` failure. flock is part of the
+# base Ubuntu util-linux package; wait long enough for the original bootstrap
+# to finish instead of failing a user action immediately.
+mkdir -p /var/lib/wincolima
+exec 9>/var/lib/wincolima/bootstrap.lock
+if ! flock -w 240 9; then
+  echo "Timed out waiting for another WinColima runtime configuration to finish." >&2
+  exit 1
+fi
+
+# The manager may have decided bootstrap was necessary before another process
+# completed it. Re-check under the lock so the waiting process becomes a no-op
+# rather than repeating package installation and repository setup.
+if [ -f /var/lib/wincolima/bootstrap-version ] &&
+  [ "$(cat /var/lib/wincolima/bootstrap-version)" = "$bootstrap_version" ] &&
+  [ -f /var/lib/wincolima/runtime ] && [ "$(cat /var/lib/wincolima/runtime)" = "$runtime" ] &&
+  [ -f /var/lib/wincolima/docker-host ] && [ "$(cat /var/lib/wincolima/docker-host)" = "$docker_host" ] &&
+  [ -f /var/lib/wincolima/kubernetes ] && [ "$(cat /var/lib/wincolima/kubernetes)" = "$enable_kubernetes" ] &&
+  grep -Fq "tcp://$docker_host" /etc/docker/daemon.json 2>/dev/null &&
+  grep -Fq 'metadata,umask=22,fmask=11' /etc/wsl.conf 2>/dev/null; then
+  if [ "$enable_kubernetes" != "true" ] || { [ -x /usr/local/bin/k3s ] && [ "$(cat /var/lib/wincolima/kubernetes-bootstrap-version 2>/dev/null)" = "3" ]; }; then
+    exit 0
+  fi
+fi
+
+# An earlier WinColima version (or a system package update) can already be using
+# APT before it reaches the bootstrap lock above. Retry only lock-contention
+# failures; repository, certificate, and package failures still surface
+# immediately with their original diagnostics.
+apt_run() {
+  attempts=0
+  max_attempts=120
+  while :; do
+    if output="$(apt-get "$@" 2>&1)"; then
+      [ -z "$output" ] || printf '%s\n' "$output"
+      return 0
+    else
+      status=$?
+    fi
+    if ! printf '%s' "$output" | grep -Eqi 'Could not get lock|Unable to lock directory|Unable to acquire the dpkg frontend lock' || [ "$attempts" -ge "$max_attempts" ]; then
+      printf '%s\n' "$output" >&2
+      return "$status"
+    fi
+    attempts=$((attempts + 1))
+    echo "Waiting for another package operation to release the APT lock ($attempts/$max_attempts)…" >&2
+    sleep 2
+  done
+}
+
 install_docker() {
-  apt-get update
-  apt-get install -y ca-certificates curl gnupg uidmap iptables
+  apt_run update
+  apt_run install -y ca-certificates curl gnupg uidmap iptables
   install -m 0755 -d /etc/apt/keyrings
   if [ ! -f /etc/apt/keyrings/docker.gpg ]; then
     curl -fsSL https://download.docker.com/linux/ubuntu/gpg | gpg --dearmor -o /etc/apt/keyrings/docker.gpg
@@ -28,8 +80,8 @@ install_docker() {
   codename="$(. /etc/os-release && echo "$VERSION_CODENAME")"
   arch="$(dpkg --print-architecture)"
   echo "deb [arch=$arch signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu $codename stable" > /etc/apt/sources.list.d/docker.list
-  apt-get update
-  apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin docker-ce-rootless-extras
+  apt_run update
+  apt_run install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin docker-ce-rootless-extras
 
   mkdir -p /etc/docker /etc/systemd/system/docker.service.d
   # This here-document intentionally expands docker_port. It has already been
@@ -51,8 +103,8 @@ UNIT
 }
 
 install_containerd() {
-  apt-get update
-  apt-get install -y containerd runc nerdctl uidmap iptables
+  apt_run update
+  apt_run install -y containerd runc nerdctl uidmap iptables
   mkdir -p /etc/containerd
   containerd config default > /etc/containerd/config.toml
 }
@@ -144,6 +196,7 @@ if command -v systemctl >/dev/null 2>&1; then
 fi
 
 mkdir -p /var/lib/wincolima
+printf '%s\n' "$bootstrap_version" > /var/lib/wincolima/bootstrap-version
 printf '%s\n' "$runtime" > /var/lib/wincolima/runtime
 printf '%s\n' "$docker_host" > /var/lib/wincolima/docker-host
 printf '%s\n' "$enable_kubernetes" > /var/lib/wincolima/kubernetes

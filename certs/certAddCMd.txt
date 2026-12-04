@@ -1,0 +1,1 @@
+for %f in (*.crt) do keytool -importcert -noprompt -trustcacerts -alias "%~nf" -file "%f" -keystore "%JAVA_HOME%\lib\security\cacerts" -storepass changeit

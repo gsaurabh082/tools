@@ -17,7 +17,7 @@ import (
 func (m Manager) ensureKeepAlive(distro string) error {
 	pidFile := filepath.Join(m.DataDir, "wsl-keepalive.pid")
 	if raw, err := os.ReadFile(pidFile); err == nil {
-		if pid, parseErr := strconv.Atoi(strings.TrimSpace(string(raw))); parseErr == nil && windowsPIDRunning(pid) {
+		if pid, parseErr := strconv.Atoi(strings.TrimSpace(string(raw))); parseErr == nil && windowsKeepAliveRunning(pid) {
 			return nil
 		}
 	}
@@ -42,16 +42,22 @@ func (m Manager) ensureKeepAlive(distro string) error {
 
 func (m Manager) clearKeepAlive() { _ = os.Remove(filepath.Join(m.DataDir, "wsl-keepalive.pid")) }
 
-func windowsPIDRunning(pid int) bool {
+// windowsKeepAliveRunning must verify the executable as well as the PID. A
+// Windows PID is eventually reused; accepting any process with an old PID can
+// mistake an unrelated app (for example Chrome) for WinColima's WSL session and
+// let the managed distro shut down underneath the Docker named-pipe relay.
+func windowsKeepAliveRunning(pid int) bool {
 	out, err := exec.Command("tasklist", "/FI", fmt.Sprintf("PID eq %d", pid), "/NH").Output()
 	if err != nil {
 		return false
 	}
-	needle := strconv.Itoa(pid)
-	for _, field := range strings.Fields(string(out)) {
-		if field == needle {
-			return true
-		}
+	return tasklistContainsProcess(string(out), pid, "wsl.exe")
+}
+
+func tasklistContainsProcess(output string, pid int, executable string) bool {
+	fields := strings.Fields(output)
+	if len(fields) < 2 || !strings.EqualFold(fields[0], executable) {
+		return false
 	}
-	return false
+	return fields[1] == strconv.Itoa(pid)
 }

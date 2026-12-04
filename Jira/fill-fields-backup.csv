@@ -1,0 +1,338 @@
+"Key","OldResolution","OldVerification"
+"SD-19230","h4. DC Scan Finding ? kotlin-stdlib-1.9.25.jar
+
+*Status:* Not Applicable (false positive). No upgrade required.
+*Reported in:* SerphyDose.ear, SerphyDoseTest.ear, SerphyLink.ear, DataLinkTest.ear
+*CVEs reported:* CVE-2026-53914 (Critical 9.8), CVE-2020-29582 (Medium 5.3)
+h5. 1. What the component is
+
+{{kotlin-stdlib}} is the Kotlin *runtime* library: collections, strings and basic language support. It contains no compiler, no Gradle plugin and no build-cache code. DoseWatch has no Kotlin source code. The jar is present only because a third-party library we use is written in Kotlin.
+h5. 2. Where it comes from in the build
+
+It is *not* provided by WildFly; it?s packaged inside our EARs ({{<ear>/lib/}}). It enters as a transitive dependency of the Microsoft Graph email client used by SerphyCommons.
+
+? * *Version source:* managed by the Spring Boot BOM ({{spring-boot-dependencies}}), imported in Maven/DoseWatchBom/pom.xml. There is no direct Kotlin dependency in any DoseWatch pom.
+ * *Build tool:* Maven. No Kotlin compiler, Kotlin Maven/Gradle plugin or Kotlin build cache is used anywhere in the build or on the servers.
+ * *Runtime usage:* only the email-sending path through the Microsoft Graph API, used when {{EMAIL_AUTH_MODE = OAUTH2}}. SMTP email and all other features don?t use it.
+
+h5. 3. CVE analysis
+||CVE||Affected component and versions||Applicability to DoseWatch||
+|*CVE-2026-53914*|Kotlin *build cache* (Kotlin compiler / Gradle plugin incremental compilation), versions < 2.4.20. Unsafe deserialization of build-cache metadata on a build machine.|*Not applicable.* The vulnerable code is in the compiler and build tooling, which is not part of {{kotlin-stdlib}} and is not used in our Maven build. Nothing is deserialized from a Kotlin build cache at build time or at runtime.|
+|*CVE-2020-29582*|{{kotlin-stdlib}} {{createTempDir()}} / {{createTempFile()}}, versions *< 1.4.21*|*Not applicable.* Fixed in 1.4.21; the shipped version is *1.9.25*. The finding is due to the scanner?s version matching.|
+
+*Why the scanner flags it:* the match is on the generic CPE {{cpe:2.3:a:jetbrains:kotlin:1.9.25}}, which covers every Kotlin artifact (compiler, Gradle plugin, stdlib). CVEs filed against any Kotlin tool are therefore attached to the stdlib jar, even when the vulnerable code isn?t in it.
+h5. 4. Decision
+ * *Version 1.9.25 is safe for DoseWatch. No version upgrade is required at this time.*
+ * *Reason:* neither CVE affects the runtime library as we use it. Upgrading would only change the scan output, not the security posture, and it would add regression testing on the email path for no security benefit.
+
+h5. 5. Evidence
+
+!image-2026-10-15-15-31-59-411.png!
+h5. 6. When to revisit
+
+Re-evaluate if any of these happens:
+ * A new CVE is reported against the *kotlin-stdlib runtime* itself, not the compiler or build tooling.
+ * Kotlin source code or Kotlin build plugins are added to the project.
+ * {{microsoft-graph}}, {{okhttp}} or Spring Boot is upgraded. The Kotlin version would then change automatically through the BOM, and the finding may clear on its own.",
+"SD-19110","Code changes/ Merge request: [https://gitlab.apps.ge-healthcare.net/pia_restricted/DoseWatch/Code/mirth-scripts/-/merge_requests/1]
+
+[https://gitlab.apps.ge-healthcare.net/pia_restricted/DoseWatch/Code/mirth-scripts/-/merge_requests/4]
+
+[https://gitlab.apps.ge-healthcare.net/pia_restricted/DoseWatch/Code/mirth-scripts/-/merge_requests/6]
+
+[https://gitlab.apps.ge-healthcare.net/pia_restricted/DoseWatch/Code/mirth-scripts/-/merge_requests/8]
+
+Find detail about how to configure and test the feature in below confluence page.
+
+[https://ge-hc.atlassian.net/wiki/spaces/DoseWatchB/pages/2632516105/IGUANA+to+MIRTH+migration]
+
+?
+
+?",
+"SD-19109","Code changes/ Merge request: [https://gitlab.apps.ge-healthcare.net/pia_restricted/DoseWatch/Code/mirth-scripts/-/merge_requests/1]
+
+[https://gitlab.apps.ge-healthcare.net/pia_restricted/DoseWatch/Code/mirth-scripts/-/merge_requests/4]
+
+[https://gitlab.apps.ge-healthcare.net/pia_restricted/DoseWatch/Code/mirth-scripts/-/merge_requests/6]
+
+[https://gitlab.apps.ge-healthcare.net/pia_restricted/DoseWatch/Code/mirth-scripts/-/merge_requests/8]
+
+?
+
+Find detail about how to configure and test the feature in below confluence page.
+
+[https://ge-hc.atlassian.net/wiki/spaces/DoseWatchB/pages/2632516105/IGUANA+to+MIRTH+migration]
+
+?
+
+FHIR server : [https://hapi.fhir.org/baseR4/swagger-ui/?page=Patient]
+
+Patient specific query : [https://hapi.fhir.org/baseR4/Patient?identifier=SYN-000004&_format=json]
+
+?
+
+?refer demo video: [https://gehealthcare.ent.box.com/file/2424656716225]
+
+?",
+"SD-19099","Code changes/ Merge request: [https://gitlab.apps.ge-healthcare.net/pia_restricted/DoseWatch/Code/mirth-scripts/-/merge_requests/1]
+
+[https://gitlab.apps.ge-healthcare.net/pia_restricted/DoseWatch/Code/mirth-scripts/-/merge_requests/4]
+
+[https://gitlab.apps.ge-healthcare.net/pia_restricted/DoseWatch/Code/mirth-scripts/-/merge_requests/6]
+
+[https://gitlab.apps.ge-healthcare.net/pia_restricted/DoseWatch/Code/mirth-scripts/-/merge_requests/8]
+
+?
+
+Find detail about how to configure and test the feature in below confluence page.
+
+[https://ge-hc.atlassian.net/wiki/spaces/DoseWatchB/pages/2632516105/IGUANA+to+MIRTH+migration]
+
+?",
+"SD-19091","Merge Request :
+
+[https://gitlab.apps.ge-healthcare.net/pia_restricted/DoseWatch/Code/mirth-scripts/-/merge_requests/4/diffs]
+
+?and details and test result with Demo attached in description of the story.",
+"SD-19089","Code changes are committed in the MR:??[https://gitlab.apps.ge-healthcare.net/pia_restricted/DoseWatch/Code/mirth-scripts/-/merge_requests/8/diffs#7f76b2b4e0d38b1d186afa9bd6ba7cf357a435b6]
+
+[https://gitlab.apps.ge-healthcare.net/pia_restricted/DoseWatch/Code/mirth-scripts/-/merge_requests/1/diffs]
+
+?
+
+Test case is attached in demo video itself.
+
+?",
+"SD-19088","Code changes are committed in the MR:? [https://gitlab.apps.ge-healthcare.net/pia_restricted/DoseWatch/Code/mirth-scripts/-/merge_requests/8/diffs#7f76b2b4e0d38b1d186afa9bd6ba7cf357a435b6]
+
+[https://gitlab.apps.ge-healthcare.net/pia_restricted/DoseWatch/Code/mirth-scripts/-/merge_requests/1/diffs]
+
+?
+
+How to test :
+ # Configure HL7 channel in MIRTH
+ # Send RDSR message. check study is created?
+ # Send HL7 message to MIRTH
+ # Check it is stored in database and then forward to DoseWatch
+ # Make sure study is updated?
+
+2. Case 2
+ # Configure HL7 channel in MIRTH
+ # Send HL7 message first?
+ # Observe that message stored in database and pushed to DoseWatch
+ # Send RDSR to dosewatch observe study is not updated?
+ # create FPPR and reprocess the message
+ # observe the study is get updated
+
+IMPACT:
+ # All IGUANA work has to be tested by comparing both the workflow
+
+Demo Video:
+
+[https://gehealthcare.ent.box.com/file/2449395902120?sb=/activity]
+
+Periodic push
+
+[https://gehealthcare.ent.box.com/file/2449443894892?sb=/activity]
+
+?
+
+?",
+"SD-19086","Code changes/ Merge request: [https://gitlab.apps.ge-healthcare.net/pia_restricted/DoseWatch/Code/mirth-scripts/-/merge_requests/1]
+
+[https://gitlab.apps.ge-healthcare.net/pia_restricted/DoseWatch/Code/mirth-scripts/-/merge_requests/4]
+
+[https://gitlab.apps.ge-healthcare.net/pia_restricted/DoseWatch/Code/mirth-scripts/-/merge_requests/6]
+
+[https://gitlab.apps.ge-healthcare.net/pia_restricted/DoseWatch/Code/mirth-scripts/-/merge_requests/8]
+
+?
+
+Find detail about how to configure and test the feature in below confluence page.
+
+[https://ge-hc.atlassian.net/wiki/spaces/DoseWatchB/pages/2632516105/IGUANA+to+MIRTH+migration]
+
+?
+
+refer demo video : [https://gehealthcare.ent.box.com/file/2424634295339]
+
+?
+
+?",
+"SD-19085","Merge Request :
+
+[https://gitlab.apps.ge-healthcare.net/pia_restricted/DoseWatch/Code/mirth-scripts/-/merge_requests/4/diffs]
+
+?and details and test result with Demo attached in description of the story.",
+"SD-19071","Status:? False Positive
+Classification: Platform-Specific Vulnerability (Go) - Not Applicable to Java Implementation
+Technical Analysis:
+CVE Scope (Go-Only):
+Affects: gRPC-Go server versions < 1.79.3
+Attack Vector: HTTP/2 :path pseudo-header manipulation
+Exploitability Requires: Path-based authorization interceptors with ""deny"" rules
+Vulnerable Component: google.golang.org/grpc/authz RBAC implementation
+DoseWatch Actual Implementation:
+Platform Used: Java (gRPC-Java library, not Go)
+gRPC Role: Client-only (telemetry export)
+Authorization: Not implemented (not applicable)
+Server Components: ZERO gRPC servers in architecture
+Grep Search Results: 0 direct io.grpc imports across all 50+ Java modules
+Server Components: 0 instances of @GrpcService, Server.builder(), or gRPC server initialization
+Authorization Code: 0 instances of grpc/authz, interceptor chains, or policy configuration
+HTTP/2 Endpoint Exposure: ZERO - DoseWatch uses Spring Boot (HTTP/1.1 REST/FHIR APIs)
+
+CVE-2026-33186 is NOT EXPLOITABLE in DoseWatch. The vulnerability is platform-specific to gRPC-Go server implementations with authorization interceptors. DoseWatch uses gRPC-Java client libraries exclusively for telemetry export through observability frameworks. No architectural changes, dependency upgrades, or code modifications are necessary. This finding can be safely closed and marked as a false positive in security scanning reports.",
+"SD-19048","Lodash version is upgraded?to 4.18.1 via npm overrides.
+
+lockfiles regenerated with each module's pinned node/npm.",
+"SD-18940","Marked this finding as a *False Positive* and suppress the vulnerability for the affected component.
+?
+CVE-2014-9654 applies to the ICU C/C++ implementation (ICU4C) and not to ICU4J (Java). The application uses {{org.graalvm.shadowed:icu4j:24.1.1}}, which does not contain the vulnerable native code. The finding is the result of an incorrect CPE-based vulnerability mapping by the scanning tool and is therefore considered a false positive.",
+"SD-18927","Setting applied:
+ * *Keycloak ? Clients ? gedw ? Signature & Encryption*
+ ** Sign Documents = *ON*
+ ** Sign Assertions = *ON*
+ * *Keycloak ? Clients ? gedw ? SAML Capabilities*
+ ** Include OneTimeUse Condition = *OFF*
+ * Re?download {{idp-metadata.xml}} from
+{{/realms/dosewatch/protocol/saml/descriptor}} and redeploy *DoseWatch*
+ * *SSO ?succeed*
+
+Following steps Patricia can follow to avoid null metadata file creation
+
+?
+
+1. Login to Dosewatch using URL [http://localhost:8080/DoseWatch?auth_sso=false]
+ 2. Verify Entity ID Configuration, Navigate to Administration ? Technical Setup ? SSO. Check the value configured under Service Provider Entity ID.
+ 3. Correct the Entity ID if it is currently set to [http://10.197.247.41:8080/DoseWatch/callback.] Update it to a valid Entity ID that matches the IdP Client ID.
+ Example:gedw
+ 4. Confirm SSO Enablement - In the same SSO configuration screen, ensure SSO Authentication Enabled is checked
+ 5. Save the configuration.
+ 6. Verify Metadata File Generation , Check the following directory: \SerphyDose\servers\DWWildFly\bin.Ensure a new metadata file is generated with a valid name
+ (not null-metadata.xml).If the new file is not generated: Restart the Dose Watch server ,Then verify again.",
+"SD-18877","Detail Analysis avaiable in the confluence : [https://ge-hc.atlassian.net/wiki/spaces/DoseWatchB/pages/2370733939/Impact+Assessment+Interfaceware+IGUANA+6+Open-Sourcing+Vendor+Shutdown]
+
+?",
+"SD-18870","*Work Summary:* 
+
+? ? ? ? ? ?Completed detailed analysis for the story as per requirement.
+
+*Analysis Details:* 
+
+? ? ? ? ? ?Complete analysis, application flow, observations, and conclusions are documented in Confluence:
+[https://ge-hc.atlassian.net/wiki/spaces/DoseWatchB/pages/2274656750/CREPES+Reopen+exam]
+
+
+[https://ge-hc.atlassian.net/wiki/spaces/DoseWatchB/pages/2273482166/Reopen+Exam+Issue+CREPES+Solution]
+
+[https://ge-hc.atlassian.net/wiki/spaces/DoseWatchB/pages/2264006786/Reopen+Exams+-+Jira+tickets+analysis]?
+
+*Status:* 
+
+? ? ? ? ? ? Analysis completed and documented. Ready for further action/decision.",
+"SD-18864","Implemented a fix to prevent administrative passwords from being exposed in the *System Information ? Configuration* page ({{systemInformation.xhtml}}).
+ * Replaced direct rendering of configuration values
+
+ * Added a dedicated method in {{SystemInformationMB}} to sanitize sensitive configuration values before rendering them in the UI.
+
+?
+ *Security Improvement*
+ * Administrative password values are no longer returned or displayed in the System Information page.
+ * Sensitive password configuration entries are replaced with a non-sensitive informational message:?Check configuration table from database for password
+ * The application no longer exposes password values through rendered HTML responses on {{systemInformation.xhtml}}, reducing the risk of credential disclosure.
+
+?
+
+Merge Request:
+
+https://gitlab.apps.ge-healthcare.net/pia_restricted/DoseWatch/Code/dosewatch-all/-/merge_requests/2148",
+"SD-18862","*Work Summary:*
+ ? ? ? ? ? ? Completed implementation for the story as per requirements. The feature has been developed and validated successfully.
+ ?
+ *Functional Details:*
+ ? ? ? ? ? ?Detailed implementation, application flow, and behaviour changes are documented in Confluence: [https://ge-hc.atlassian.net/wiki/spaces/DoseWatchB/pages/2127626852/PET+CT+Unified+Device+Name]?
+ ?
+ *Deployment & Validation:*
+ ? ? ? ? ? ? ? ? ? ? ? - Installer build generated with latest changes
+ ? ? ? ? ? ? ? ? ? ? ? - Application installed and configured successfully - End-to-end flow verified on VM.
+ ?
+ *Evidence:*
+ ? ? ? ? ? Screenshots captured for installation, execution flow, and validation:
+ [https://ge-hc.atlassian.net/wiki/spaces/DoseWatchB/pages/2370568399/PET+CT+changes+-+VM+Testing+Verification]
+ ?
+ *Status:*? All acceptance criteria met. Ready for QA",
+"SD-18861","*Work Summary:* 
+? ? ? ? ? ? Completed implementation for the story as per requirements. The feature has been developed and validated successfully.
+?
+*Functional Details:* 
+? ? ? ? ? ?Detailed implementation, application flow, and behaviour changes are documented in Confluence: [https://ge-hc.atlassian.net/wiki/spaces/DoseWatchB/pages/2127626852/PET+CT+Unified+Device+Name]
+?
+*Deployment & Validation:* 
+? ? ? ? ? ? ? ? ? ? ? - Installer build generated with latest changes
+? ? ? ? ? ? ? ? ? ? ? - Application installed and configured successfully - End-to-end flow verified on VM.
+?
+*Evidence:* 
+? ? ? ? ? Screenshots captured for installation, execution flow, and validation:
+[https://ge-hc.atlassian.net/wiki/spaces/DoseWatchB/pages/2370568399/PET+CT+changes+-+VM+Testing+Verification]
+?
+*Status:*? All acceptance criteria met. Ready for QA.",
+"SD-18860","*Work Summary:*
+? ? ? ? ? ? Completed implementation for the story as per requirements. The feature has been developed and validated successfully.
+?
+*Functional Details:*
+? ? ? ? ? ?Detailed implementation, application flow, and behaviour changes are documented in Confluence: [https://ge-hc.atlassian.net/wiki/spaces/DoseWatchB/pages/2128216211/PET+CT+Series+Duration+Calculation]
+?
+*Deployment & Validation:*
+? ? ? ? ? ? ? ? ? ? ? - Installer build generated with latest changes
+? ? ? ? ? ? ? ? ? ? ? - Application installed and configured successfully - End-to-end flow verified on VM.
+?
+*Evidence:*
+? ? ? ? ? Screenshots captured for installation, execution flow, and validation:
+[https://ge-hc.atlassian.net/wiki/spaces/DoseWatchB/pages/2370568399/PET+CT+changes+-+VM+Testing+Verification]
+?
+*Status:*? All acceptance criteria met.",
+"SD-18859","*Work Summary:*
+
+? ? ? ? ? ? ? ? ? ? ? ? ?Performed detailed analysis of *CT and NM* modality behaviour as per requirement to identify any functional deviation.
+
+?*Key Outcome:*
+
+? ? ? ? ? ? ? ? ? ? ? ? - No behavioural differences observed between CT and NM modalities
+
+? ? ? ? ? ? ? ? ? ? ? ? - Existing implementation already meets the expected requirement
+
+? ? ? ? ? ? ? ? ? ? ? ? - No code changes were necessary
+
+?*Functional Analysis:*? ? Complete flow comparison and validation details are documented: [https://ge-hc.atlassian.net/wiki/spaces/DoseWatchB/pages/2135131114/PET+CT+Reconstructed+series]?
+
+?*Validation Coverage:*
+
+? ? ? ? ? ? ? ? ? ? ? ? ? ? ? - Verified behaviour in local setup
+
+? ? ? ? ? ? ? ? ? ? ? ? ? ? ? - Revalidated in VM environment to ensure deployment consistency
+
+? ? ? ? ? ? ? ? ? ? ? ? ? ? ? - End-to-end flow confirmed across both modalities
+
+Details & Supporting screenshots for validation are documented:
+ [https://ge-hc.atlassian.net/wiki/spaces/DoseWatchB/pages/2370568399/PET+CT+changes+-+VM+Testing+Verification]
+
+?*Status:* Requirement satisfied through validation. System is functioning as expected with no changes required.",
+"SD-18853","*Work Summary:*
+? ? ? ? ? ? Completed implementation for the story as per requirements. The feature has been developed and validated successfully.
+?
+*Functional Details:*
+? ? ? ? ? ?Detailed implementation, application flow, and behaviour changes are documented in Confluence: [https://ge-hc.atlassian.net/wiki/spaces/DoseWatchB/pages/2272889812/PET+vs+SPECT+Device+Classification]
+?
+*Deployment & Validation:*
+? ? ? ? ? ? ? ? ? ? ? - Installer build generated with latest changes
+? ? ? ? ? ? ? ? ? ? ? - Application installed and configured successfully - End-to-end flow verified on VM.
+?
+*Evidence:*
+? ? ? ? ? Screenshots captured for installation, execution flow, and validation:
+[https://ge-hc.atlassian.net/wiki/spaces/DoseWatchB/pages/2370568399/PET+CT+changes+-+VM+Testing+Verification]
+?
+*Status:*? All acceptance criteria met. Ready for QA.",
+"SD-18827","Merge Request :?[https://gitlab.apps.ge-healthcare.net/pia_restricted/Installer/DoseWatch-Deliverables/-/merge_requests/1171]
+
+Implemented code to support openbao common module to read password from vault when wildfly server render standalone.xml file?",

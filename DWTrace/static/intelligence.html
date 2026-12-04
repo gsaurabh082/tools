@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DoseWatch Intelligence Center</title><link rel="icon" href="/static/dwtrace-icon.svg"><link rel="stylesheet" href="/static/intelligence.css"><link rel="stylesheet" href="/static/intelligence-polish.css"><link rel="stylesheet" href="/static/algorithm-documents.css"></head>
+<body>
+<header><a class="brand" href="#executive"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>DoseWatch <strong>Intelligence Center</strong></span></a><div class="header-tools"><span class="badge connection-pill">Connected evidence · Read only</span><a class="trace-link" href="/" target="_blank" rel="noopener">DWTrace <span aria-hidden="true">↗</span></a><button id="theme" aria-label="Switch theme" title="Switch theme">◐</button><button id="print">Print view</button></div></header>
+<aside><div class="nav-label">INTELLIGENCE WORKSPACE</div><nav id="navigation"></nav><div class="aside-note"><strong>From lineage to foresight</strong><p>Every signal carries its source, explanation, coverage and next action.</p><span class="badge">Predictions require validated models</span></div></aside>
+<main><div class="workspace-breadcrumb"><span>Intelligence workspace</span><span aria-hidden="true">/</span><strong id="current-view-label">Overview</strong><span id="updated-at"></span></div><div class="scope" id="live-scope"><label>Connected database<select id="live-connection"></select></label><label>Record window · from<input type="date" id="live-from"></label><label>To<input type="date" id="live-to"></label><label>Modality<select id="live-modality"><option value="">All modalities</option><option>CT</option><option>XA</option><option>NM</option><option>MG</option></select></label><button id="live-refresh">↻ Refresh</button><span id="live-status" class="badge" role="status">Loading saved connections…</span></div><div id="workspace"></div></main>
+<dialog id="detail"><button class="close" aria-label="Close detail">×</button><div id="detail-body"></div></dialog>
+<script type="module" src="/static/intelligence.js"></script>
+</body></html>
+

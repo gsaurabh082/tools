@@ -1,12 +1,12 @@
-import { app, BrowserWindow, dialog, ipcMain } from "electron";
+import { app, BrowserWindow, dialog, ipcMain, shell } from "electron";
 import { randomBytes } from "node:crypto";
 import { execFile, spawn, type ChildProcess } from "node:child_process";
 import { createServer } from "node:net";
 import { promisify } from "node:util";
 import path from "node:path";
-import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync, renameSync } from "node:fs";
 import { autoUpdater } from "electron-updater";
-import type { CommandResult, ComposeAction, ComposeRequest, CreateContainerRequest, KubernetesResource, PreflightCheck, PreflightReport, RegistryLoginRequest, WinColimaBridge, WorkspaceState } from "../shared/types";
+import type { CommandResult, ComposeAction, ComposeRequest, CreateContainerRequest, KubernetesResource, PreflightCheck, PreflightReport, RegistryLoginRequest, WinColimaBridge, WorkspaceState, StartupProgress, ResourceSettings } from "../shared/types";
 
 const execFileAsync = promisify(execFile);
 let apiAddress = "127.0.0.1:38401";
@@ -14,8 +14,37 @@ const apiToken = randomBytes(32).toString("hex");
 let apiProcess: ChildProcess | undefined;
 let startupNotice: string | undefined;
 let guideWindow: BrowserWindow | undefined;
+let dashboardWindow: BrowserWindow | undefined;
 let quitting = false;
+let runtimeRestarting = false;
 let apiRestarts = 0;
+let activeCompose: AbortController | undefined;
+let dockerEvents: ChildProcess | undefined;
+let eventRestart: ReturnType<typeof setTimeout> | undefined;
+let eventDebounce: ReturnType<typeof setTimeout> | undefined;
+let startupProgress: StartupProgress = { phase: "Checking Windows prerequisites", state: "working", startedAt: new Date().toISOString() };
+function progress(phase: string, state: StartupProgress["state"] = "working", detail?: string): void {
+  startupProgress = { ...startupProgress, phase, state, detail };
+  if (dashboardWindow && !dashboardWindow.isDestroyed()) dashboardWindow.webContents.send("startup:progress", startupProgress);
+}
+function watchDocker(): void {
+  if (quitting || dockerEvents) return;
+  dockerEvents = spawn("docker.exe", ["--context", "wincolima", "events", "--format", "{{json .}}"], { windowsHide: true, stdio: ["ignore", "pipe", "ignore"] });
+  dockerEvents.stdout?.on("data", () => {
+    if (eventDebounce) return;
+    eventDebounce = setTimeout(() => { eventDebounce = undefined; dashboardWindow?.webContents.send("docker:changed"); }, 750);
+  });
+  dockerEvents.on("error", (error) => logDesktop("Docker event stream: " + error.message));
+  dockerEvents.on("close", () => { dockerEvents = undefined; if (!quitting && !runtimeRestarting) eventRestart = setTimeout(watchDocker, 5000); });
+}
+// The dashboard window is deliberately created before WSL/Docker recovery.
+// First boot can involve WSL provisioning and must never make the post-install
+// Finish action look like a hung desktop application.
+let runtimeInitialization: Promise<void> = Promise.resolve();
+// API startup is intentionally separate from WSL recovery. The dashboard can
+// immediately render its current state (including a useful offline state)
+// rather than leaving every page behind a long-running bootstrap operation.
+let apiInitialization: Promise<void> = Promise.resolve();
 
 type DesktopState = WorkspaceState;
 
@@ -29,6 +58,34 @@ function logDesktop(message: string): void {
     mkdirSync(path.dirname(logFile), { recursive: true });
     appendFileSync(logFile, `${new Date().toISOString()} ${message}\n`);
   } catch { /* Logging must not bring down the desktop process. */ }
+}
+
+function composeLogPath(): string { return path.join(app.getPath("userData"), "logs", "compose.log"); }
+
+function logComposeFailure(action: ComposeAction, detail: string): void {
+  try {
+    const logFile = composeLogPath();
+    mkdirSync(path.dirname(logFile), { recursive: true });
+    // Preserve enough context for support without allowing a runaway daemon log
+    // to consume a user's profile disk.
+    const capped = detail.length > 262_144 ? `…truncated to final 256 KiB…\n${detail.slice(-262_144)}` : detail;
+    appendFileSync(logFile, `\n${"=".repeat(80)}\n${new Date().toISOString()} Compose ${action} failed\n${capped}\n`);
+  } catch { /* Diagnostics must never hide the original operation error. */ }
+}
+
+async function openComposeLog(): Promise<void> {
+  const logFile = composeLogPath();
+  try {
+    if (!existsSync(logFile)) {
+      mkdirSync(path.dirname(logFile), { recursive: true });
+      writeFileSync(logFile, "No Compose failures have been recorded.\n", "utf8");
+    }
+    const result = await shell.openPath(logFile);
+    if (result) throw new Error(result);
+  } catch (error) {
+    logDesktop(`Could not open Compose diagnostics: ${errorMessage(error)}`);
+    throw new Error("Could not open the Compose diagnostics log.");
+  }
 }
 
 function cliPath(): string {
@@ -64,8 +121,10 @@ function readDesktopState(): DesktopState {
 function saveDesktopState(state: DesktopState): void {
   try {
     mkdirSync(app.getPath("userData"), { recursive: true });
-    writeFileSync(desktopStatePath(), JSON.stringify(state), { encoding: "utf8", mode: 0o600 });
-  } catch (error) { logDesktop(`Could not save desktop state: ${error instanceof Error ? error.message : String(error)}`); }
+    const temporary = desktopStatePath() + ".tmp";
+    writeFileSync(temporary, JSON.stringify(state), { encoding: "utf8", mode: 0o600 });
+    renameSync(temporary, desktopStatePath());
+  } catch (error) { logDesktop(`Could not save desktop state: ${error instanceof Error ? error.message : String(error)}`); throw new Error("Could not save your preferences. Check access to the WinColima data folder."); }
 }
 
 function rememberComposeFile(file: string): DesktopState {
@@ -127,7 +186,7 @@ async function hasDockerCompose(): Promise<boolean> {
 
 async function runPackagedBootstrap(): Promise<void> {
   const bootstrap = path.join(process.resourcesPath, "bootstrap", "packaged-bootstrap.ps1");
-  if (!existsSync(bootstrap)) throw new Error("The packaged WinDock recovery bootstrap is missing.");
+  if (!existsSync(bootstrap)) throw new Error("The packaged WinColima recovery bootstrap is missing.");
   const result = await execFileAsync("powershell.exe", ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", bootstrap, "-Cli", cliPath()], { windowsHide: true, timeout: 20 * 60 * 1000, maxBuffer: 1024 * 1024 });
   const detail = `${result.stdout}\n${result.stderr}`.trim();
   if (detail) logDesktop(`Packaged bootstrap: ${detail}`);
@@ -138,7 +197,7 @@ async function ensureDockerCompose(): Promise<void> {
   if (!app.isPackaged) throw new Error("Docker Compose is missing. Run launch-wincolima.bat to install the verified Windows Compose plugin.");
   logDesktop("Installing the verified Windows Docker Compose plugin.");
   await runPackagedBootstrap();
-  if (!(await hasDockerCompose())) throw new Error("Docker Compose installation did not complete. Reopen WinDock and review %LOCALAPPDATA%\\WinColima\\logs\\setup.log.");
+  if (!(await hasDockerCompose())) throw new Error("Docker Compose installation did not complete. Reopen WinColima and review %LOCALAPPDATA%\\WinColima\\logs\\setup.log.");
 }
 
 // Run a probe command and report success plus its trimmed output. Failures are
@@ -153,7 +212,11 @@ async function preflight(): Promise<PreflightReport> {
   const [wsl, dockerCli, engine, kubectl, buildx, composeOk] = await Promise.all([
     probe("wsl.exe", ["--status"]),
     probe("docker.exe", ["--version"]),
-    probe("docker.exe", ["version", "--format", "{{.Server.Version}}"]),
+    // The system's default Docker context can point to a stopped Docker
+    // Desktop installation (or another engine) even while WinColima is healthy.
+    // Probe the managed context explicitly so the System check and dashboard
+    // agree with the engine that this application actually controls.
+    probe("docker.exe", ["--context", "wincolima", "version", "--format", "{{.Server.Version}}"]),
     probe("kubectl.exe", ["version", "--client", "--output=yaml"]),
     probe("docker.exe", ["buildx", "version"]),
     hasDockerCompose()
@@ -161,7 +224,7 @@ async function preflight(): Promise<PreflightReport> {
   const engineReachable = engine.ok && /\d+\.\d+/.test(engine.out);
   const checks: PreflightCheck[] = [
     { id: "wsl", name: "WSL2 platform", ok: wsl.ok, required: true, detail: wsl.ok ? "WSL is installed and responsive." : "WSL2 did not respond.", hint: wsl.ok ? undefined : "Open an elevated PowerShell, run `wsl --install`, then restart Windows and re-check." },
-    { id: "cli", name: "WinDock control plane", ok: cliOk, required: true, detail: cliOk ? "wincolima.exe is available." : "The control-plane binary was not found.", hint: cliOk ? undefined : "Reinstall WinDock, or from a source checkout run `go build -o dist/wincolima.exe ./cmd/wincolima` (or launch-wincolima.bat)." },
+    { id: "cli", name: "WinColima control plane", ok: cliOk, required: true, detail: cliOk ? "wincolima.exe is available." : "The control-plane binary was not found.", hint: cliOk ? undefined : "Reinstall WinColima, or from a source checkout run `go build -o dist/wincolima.exe ./cmd/wincolima` (or launch-wincolima.bat)." },
     { id: "docker-cli", name: "Docker CLI", ok: dockerCli.ok, required: true, detail: dockerCli.ok ? dockerCli.out : "docker.exe was not found on PATH.", hint: dockerCli.ok ? undefined : "Use Install & repair, or install manually with `winget install Docker.DockerCLI`." },
     { id: "engine", name: "Docker engine", ok: engineReachable, required: true, detail: engineReachable ? `Engine ${engine.out} is reachable.` : "The Docker engine is not reachable.", hint: engineReachable ? undefined : "Click Install & repair — it starts Docker Engine inside the managed WSL2 distribution." },
     { id: "compose", name: "Docker Compose v2", ok: composeOk, required: true, detail: composeOk ? "The Compose v2 plugin is available." : "The Compose plugin is missing.", hint: composeOk ? undefined : "Install & repair installs the verified Windows Compose plugin." },
@@ -174,29 +237,38 @@ async function preflight(): Promise<PreflightReport> {
 // One-click bring-up: install missing prerequisites (packaged builds), start the
 // runtime, and verify Compose. Returns a human-readable transcript either way.
 async function installRuntime(): Promise<CommandResult> {
+  startupProgress = { phase: "Checking Windows prerequisites", state: "working", startedAt: new Date().toISOString() };
+  progress("Checking Windows prerequisites");
   const lines: string[] = [];
   try {
     if (!(await hasCli())) {
       if (app.isPackaged) { lines.push("Installing prerequisites through winget (this can take several minutes)…"); await runPackagedBootstrap(); }
-      else throw new Error("The WinDock control plane binary is missing. From a source checkout, run `go build -o dist/wincolima.exe ./cmd/wincolima` or launch-wincolima.bat, then try again.");
+      else throw new Error("The WinColima control plane binary is missing. From a source checkout, run `go build -o dist/wincolima.exe ./cmd/wincolima` or launch-wincolima.bat, then try again.");
     }
-    lines.push("Starting the WinDock runtime (WSL2 + Docker Engine)…");
+    progress("Starting WSL and Docker");
+    lines.push("Starting the WinColima runtime (WSL2 + Docker Engine)…");
     const start = await execFileAsync(cliPath(), ["start", "--activate"], { windowsHide: true, timeout: 5 * 60 * 1000, maxBuffer: 1024 * 1024 });
     const detail = `${start.stdout}\n${start.stderr}`.trim();
     if (detail) lines.push(detail);
+    progress("Verifying Docker and Compose");
     lines.push("Verifying Docker Compose…");
     await ensureDockerCompose();
-    lines.push("All set — the engine should be ready. Use Refresh to reload the dashboard.");
+    startupNotice = undefined;
+    progress("Ready", "ready"); watchDocker();
+    dashboardWindow?.webContents.send("runtime:ready");
+    lines.push("Runtime checks completed. The dashboard will refresh automatically.");
     return { output: lines.join("\n") };
   } catch (error) {
-    const progress = lines.length ? `${lines.join("\n")}\n\n` : "";
-    throw new Error(`${progress}Install & repair could not finish: ${errorMessage(error)}\n\nOpen the Setup guide for manual steps, or review %LOCALAPPDATA%\\WinColima\\desktop.log.`);
+    progress("Repair needs attention", "failed", errorMessage(error));
+    const transcript = lines.length ? `${lines.join("\n")}\n\n` : "";
+    throw new Error(`${transcript}Install & repair could not finish: ${errorMessage(error)}\n\nOpen the Setup guide for manual steps, or review %LOCALAPPDATA%\\WinColima\\desktop.log.`);
   }
 }
 
 async function recoverRuntime(): Promise<void> {
-  if (!(await hasCli())) throw new Error("The embedded WinDock control plane is missing. Reinstall WinDock.");
-  logDesktop("Checking and starting the WinDock runtime.");
+  if (!(await hasCli())) throw new Error("The embedded WinColima control plane is missing. Reinstall WinColima.");
+  progress("Starting WSL and Docker");
+  logDesktop("Checking and starting the WinColima runtime.");
   try {
     const result = await execFileAsync(cliPath(), ["start", "--activate"], { windowsHide: true, timeout: 5 * 60 * 1000, maxBuffer: 1024 * 1024 });
     const detail = `${result.stdout}\n${result.stderr}`.trim();
@@ -204,20 +276,24 @@ async function recoverRuntime(): Promise<void> {
   } catch (firstError) {
     logDesktop(`Runtime recovery requires packaged bootstrap: ${errorMessage(firstError)}`);
     if (!app.isPackaged) throw firstError;
+    progress("Checking Windows prerequisites", "working", "Installing missing prerequisites. Windows may ask for permission.");
     await runPackagedBootstrap();
+    progress("Starting WSL and Docker");
     const check = await execFileAsync(cliPath(), ["start", "--activate"], { windowsHide: true, timeout: 5 * 60 * 1000, maxBuffer: 1024 * 1024 });
     const checkDetail = `${check.stdout}\n${check.stderr}`.trim();
     if (checkDetail) logDesktop(`Runtime recovery after bootstrap: ${checkDetail}`);
   }
+  progress("Verifying Docker and Compose");
   await ensureDockerCompose();
 }
 
-async function composeWithStreaming(request: ComposeRequest, sender: Electron.WebContents): Promise<CommandResult> {
+async function composeWithStreaming(request: ComposeRequest, sender: Electron.WebContents, signal: AbortSignal): Promise<CommandResult> {
+  await apiInitialization;
   const response = await fetch(`http://${apiAddress}/v1/compose`, {
     method: "POST",
     headers: { Authorization: `Bearer ${apiToken}`, "Content-Type": "application/json", Accept: "text/event-stream" },
     body: JSON.stringify(request),
-    signal: AbortSignal.timeout(5 * 60 * 1000)
+    signal: AbortSignal.any([signal, AbortSignal.timeout(15 * 60 * 1000)])
   });
   if (!response.ok) {
     const body = await response.json() as { error?: string };
@@ -225,6 +301,7 @@ async function composeWithStreaming(request: ComposeRequest, sender: Electron.We
   }
   if (!response.body) throw new Error("Compose stream unavailable");
   const lines: string[] = [];
+  let receivedDone = false;
   const reader = response.body.getReader();
   const decoder = new TextDecoder();
   let buf = "";
@@ -247,19 +324,23 @@ async function composeWithStreaming(request: ComposeRequest, sender: Electron.We
       switch (ev) {
         case "log":
           lines.push(data);
+          while (lines.join("\n").length > 262144) lines.shift();
           if (!sender.isDestroyed()) sender.send("compose:log", data);
           break;
         case "done":
+          receivedDone = true;
           break reading;
         case "error":
           throw new Error(data || "Compose command failed");
       }
     }
   }
+  if (!receivedDone) throw new Error("The Compose connection closed before completion was confirmed. Refresh project status before retrying.");
+  await reader.cancel();
   return { output: lines.join("\n") };
 }
 
-const STREAMED_ACTIONS = new Set<ComposeAction>(["up", "down", "pull", "restart"]);
+const STREAMED_ACTIONS = new Set<ComposeAction>(["up", "stop", "down", "pull", "restart"]);
 
 async function waitForApi(): Promise<void> {
   for (let attempt = 0; attempt < 30; attempt += 1) {
@@ -269,7 +350,7 @@ async function waitForApi(): Promise<void> {
     } catch { /* process is still starting */ }
     await new Promise((resolve) => setTimeout(resolve, 500));
   }
-  throw new Error("The WinDock API did not start. Start the runtime from the CLI, then reopen the dashboard.");
+  throw new Error("The WinColima API did not start. Start the runtime from the CLI, then reopen the dashboard.");
 }
 
 async function reserveApiAddress(): Promise<string> {
@@ -289,7 +370,7 @@ async function reserveApiAddress(): Promise<string> {
 }
 
 async function startApi(): Promise<void> {
-  if (!(await hasCli())) throw new Error("The WinDock control plane could not be found. Run launch-wincolima.bat or reinstall the packaged app.");
+  if (!(await hasCli())) throw new Error("The WinColima control plane could not be found. Run launch-wincolima.bat or reinstall the packaged app.");
   // A per-window loopback port prevents an orphaned development dashboard from
   // blocking a new packaged app or receiving requests with the wrong token.
   apiAddress = await reserveApiAddress();
@@ -307,9 +388,9 @@ async function startApi(): Promise<void> {
     // Self-heal: if the dashboard API dies while the app is still running, the
     // UI would otherwise be stuck showing "engine offline" until a manual
     // relaunch. Respawn it (bounded) on a fresh port so status recovers.
-    if (!quitting && apiRestarts < 5) {
+    if (!quitting && !runtimeRestarting && apiRestarts < 5) {
       apiRestarts += 1;
-      setTimeout(() => { void startApi().catch((error) => logDesktop(`API restart failed: ${errorMessage(error)}`)); }, 1000);
+      setTimeout(() => { apiInitialization = startApi(); void apiInitialization.catch((error) => logDesktop(`API restart failed: ${errorMessage(error)}`)); }, 1000);
     }
   });
   await waitForApi();
@@ -324,7 +405,7 @@ async function startSavedCompose(): Promise<void> {
     return;
   }
   try {
-    await post<unknown>("/v1/compose", { file: state.composeFile, action: "up" });
+    await post<unknown>("/v1/compose", { file: state.composeFile, action: "up" }, undefined, false);
     logDesktop(`Started saved Compose project: ${state.composeFile}`);
   } catch (error) {
     startupNotice = composeStartupMessage(error);
@@ -332,7 +413,8 @@ async function startSavedCompose(): Promise<void> {
   }
 }
 
-async function request<T>(pathName: string, init?: RequestInit): Promise<T> {
+async function request<T>(pathName: string, init?: RequestInit, waitForStartup = true): Promise<T> {
+  if (waitForStartup) await apiInitialization;
   for (let attempt = 0; attempt < 2; attempt++) {
     let response: Response;
     try {
@@ -346,23 +428,62 @@ async function request<T>(pathName: string, init?: RequestInit): Promise<T> {
         continue;
       }
       logDesktop(`API request failed for ${pathName}: ${errorMessage(error)}`);
-      throw new Error("The WinDock dashboard service is unavailable. Restart WinDock; if it persists, run launch-wincolima.bat and review %LOCALAPPDATA%\\WinColima\\desktop.log.");
+      throw new Error("The WinColima dashboard service is unavailable. Restart WinColima; if it persists, run launch-wincolima.bat and review %LOCALAPPDATA%\\WinColima\\desktop.log.");
     }
     const body = await response.json() as T | { error: string };
-    const apiError = typeof body === "object" && body !== null && "error" in body && typeof body.error === "string" ? body.error : "WinDock API request failed";
+    const apiError = typeof body === "object" && body !== null && "error" in body && typeof body.error === "string" ? body.error : "WinColima API request failed";
     if (!response.ok) throw new Error(apiError);
     return body as T;
   }
-  throw new Error("The WinDock dashboard service is unavailable. Restart WinDock; if it persists, run launch-wincolima.bat and review %LOCALAPPDATA%\\WinColima\\desktop.log.");
+  throw new Error("The WinColima dashboard service is unavailable. Restart WinColima; if it persists, run launch-wincolima.bat and review %LOCALAPPDATA%\\WinColima\\desktop.log.");
 }
 
-function post<T>(pathName: string, body: unknown, timeoutMs?: number): Promise<T> {
-  return request<T>(pathName, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: timeoutMs != null ? AbortSignal.timeout(timeoutMs) : undefined });
+function post<T>(pathName: string, body: unknown, timeoutMs?: number, waitForStartup = true, abortSignal?: AbortSignal): Promise<T> {
+  return request<T>(pathName, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: abortSignal ? (timeoutMs != null ? AbortSignal.any([abortSignal, AbortSignal.timeout(timeoutMs)]) : abortSignal) : timeoutMs != null ? AbortSignal.timeout(timeoutMs) : undefined }, waitForStartup);
 }
 
+async function resourceSettings(settings?: ResourceSettings): Promise<ResourceSettings> {
+  const args = ["resources"];
+  if (settings) {
+    if (!Number.isInteger(settings.cpus) || settings.cpus < 1 || settings.cpus > 128 || !Number.isInteger(settings.memoryGiB) || settings.memoryGiB < 1 || settings.memoryGiB > 1024) throw new Error("Enter a whole number for CPU (1–128) and memory (1–1024 GiB).");
+    args.push("--cpu", String(settings.cpus), "--memory", String(settings.memoryGiB));
+  }
+  const result = await execFileAsync(cliPath(), args, { windowsHide: true, timeout: 20000 });
+  return JSON.parse(result.stdout) as ResourceSettings;
+}
 function registerIpc(): void {
 	const bridge: WinColimaBridge = {
 		startupNotice: () => Promise.resolve(startupNotice),
+    startupProgress: () => Promise.resolve(startupProgress),
+    resourceSettings: () => resourceSettings(),
+    saveResourceSettings: (settings) => resourceSettings(settings),
+    restartRuntime: async () => {
+      if (activeCompose || runtimeRestarting || startupProgress.state === "working") throw new Error("Wait for the current startup or Compose operation to complete before restarting.");
+      runtimeRestarting = true;
+      startupProgress = { phase: "Starting WSL and Docker", state: "working", startedAt: new Date().toISOString() };
+      progress("Starting WSL and Docker");
+      try {
+        dockerEvents?.kill();
+        const child = apiProcess;
+        if (child && child.exitCode === null) await new Promise<void>((resolve, reject) => {
+          const timer = setTimeout(() => reject(new Error("The dashboard service could not stop. Reopen WinColima before restarting the runtime.")), 10000);
+          child.once("exit", () => { clearTimeout(timer); resolve(); }); child.kill();
+        });
+        const result = await execFileAsync(cliPath(), ["restart"], { windowsHide: true, timeout: 5 * 60 * 1000, maxBuffer: 1024 * 1024 });
+        progress("Ready", "ready");
+        return { output: result.stdout.trim() + "\nSaved CPU and memory preferences were applied. Shared WSL limits may require a WSL shutdown before taking effect; save work in other distributions first." };
+      } catch (error) { progress("Runtime restart needs attention", "failed", errorMessage(error)); throw error; }
+      finally { runtimeRestarting = false; apiInitialization = startApi(); await apiInitialization; watchDocker(); dashboardWindow?.webContents.send("runtime:ready"); }
+    },
+    setComposeAutoStart: async (file, enabled) => {
+      if (!path.isAbsolute(file) || !existsSync(file)) throw new Error("Choose an existing Compose file first.");
+      const state = readDesktopState();
+      const next = enabled ? { ...state, composeFile: file, composeAutoStart: true } : state.composeFile === file ? { ...state, composeAutoStart: false } : state;
+      saveDesktopState(next); return next;
+    },
+    openProjectFolder: async (file) => { if (!path.isAbsolute(file)) throw new Error("Invalid project path."); const error = await shell.openPath(path.dirname(file)); if (error) throw new Error(error); },
+    saveLog: async (text) => { const result = await dialog.showSaveDialog({ title: "Save log", defaultPath: "wincolima-log.txt", filters: [{ name: "Text log", extensions: ["txt", "log"] }] }); if (!result.canceled && result.filePath) writeFileSync(result.filePath, text.slice(-262144), "utf8"); },
+    cancelCompose: async () => { activeCompose?.abort(); },
     status: () => request("/v1/status"),
     containers: () => request("/v1/containers"),
     images: () => request("/v1/images"),
@@ -378,15 +499,7 @@ function registerIpc(): void {
 			return file;
 		},
 		forgetComposeFile: async (file) => { forgetComposeFile(file); },
-		compose: async (request) => {
-			const result = await post<CommandResult>("/v1/compose", request);
-			const state = rememberComposeFile(request.file);
-			if (request.action === "up") saveDesktopState({ ...state, composeFile: request.file, composeAutoStart: true });
-			if (request.action === "down") {
-				if (state.composeFile === request.file) saveDesktopState({ ...state, composeFile: undefined, composeAutoStart: false });
-			}
-			return result;
-		},
+		compose: (request) => post<CommandResult>("/v1/compose", request),
 		registryLogin: async (request) => { const result = await post<CommandResult>("/v1/registry/login", request, 90_000); rememberRegistry(request.registry, request.username); return result; },
 		registryLogout: async (registry) => { const result = await post<CommandResult>("/v1/registry/logout", { registry }); forgetRegistry(registry); return result; },
 		pullImage: (reference) => post("/v1/images/pull", { reference }),
@@ -398,9 +511,18 @@ function registerIpc(): void {
 		configureKubernetes: (enabled: boolean) => post("/v1/kubernetes/config", { enabled }),
 		preflight: () => preflight(),
 		installRuntime: () => installRuntime(),
-		openCliGuide: async () => { openLocalGuide(); }
+		openCliGuide: async () => { openLocalGuide(); },
+		openComposeLog: () => openComposeLog()
 	};
 	ipcMain.handle("wincolima:status", () => bridge.status());
+  ipcMain.handle("wincolima:startup-progress", () => bridge.startupProgress());
+  ipcMain.handle("wincolima:resources", () => bridge.resourceSettings());
+  ipcMain.handle("wincolima:save-resources", (_event, settings: ResourceSettings) => bridge.saveResourceSettings(settings));
+  ipcMain.handle("wincolima:restart-runtime", () => bridge.restartRuntime());
+  ipcMain.handle("wincolima:compose-autostart", (_event, file: string, enabled: boolean) => bridge.setComposeAutoStart(file, enabled));
+  ipcMain.handle("wincolima:open-project", (_event, file: string) => bridge.openProjectFolder(file));
+  ipcMain.handle("wincolima:save-log", (_event, text: string) => bridge.saveLog(text));
+  ipcMain.handle("wincolima:cancel-compose", () => bridge.cancelCompose());
 	ipcMain.handle("wincolima:startupNotice", () => bridge.startupNotice());
   ipcMain.handle("wincolima:containers", () => bridge.containers());
   ipcMain.handle("wincolima:images", () => bridge.images());
@@ -411,14 +533,22 @@ function registerIpc(): void {
 	ipcMain.handle("wincolima:chooseComposeFile", () => bridge.chooseComposeFile());
 	ipcMain.handle("wincolima:forgetComposeFile", (_event, file: string) => bridge.forgetComposeFile(file));
 	ipcMain.handle("wincolima:compose", async (event, request: ComposeRequest) => {
-		const { file, action } = request;
-		const result = STREAMED_ACTIONS.has(action)
-			? await composeWithStreaming(request, event.sender)
-			: await post<CommandResult>("/v1/compose", request);
-		const state = rememberComposeFile(file);
-		if (action === "up") saveDesktopState({ ...state, composeFile: file, composeAutoStart: true });
-		if (action === "down" && state.composeFile === file) saveDesktopState({ ...state, composeFile: undefined, composeAutoStart: false });
-		return result;
+    const managed = request.action !== "ps";
+    if (managed && activeCompose) throw new Error("A Compose operation is already running. Wait or cancel it first.");
+    const controller = managed ? new AbortController() : undefined;
+    if (controller) activeCompose = controller;
+		try {
+			const { file, action } = request;
+			const result = STREAMED_ACTIONS.has(action)
+				? await composeWithStreaming(request, event.sender, controller!.signal)
+				: await post<CommandResult>("/v1/compose", request, 5 * 60 * 1000, true, controller?.signal);
+			rememberComposeFile(file);
+									return result;
+		} catch (error) {
+			logComposeFailure(request.action, errorMessage(error));
+      if (controller?.signal.aborted) throw new Error("Compose operation cancelled. Containers already created may still be running; refresh project status.");
+			throw error;
+		} finally { if (controller === activeCompose) activeCompose = undefined; }
 	});
 	ipcMain.handle("wincolima:registryLogin", (_event, request: RegistryLoginRequest) => bridge.registryLogin(request));
 	ipcMain.handle("wincolima:registryLogout", (_event, registry: string) => bridge.registryLogout(registry));
@@ -432,16 +562,19 @@ function registerIpc(): void {
 	ipcMain.handle("wincolima:preflight", () => bridge.preflight());
 	ipcMain.handle("wincolima:install", () => bridge.installRuntime());
 	ipcMain.handle("wincolima:open-cli-guide", () => openLocalGuide());
+	ipcMain.handle("wincolima:open-compose-log", () => openComposeLog());
 }
 
 function createWindow(): void {
   const window = new BrowserWindow({
-    title: "WinDock — Docker on Windows · Created by Saurabh Gupta",
+    title: "WinColima — Docker on Windows",
     width: 1250, height: 800, minWidth: 920, minHeight: 620,
     webPreferences: { preload: path.join(__dirname, "../preload/preload.js"), contextIsolation: true, nodeIntegration: false, sandbox: true }
   });
   window.webContents.on("did-fail-load", (_event, code, description, url) => logDesktop(`Renderer load failed (${code}): ${description} (${url})`));
   window.webContents.on("console-message", (_event, level, message, line, sourceId) => logDesktop(`Renderer console [${level}] ${sourceId}:${line}: ${message}`));
+  window.on("closed", () => { if (dashboardWindow === window) dashboardWindow = undefined; });
+  dashboardWindow = window;
   void window.loadFile(path.join(__dirname, "../renderer/index.html")).catch((error) => logDesktop(`Renderer load rejected: ${error.message}`));
 }
 
@@ -452,7 +585,7 @@ function openLocalGuide(): void {
     return;
   }
   guideWindow = new BrowserWindow({
-    title: "WinDock Setup Guide — Created by Saurabh Gupta",
+    title: "WinColima Setup Guide",
     width: 980, height: 760, minWidth: 720, minHeight: 560,
     autoHideMenuBar: true,
     webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true }
@@ -461,15 +594,44 @@ function openLocalGuide(): void {
   void guideWindow.loadFile(path.join(__dirname, "../renderer/guide.html")).catch((error) => logDesktop(`Local guide failed to load: ${error.message}`));
 }
 
+const ownsSession = app.requestSingleInstanceLock();
+if (!ownsSession) app.quit();
+app.on("second-instance", () => { dashboardWindow?.show(); dashboardWindow?.focus(); });
 app.whenReady().then(async () => {
+  if (!ownsSession) return;
   registerIpc();
-  try { await recoverRuntime(); } catch (error) { startupNotice = `WinDock could not recover its runtime: ${errorMessage(error)}`; logDesktop(startupNotice); }
-  try { await startApi(); } catch (error) { const message = `API startup failed: ${errorMessage(error)}`; startupNotice ??= message; logDesktop(message); }
-  await startSavedCompose();
+  // Start the local API before any WSL work. This keeps the desktop responsive
+  // on first launch, while recovery continues in the background.
+  apiInitialization = startApi().catch((error) => {
+    const message = `API startup failed: ${errorMessage(error)}`;
+    startupNotice ??= message;
+    logDesktop(message);
+    throw error;
+  });
   createWindow();
+  runtimeInitialization = (async () => {
+    try {
+      await apiInitialization;
+      await recoverRuntime();
+      progress("Starting selected project");
+      await startSavedCompose();
+      progress(startupNotice ? "Startup needs attention" : "Ready", startupNotice ? "failed" : "ready", startupNotice);
+      watchDocker();
+    } catch (error) {
+      // The dashboard remains usable: it can show System check and the
+      // friendly startup notice instead of a permanent page-level spinner.
+      if (!startupNotice) startupNotice = `WinColima could not finish background setup: ${errorMessage(error)}`;
+      logDesktop(startupNotice);
+      progress("Startup needs attention", "failed", startupNotice);
+    } finally {
+      const window = dashboardWindow;
+      if (window && !window.isDestroyed()) window.webContents.send("runtime:ready");
+    }
+  })();
+  void runtimeInitialization.catch((error) => logDesktop(`Runtime initialization failed: ${errorMessage(error)}`));
   if (app.isPackaged) void autoUpdater.checkForUpdatesAndNotify().catch(() => undefined);
 });
 app.on("window-all-closed", () => { if (process.platform !== "darwin") app.quit(); });
-app.on("before-quit", () => { quitting = true; apiProcess?.kill(); });
+app.on("before-quit", () => { quitting = true; activeCompose?.abort(); dockerEvents?.kill(); if (eventRestart) clearTimeout(eventRestart); if (eventDebounce) clearTimeout(eventDebounce); apiProcess?.kill(); });
 process.on("uncaughtException", (error) => logDesktop(`Uncaught exception: ${error.stack ?? error.message}`));
 process.on("unhandledRejection", (error) => logDesktop(`Unhandled rejection: ${String(error)}`));

@@ -1,0 +1,9 @@
+===== patch.bat run 08-09-2026 15:22:41.99 ===== 
+ACTION=apply 
+SH=C:\Users\250020392\OneDrive - GE HealthCare\Desktop\local-setup\patches\local-patch.sh 
+BASH=C:\Program Files\Git\bin\bash.exe 
+Running: "C:\Program Files\Git\bin\bash.exe" "C:\Users\250020392\OneDrive - GE HealthCare\Desktop\local-setup\patches\local-patch.sh" apply 
+Repo: C:/Users/250020392/project/dosewatch-all
+FAILED:   01-testcontainers-docker-compat.patch -- does not apply cleanly (upstream file likely changed). Resolve manually.
+skipped:  02-local-dev-bypass.patch (already applied)
+Exit code: 0 

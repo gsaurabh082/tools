@@ -456,6 +456,13 @@ async function loadConnections() {
   fillSelect('data-search-conn', names);
   fillSelect('ask-conn', names);
   fillSelect('query-conn', names);
+  // Deep-link from the DoseWatch VM Manager; connection names contain no passwords.
+  const requestedConnection = new URLSearchParams(location.search).get('connection');
+  if (requestedConnection && names.includes(requestedConnection)) {
+    for (const id of ['schema-conn','search-conn','data-search-conn','ask-conn','query-conn']) {
+      document.getElementById(id).value = requestedConnection;
+    }
+  }
 
   // Preload every tab's database dropdown right away, for whichever connection
   // ended up selected, so nobody has to type a database name anywhere.

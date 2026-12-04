@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Git Sync</title>
+<style>
+  :root {
+    --bg: #f5f6f8;
+    --panel: #ffffff;
+    --border: #e2e5ea;
+    --text: #1f2430;
+    --muted: #6b7280;
+    --accent: #2f6feb;
+    --accent-dark: #1d4fb8;
+    --danger: #d64545;
+    --warn: #b8860b;
+    --ok: #1a9c5b;
+    --radius: 10px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); }
+  header { background: var(--panel); border-bottom: 1px solid var(--border); padding: 14px 24px; }
+  header h1 { font-size: 17px; font-weight: 600; margin: 0; }
+  header .sub { color: var(--muted); font-size: 12px; }
+  main { padding: 24px; max-width: 1080px; margin: 0 auto; }
+  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin-bottom: 16px; }
+  .panel h2 { font-size: 14px; margin: 0 0 4px 0; font-weight: 600; }
+  .panel .hint { font-size: 12px; color: var(--muted); margin-bottom: 14px; line-height: 1.5; }
+  .field { margin-bottom: 14px; display: flex; flex-direction: column; gap: 4px; }
+  .field-row { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; align-items: flex-end; }
+  .field-row .field { flex: 1; min-width: 140px; margin-bottom: 0; }
+  label { font-size: 13px; color: var(--muted); }
+  label.checkbox { display: flex; align-items: center; gap: 6px; color: var(--text); }
+  label.checkbox.danger { color: var(--danger); }
+  input[type=text], input[type=number], input[type=url] {
+    border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 14px; width: 100%;
+  }
+  .folder-row { display: flex; gap: 8px; }
+  .folder-row input { flex: 1; }
+  button.btn { border: none; background: var(--accent); color: white; padding: 9px 16px; border-radius: 8px; font-size: 13px; cursor: pointer; white-space: nowrap; }
+  button.btn:hover { background: var(--accent-dark); }
+  button.btn:disabled { background: #b9c4d6; cursor: not-allowed; }
+  button.btn.secondary { background: #eef1f6; color: var(--text); }
+  button.btn.secondary:hover { background: #e2e6ee; }
+  button.btn.small { padding: 6px 10px; font-size: 12px; }
+  .status { font-size: 13px; margin-left: 10px; color: var(--muted); }
+  .status.error { color: var(--danger); }
+  .status.ok { color: var(--ok); }
+  .branch-row { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; }
+  .branch-row input[type=text] { flex: 1; }
+  .branch-row button { background: none; border: none; color: var(--danger); cursor: pointer; font-size: 16px; padding: 0 6px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table th { text-align: left; color: var(--muted); font-weight: 500; padding: 6px 8px; border-bottom: 1px solid var(--border); }
+  table td { padding: 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+  .badge.ok { background: #e5f6ec; color: var(--ok); }
+  .badge.warn { background: #fbf1de; color: var(--warn); }
+  .badge.err { background: #fbe7e7; color: var(--danger); }
+  .badge.muted { background: #eef1f6; color: var(--muted); }
+  .repo-edit { display: none; background: #fafbfc; padding: 10px; border-radius: 8px; margin-top: 6px; }
+  .repo-edit.open { display: block; }
+  .progress-bar { background: #eef1f6; border-radius: 999px; height: 8px; overflow: hidden; margin: 10px 0 6px; }
+  #progress-fill { background: var(--accent); height: 100%; width: 0%; transition: width .2s; }
+  .empty { color: var(--muted); font-size: 13px; padding: 10px 0; }
+  .branch-pill { display: inline-block; background: #eef1f6; border-radius: 999px; padding: 1px 8px; font-size: 11px; margin: 1px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Git Sync</h1>
+  <div class="sub">Fetch, fast-forward and remediate every git repository under a project root.</div>
+</header>
+<main>
+
+  <section class="panel" id="config-panel">
+    <h2>Project root &amp; defaults</h2>
+    <div class="hint">Pick the folder to scan and the default branch set applied to every repository, unless a project below has its own override.</div>
+    <div class="field">
+      <label>Root folder</label>
+      <div class="folder-row"><input id="root-path" type="text" placeholder="C:\Users\you\project"><button class="btn secondary" id="browse-btn" type="button">Browse…</button></div>
+    </div>
+    <div class="field-row">
+      <div class="field"><label>Remote</label><input id="remote" type="text" value="origin"></div>
+      <div class="field"><label>Max depth</label><input id="max-depth" type="number" min="1" max="12" value="4"></div>
+      <div class="field"><label>Parallel workers</label><input id="workers" type="number" min="1" max="16" value="4"></div>
+      <div class="field"><label>Per-command timeout (s)</label><input id="timeout" type="number" min="5" max="1800" value="120"></div>
+    </div>
+    <div class="field">
+      <label>Default branches (applied to every project unless it has its own override)</label>
+      <div id="branch-rows"></div>
+      <button class="btn secondary small" id="add-branch" type="button">+ Add branch</button>
+    </div>
+    <div class="field-row">
+      <label class="checkbox"><input id="apply-to-all" type="checkbox" checked> Apply default branches to every project (ignore per-project overrides)</label>
+    </div>
+    <div class="field-row">
+      <label class="checkbox"><input id="stash" type="checkbox" checked> Auto-stash and restore uncommitted changes on the checked-out branch</label>
+      <label class="checkbox danger"><input id="allow-hard-reset" type="checkbox"> Allow hard reset of diverged branches (discards local commits)</label>
+    </div>
+    <button class="btn" id="save-config">Save configuration</button>
+    <span id="config-status" class="status"></span>
+  </section>
+
+  <section class="panel" id="repos-panel">
+    <h2>Repositories</h2>
+    <div class="hint">Scan the configured root, choose which repositories to include in the next run, and — when "apply to all" is off — set a project-specific branch list.</div>
+    <button class="btn secondary" id="scan-btn" type="button">Scan repositories</button>
+    <span id="repo-count" class="status"></span>
+    <div id="repo-table"><div class="empty">Scan to discover repositories under the configured root.</div></div>
+  </section>
+
+  <section class="panel" id="sync-panel">
+    <h2>Run sync</h2>
+    <div class="hint">Fetches every selected repository, fast-forwards sync branches (stashing local changes first when enabled above), and reports what happened per branch. Hard reset only runs when both the checkbox above and below are set.</div>
+    <div class="field-row">
+      <button class="btn secondary" id="dry-run-btn" type="button">Preview (dry run)</button>
+      <button class="btn" id="sync-btn" type="button">Fetch &amp; sync now</button>
+      <label class="checkbox"><input id="run-hard-reset" type="checkbox"> Also hard-reset diverged branches this run</label>
+    </div>
+    <div id="progress-wrap" style="display:none">
+      <div class="progress-bar"><div id="progress-fill"></div></div>
+      <span id="progress-text" class="status"></span>
+    </div>
+    <div id="sync-results"></div>
+  </section>
+
+  <section class="panel" id="history-panel">
+    <h2>Past runs</h2>
+    <button class="btn secondary small" id="open-outputs" type="button">Open reports folder</button>
+    <div id="history-list"><div class="empty">No runs yet.</div></div>
+  </section>
+
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+let repoCache = [];
+
+function branchRow(name = '', sync = false) {
+  const row = document.createElement('div');
+  row.className = 'branch-row';
+  row.innerHTML = `<input type="text" class="branch-name" placeholder="branch name" value="${escapeAttr(name)}">
+    <label class="checkbox"><input type="checkbox" class="branch-sync" ${sync ? 'checked' : ''}> sync (fast-forward)</label>
+    <button type="button" title="Remove">×</button>`;
+  row.querySelector('button').onclick = () => row.remove();
+  return row;
+}
+
+function escapeAttr(s) { return String(s).replace(/"/g, '&quot;'); }
+function escapeHtml(s) { return String(s).replace(/[&<>]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+
+function readBranchRows(container) {
+  return [...container.querySelectorAll('.branch-row')].map(row => ({
+    name: row.querySelector('.branch-name').value.trim(),
+    sync: row.querySelector('.branch-sync').checked,
+  })).filter(b => b.name);
+}
+
+async function api(path, options) {
+  const response = await fetch(path, options);
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.detail || `Request failed (${response.status})`);
+  return data;
+}
+
+async function loadConfig() {
+  const config = await api('/api/config');
+  $('root-path').value = config.root || '';
+  $('remote').value = config.remote || 'origin';
+  $('max-depth').value = config.max_depth ?? 4;
+  $('workers').value = config.workers ?? 4;
+  $('timeout').value = config.timeout ?? 120;
+  $('apply-to-all').checked = !!config.apply_to_all;
+  $('stash').checked = !!config.stash_local_changes;
+  $('allow-hard-reset').checked = !!config.allow_hard_reset;
+  const rows = $('branch-rows');
+  rows.innerHTML = '';
+  (config.branches || []).forEach(b => rows.appendChild(branchRow(b.name, b.sync)));
+  if (!config.branches || !config.branches.length) rows.appendChild(branchRow());
+  return config;
+}
+
+$('add-branch').onclick = () => $('branch-rows').appendChild(branchRow());
+
+$('browse-btn').onclick = async () => {
+  const status = $('config-status');
+  status.textContent = 'Opening folder picker…'; status.className = 'status';
+  try {
+    const result = await api('/api/system/select-folder', { method: 'POST' });
+    if (result.path) $('root-path').value = result.path;
+    status.textContent = '';
+  } catch (err) {
+    status.textContent = err.message; status.className = 'status error';
+  }
+};
+
+$('save-config').onclick = async () => {
+  const status = $('config-status');
+  status.textContent = 'Saving…'; status.className = 'status';
+  try {
+    await api('/api/config', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        root: $('root-path').value.trim(), remote: $('remote').value.trim() || 'origin',
+        max_depth: Number($('max-depth').value), workers: Number($('workers').value),
+        timeout: Number($('timeout').value), apply_to_all: $('apply-to-all').checked,
+        stash_local_changes: $('stash').checked, allow_hard_reset: $('allow-hard-reset').checked,
+        branches: readBranchRows($('branch-rows')),
+      }),
+    });
+    status.textContent = 'Saved.'; status.className = 'status ok';
+  } catch (err) {
+    status.textContent = err.message; status.className = 'status error';
+  }
+};
+
+function repoRow(repo, applyToAll) {
+  const badges = [
+    repo.dirty ? '<span class="badge warn">uncommitted changes</span>' : '<span class="badge ok">clean</span>',
+    repo.remote_ok ? '' : '<span class="badge err">remote missing</span>',
+    repo.override ? '<span class="badge muted">custom branches</span>' : '',
+  ].join(' ');
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td style="width:26px"><input type="checkbox" class="repo-include" checked></td>
+    <td><strong>${escapeHtml(repo.relative)}</strong><div style="color:var(--muted);font-size:11px">${escapeHtml(repo.current_branch || '(detached)')}</div></td>
+    <td>${badges}</td>
+    <td style="width:120px">${applyToAll ? '' : `<button class="btn secondary small edit-branches" type="button">Edit branches</button>`}</td>`;
+  const editBtn = tr.querySelector('.edit-branches');
+  if (editBtn) {
+    editBtn.onclick = async () => {
+      let panel = tr.nextElementSibling;
+      if (panel && panel.classList.contains('repo-edit')) { panel.classList.toggle('open'); return; }
+      panel = document.createElement('tr');
+      const cell = document.createElement('td');
+      cell.colSpan = 4;
+      const editDiv = document.createElement('div');
+      editDiv.className = 'repo-edit open';
+      editDiv.innerHTML = '<div class="empty">Loading branches…</div>';
+      cell.appendChild(editDiv);
+      panel.appendChild(cell);
+      tr.after(panel);
+      try {
+        const branches = await api(`/api/repo-branches?relative=${encodeURIComponent(repo.relative)}`);
+        const options = [...new Set([...(branches.local || []), ...(branches.remote || [])])].sort();
+        const current = (repo.override && repo.override.branches) || [];
+        editDiv.innerHTML = `<div id="repo-branch-rows-${cssId(repo.relative)}"></div>
+          <datalist id="repo-branch-options-${cssId(repo.relative)}">${options.map(o => `<option value="${escapeAttr(o)}">`).join('')}</datalist>
+          <button type="button" class="btn secondary small repo-add-branch">+ Add branch</button>
+          <button type="button" class="btn small repo-save">Save override</button>
+          <span class="repo-status status"></span>`;
+        const rowsDiv = editDiv.querySelector(`#repo-branch-rows-${cssId(repo.relative)}`);
+        const listId = `repo-branch-options-${cssId(repo.relative)}`;
+        const addRow = (name = '', sync = false) => {
+          const row = branchRow(name, sync);
+          row.querySelector('.branch-name').setAttribute('list', listId);
+          rowsDiv.appendChild(row);
+        };
+        (current.length ? current : [{ name: '', sync: false }]).forEach(b => addRow(b.name, b.sync));
+        editDiv.querySelector('.repo-add-branch').onclick = () => addRow();
+        editDiv.querySelector('.repo-save').onclick = async () => {
+          const statusEl = editDiv.querySelector('.repo-status');
+          const branchList = readBranchRows(rowsDiv);
+          try {
+            await api('/api/config/repo-override', {
+              method: 'POST', headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ repo: repo.relative, enabled: true, branches: branchList }),
+            });
+            statusEl.textContent = 'Saved.'; statusEl.className = 'repo-status status ok';
+          } catch (err) {
+            statusEl.textContent = err.message; statusEl.className = 'repo-status status error';
+          }
+        };
+      } catch (err) {
+        editDiv.innerHTML = `<div class="empty">${escapeHtml(err.message)}</div>`;
+      }
+    };
+  }
+  return tr;
+}
+
+function cssId(s) { return s.replace(/[^a-zA-Z0-9]/g, '_'); }
+
+$('scan-btn').onclick = async () => {
+  const countEl = $('repo-count');
+  countEl.textContent = 'Scanning…'; countEl.className = 'status';
+  try {
+    const data = await api('/api/repos');
+    repoCache = data.repos;
+    countEl.textContent = `${data.repos.length} repositories found.`; countEl.className = 'status ok';
+    const applyToAll = $('apply-to-all').checked;
+    const container = $('repo-table');
+    if (!data.repos.length) { container.innerHTML = '<div class="empty">No git repositories found under the configured root.</div>'; return; }
+    const table = document.createElement('table');
+    table.innerHTML = '<thead><tr><th></th><th>Repository</th><th>Status</th><th></th></tr></thead>';
+    const tbody = document.createElement('tbody');
+    data.repos.forEach(repo => tbody.appendChild(repoRow(repo, applyToAll)));
+    table.appendChild(tbody);
+    container.innerHTML = '';
+    container.appendChild(table);
+  } catch (err) {
+    countEl.textContent = err.message; countEl.className = 'status error';
+  }
+};
+
+function selectedRepos() {
+  const boxes = [...document.querySelectorAll('#repo-table .repo-include')];
+  if (!boxes.length) return null;
+  return boxes.map((box, i) => box.checked ? repoCache[i].relative : null).filter(Boolean);
+}
+
+function statusBadgeClass(status) {
+  if (['error', 'rejected_non_ff', 'skipped_dirty', 'not_found'].includes(status)) return 'err';
+  if (['up_to_date', 'dry_run'].includes(status)) return 'muted';
+  if (status === 'hard_reset') return 'warn';
+  return 'ok';
+}
+
+function renderResults(results) {
+  const container = $('sync-results');
+  if (!results.length) { container.innerHTML = ''; return; }
+  const table = document.createElement('table');
+  table.innerHTML = '<thead><tr><th>Repository</th><th>Branch</th><th>Result</th></tr></thead>';
+  const tbody = document.createElement('tbody');
+  results.forEach(repo => {
+    if (repo.error) {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td><strong>${escapeHtml(repo.relative)}</strong></td><td colspan="2"><span class="badge err">${escapeHtml(repo.error)}</span></td>`;
+      tbody.appendChild(tr);
+      return;
+    }
+    repo.branches.forEach((b, i) => {
+      const tr = document.createElement('tr');
+      const detail = b.detail ? ` — ${escapeHtml(b.detail)}` : '';
+      tr.innerHTML = `<td>${i === 0 ? `<strong>${escapeHtml(repo.relative)}</strong>` : ''}</td>
+        <td>${escapeHtml(b.name)} <span class="branch-pill">${escapeHtml(b.mode)}</span></td>
+        <td><span class="badge ${statusBadgeClass(b.status)}">${escapeHtml(b.status)}</span>${detail}</td>`;
+      tbody.appendChild(tr);
+    });
+  });
+  table.appendChild(tbody);
+  container.innerHTML = '';
+  container.appendChild(table);
+}
+
+let pollTimer = null;
+
+async function pollStatus() {
+  const job = await api('/api/sync/status');
+  const progressWrap = $('progress-wrap');
+  const fill = $('progress-fill');
+  const text = $('progress-text');
+  progressWrap.style.display = job.total ? 'block' : 'none';
+  const pct = job.total ? Math.round((job.completed / job.total) * 100) : 0;
+  fill.style.width = pct + '%';
+  text.textContent = job.running ? `${job.completed} / ${job.total} repositories processed…`
+    : (job.total ? `Finished: ${job.completed} / ${job.total} repositories.` : '');
+  renderResults(job.results);
+  if (job.error) { text.textContent += ` Error: ${job.error}`; text.className = 'status error'; }
+  else { text.className = 'status'; }
+  if (!job.running) {
+    clearInterval(pollTimer); pollTimer = null;
+    setSyncButtonsDisabled(false);
+    loadHistory();
+  }
+}
+
+function setSyncButtonsDisabled(disabled) {
+  $('sync-btn').disabled = disabled;
+  $('dry-run-btn').disabled = disabled;
+}
+
+async function runSync(dryRun) {
+  const countEl = $('progress-text');
+  setSyncButtonsDisabled(true);
+  try {
+    await api('/api/sync', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ repos: selectedRepos(), stash: $('stash').checked,
+                             hard_reset: $('run-hard-reset').checked, dry_run: dryRun }),
+    });
+    pollTimer = setInterval(pollStatus, 900);
+    pollStatus();
+  } catch (err) {
+    countEl.textContent = err.message; countEl.className = 'status error';
+    setSyncButtonsDisabled(false);
+  }
+}
+
+$('dry-run-btn').onclick = () => runSync(true);
+$('sync-btn').onclick = () => runSync(false);
+
+$('open-outputs').onclick = () => api('/api/system/open-outputs', { method: 'POST' }).catch(() => {});
+
+async function loadHistory() {
+  const items = await api('/api/history').catch(() => []);
+  const container = $('history-list');
+  if (!items.length) { container.innerHTML = '<div class="empty">No runs yet.</div>'; return; }
+  const table = document.createElement('table');
+  table.innerHTML = '<thead><tr><th>Run</th><th>Repositories</th><th>Errors</th></tr></thead>';
+  const tbody = document.createElement('tbody');
+  items.forEach(item => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${escapeHtml(item.generated_at || item.file)}</td><td>${item.repo_count}</td>
+      <td>${item.repo_errors ? `<span class="badge err">${item.repo_errors}</span>` : '<span class="badge ok">0</span>'}</td>`;
+    tbody.appendChild(tr);
+  });
+  table.appendChild(tbody);
+  container.innerHTML = '';
+  container.appendChild(table);
+}
+
+(async function init() {
+  await loadConfig();
+  await loadHistory();
+  const status = await api('/api/sync/status').catch(() => null);
+  if (status && status.running) { setSyncButtonsDisabled(true); pollTimer = setInterval(pollStatus, 900); pollStatus(); }
+})();
+</script>
+</body>
+</html>

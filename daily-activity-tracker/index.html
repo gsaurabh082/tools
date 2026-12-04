@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f8">
+  <title>Daily Activity Tracker</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Daily log home">
+        <span class="brand-mark">D</span>
+        <span><strong>Daybook</strong><small>PERSONAL WORK LOG</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <a class="nav-item active" href="#activity"><span class="nav-icon">▤</span> Activity log</a>
+      <div class="side-note"><span class="privacy-dot"></span><span><b>Your data stays here</b><br>Saved in this browser only.</span></div>
+      <div class="sidebar-bottom">A simple record of the work you do.</div>
+    </aside>
+
+    <main class="main" id="activity">
+      <header class="topbar">
+        <div><div class="eyebrow">WORKSPACE / DAILY LOG</div><h1>Activity log</h1></div>
+        <div class="top-actions">
+          <button class="button button-light" id="importButton" type="button"><span>↥</span> Import</button>
+          <input id="importFile" type="file" accept="application/json,.json" hidden>
+          <button class="button button-dark" id="exportButton" type="button"><span>↧</span> Export data</button>
+        </div>
+      </header>
+
+      <section class="stats" aria-label="Activity summary">
+        <article class="stat-card"><div class="stat-heading">ACTIVITIES TODAY <span class="stat-icon purple">◷</span></div><div class="stat-value" id="todayCount">0</div><div class="stat-sub">Logged for today</div></article>
+        <article class="stat-card"><div class="stat-heading">THIS WEEK <span class="stat-icon blue">▦</span></div><div class="stat-value" id="weekCount">0</div><div class="stat-sub">Activities since Monday</div></article>
+        <article class="stat-card"><div class="stat-heading">TIME TRACKED <span class="stat-icon green">⌁</span></div><div class="stat-value" id="weekTime">0<span class="value-unit">h</span></div><div class="stat-sub">Hours logged this week</div></article>
+      </section>
+
+      <div class="content-grid">
+        <section class="panel form-panel">
+          <div class="panel-heading"><div><div class="eyebrow">CAPTURE YOUR WORK</div><h2 id="formHeading">Add an activity</h2></div><span class="form-symbol">＋</span></div>
+          <form id="activityForm">
+            <label for="title">Activity title <span class="required">*</span></label>
+            <input id="title" name="title" type="text" maxlength="120" placeholder="e.g. Updated onboarding guide" required>
+
+            <div class="form-row">
+              <div><label for="category">Category <span class="required">*</span></label>
+                <select id="category" name="category" required>
+                  <option value="Jira">Jira</option><option value="Wiki">Wiki / Documentation</option><option value="Team">Team work</option><option value="Meeting">Meeting</option><option value="Development">Development</option><option value="Support">Support</option><option value="Other">Other</option>
+                </select>
+              </div>
+              <div><label for="date">Date <span class="required">*</span></label><input id="date" name="date" type="date" required></div>
+            </div>
+
+            <div class="form-row">
+              <div><label for="duration">Time spent <span class="optional">(minutes)</span></label><input id="duration" name="duration" type="number" min="0" max="1440" step="5" placeholder="e.g. 45"></div>
+              <div><label for="reference">Jira / link <span class="optional">(optional)</span></label><input id="reference" name="reference" type="text" maxlength="300" placeholder="Ticket ID or URL"></div>
+            </div>
+
+            <label for="people">People / team <span class="optional">(optional)</span></label>
+            <input id="people" name="people" type="text" maxlength="180" placeholder="Who did you work with?">
+
+            <label for="details">Details and outcome <span class="optional">(optional)</span></label>
+            <textarea id="details" name="details" rows="4" maxlength="2000" placeholder="What did you do? Note decisions, outcomes, or follow-ups..."></textarea>
+
+            <div class="form-actions"><button class="button button-dark save-button" id="saveButton" type="submit">Save activity <span>→</span></button><button class="button button-light" id="cancelEdit" type="button" hidden>Cancel</button></div>
+          </form>
+        </section>
+
+        <section class="panel log-panel">
+          <div class="log-heading"><div><div class="eyebrow">YOUR RECORD</div><h2>Recent activities <span class="result-count" id="resultCount">0</span></h2></div></div>
+          <div class="filters">
+            <div class="search-wrap"><span>⌕</span><input id="search" type="search" placeholder="Search activities..." aria-label="Search activities"></div>
+            <div class="filter-row"><select id="filterCategory" aria-label="Filter by category"><option value="">All categories</option><option>Jira</option><option>Wiki</option><option>Team</option><option>Meeting</option><option>Development</option><option>Support</option><option>Other</option></select><input id="filterDate" type="date" aria-label="Filter by date"><button id="clearFilters" class="clear-filter" type="button">Clear</button></div>
+          </div>
+          <div id="activityList" class="activity-list" aria-live="polite"></div>
+          <div id="emptyState" class="empty-state" hidden><div class="empty-art">▤</div><h3>No activities found</h3><p>Your work log will show here. Add your first activity or adjust the filters.</p></div>
+          <div class="list-footer" id="listFooter">Your activities are stored locally in this browser.</div>
+        </section>
+      </div>
+      <footer class="page-footer">DAYBOOK <span>·</span> Keep track of the work that matters.</footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="assets/app.js"></script>
+</body>
+</html>

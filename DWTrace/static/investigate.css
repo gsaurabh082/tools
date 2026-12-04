@@ -1,0 +1,58 @@
+/* Investigate tab. GE HealthCare palette; neutral surfaces so it works in the light and dark themes of the app. */
+#panel-investigate{--iv-purple:#6022A6;--iv-turq:#45B2C5;--iv-yellow:#F8D754;--iv-green:#19BB7C;--iv-coral:#F37F63;--iv-gray:#E4E4E4;--iv-surface:rgba(128,128,128,.12);--iv-line:rgba(128,128,128,.35)}
+#panel-investigate h2{margin:2px 0 6px;font-size:26px}
+#panel-investigate .iv-head{display:flex;gap:20px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:14px}
+#panel-investigate .iv-head p{margin:0;max-width:680px}
+.iv-modes{display:inline-flex;flex-wrap:wrap;gap:6px}
+.iv-modes button,.iv-filters button,.iv-btn,.iv-link{font:inherit;border-radius:999px;cursor:pointer}
+.iv-modes button,.iv-filters button{border:2px solid var(--iv-purple);background:transparent;color:inherit;padding:6px 14px;font-weight:600}
+.iv-modes button[aria-pressed="true"],.iv-filters button[aria-pressed="true"]{background:var(--iv-purple);color:#fff}
+.iv-btn{display:inline-block;border:2px solid var(--iv-purple);background:transparent;color:inherit;padding:5px 12px;text-decoration:none;font-weight:600;font-size:14px}
+.iv-btn:hover,.iv-modes button:hover,.iv-filters button:hover{background:var(--iv-purple);color:#fff}
+.iv-link{border:0;background:transparent;color:inherit;text-decoration:underline;padding:0}
+.iv-modes button:focus-visible,.iv-filters button:focus-visible,.iv-btn:focus-visible,.iv-link:focus-visible,#panel-investigate input:focus-visible{outline:3px solid var(--iv-turq);outline-offset:2px}
+.iv-form{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+.iv-form input{flex:1 1 280px;min-width:200px;padding:9px 12px;border-radius:10px;border:2px solid var(--iv-line);background:transparent;color:inherit;font:inherit}
+.iv-form button{padding:9px 16px;border-radius:999px;font:inherit;font-weight:600;cursor:pointer}
+.iv-form .primary{background:var(--iv-purple);color:#fff;border:2px solid var(--iv-purple)}
+.iv-form button:not(.primary){background:transparent;color:inherit;border:2px solid var(--iv-purple)}
+.iv-card{background:var(--iv-surface);border-radius:12px;padding:14px 16px;margin:8px 0}
+.iv-card.attention{background:var(--iv-coral);color:#000}
+.iv-card.ok{background:var(--iv-green);color:#000}
+.iv-card.demo{background:var(--iv-yellow);color:#000}
+.iv-card.check.ok{background:var(--iv-surface);color:inherit}
+.iv-card.check.fail{background:var(--iv-coral);color:#000}
+.iv-card.attention .iv-chip,.iv-card.ok .iv-chip{background:#fff}
+.iv-title{font-size:18px;font-weight:700;margin:6px 0 4px}
+.iv-next{margin-top:6px}
+.iv-findings{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:12px}
+.iv-findings .iv-card{margin:0}
+.iv-h{margin:26px 0 8px;font-size:20px}
+.iv-bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin:8px 0}
+.iv-actions{display:flex;flex-wrap:wrap;gap:8px}
+.iv-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:16px 0}
+.iv-tile{background:var(--iv-surface);border-radius:12px;padding:12px 14px}
+.iv-tile b{display:block;font-size:30px;line-height:1.1;color:var(--iv-purple)}
+[data-theme="dark"] .iv-tile b{color:#cdb4f2}
+.iv-chip{display:inline-block;border-radius:999px;padding:2px 11px;font-size:13px;font-weight:700;color:#000;background:var(--iv-gray)}
+.iv-chip.configured{background:var(--iv-turq)}.iv-chip.stored{background:var(--iv-green)}.iv-chip.observed{background:var(--iv-purple);color:#fff}
+.iv-chip.unknown{background:var(--iv-gray)}.iv-chip.attention{background:var(--iv-coral)}.iv-chip.info{background:var(--iv-gray)}.iv-chip.ok{background:var(--iv-green)}
+.iv-pill{display:inline-block;border:1px solid var(--iv-line);border-radius:999px;padding:1px 9px;font-size:13px;margin:1px 0}
+.iv-filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.iv-filters input{flex:1 1 240px;padding:7px 12px;border-radius:10px;border:2px solid var(--iv-line);background:transparent;color:inherit;font:inherit}
+.iv-note{margin:10px 0;opacity:.9}
+.iv-more{margin:12px 0;border:1px solid var(--iv-line);border-radius:12px;padding:10px 14px}
+.iv-more summary{cursor:pointer;font-weight:700}
+.iv-steps{list-style:decimal;padding-left:22px;margin:8px 0}
+.iv-steps li{margin:8px 0}
+.iv-steps li span{display:inline-block;min-width:260px}
+.iv-steps small{display:block;opacity:.85}
+.iv-verdict{margin-top:10px;background:var(--iv-purple);color:#fff;border-radius:10px;padding:12px 14px}
+.iv-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.iv-opt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.iv-opt code{flex:1 1 380px;word-break:break-all;background:var(--iv-surface);border-radius:8px;padding:6px 10px}
+.iv-legend{margin-top:26px;border:1px solid var(--iv-line);border-radius:12px;padding:10px 14px}
+.iv-legend summary{cursor:pointer;font-weight:700}
+.iv-legend-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:10px}
+.iv-legend-grid p{margin:6px 0 0}
+@media (prefers-reduced-motion:reduce){#panel-investigate *{transition:none!important;animation:none!important}}

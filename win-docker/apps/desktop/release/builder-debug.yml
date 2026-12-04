@@ -93,8 +93,8 @@ nsis:
 
     !addincludedir "C:\Users\250020392\OneDrive - GE HealthCare\Desktop\local-setup\win-docker\apps\desktop\build"
     !include "C:\Users\250020392\OneDrive - GE HealthCare\Desktop\local-setup\win-docker\apps\desktop\build\installer.nsh"
-    !include "C:\Users\250020~1\AppData\Local\Temp\t-FW3xJl\2-messages.nsh"
-    !include "C:\Users\250020~1\AppData\Local\Temp\t-FW3xJl\3-messages.nsh"
+    !include "C:\Users\250020~1\AppData\Local\Temp\t-Ltms6k\2-messages.nsh"
+    !include "C:\Users\250020~1\AppData\Local\Temp\t-Ltms6k\3-messages.nsh"
     !addplugindir /x86-unicode "C:\Users\250020392\AppData\Local\electron-builder\Cache\nsis\nsis-resources-3.4.1\plugins\x86-unicode"
 
     Var newStartMenuLink

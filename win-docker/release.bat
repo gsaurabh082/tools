@@ -1,9 +1,9 @@
 @echo off
 setlocal EnableExtensions
 
-rem WinDock release launcher. Runs scripts/release.sh in Git Bash.
+rem WinColima release launcher. Runs scripts/release.sh in Git Bash.
 rem Usage:  release.bat 0.2.0 [--msi] [--tag] [--skip-install]
-rem Created and owned by Saurabh Gupta.
+rem .
 
 set "SH=%~dp0scripts\release.sh"
 

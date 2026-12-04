@@ -1,0 +1,30 @@
+[hub] 2026-10-05T14:52:52.409423 launching keep-awake
+[hub] cwd: C:\Users\250020392\OneDrive - GE HealthCare\Desktop\local-setup\WindowPreventSleeepLock
+[hub] cmd: C:\windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\Users\250020392\OneDrive - GE HealthCare\Desktop\local-setup\WindowPreventSleeepLock\keep-awake-typer.ps1
+
+Cannot convert value "-2147483648" to type "System.UInt32". Error: "Value was either too large or too small for a 
+UInt32."
+At C:\Users\250020392\OneDrive - GE HealthCare\Desktop\local-setup\WindowPreventSleeepLock\keep-awake-typer.ps1:16 
+char:1
++ $ES_CONTINUOUS       = [uint32]0x80000000
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [], RuntimeException
+    + FullyQualifiedErrorId : InvalidCastIConvertible
+ 
+Specified cast is not valid.
+At C:\Users\250020392\OneDrive - GE HealthCare\Desktop\local-setup\WindowPreventSleeepLock\keep-awake-typer.ps1:21 
+char:1
++ [PowerState]::SetThreadExecutionState($ES_CONTINUOUS -bor $ES_SYSTEM_ ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], InvalidCastException
+    + FullyQualifiedErrorId : System.InvalidCastException
+ 
+Could not find the scratch Notepad window (keepawake_scratch_3a8c1bf5.txt - Notepad) - is it open?
+Could not find the scratch Notepad window (keepawake_scratch_3a8c1bf5.txt - Notepad) - is it open?
+Could not find the scratch Notepad window (keepawake_scratch_3a8c1bf5.txt - Notepad) - is it open?
+Could not find the scratch Notepad window (keepawake_scratch_3a8c1bf5.txt - Notepad) - is it open?
+Could not find the scratch Notepad window (keepawake_scratch_3a8c1bf5.txt - Notepad) - is it open?
+Could not find the scratch Notepad window (keepawake_scratch_3a8c1bf5.txt - Notepad) - is it open?
+Could not find the scratch Notepad window (keepawake_scratch_3a8c1bf5.txt - Notepad) - is it open?
+Could not find the scratch Notepad window (keepawake_scratch_3a8c1bf5.txt - Notepad) - is it open?
+Could not find the scratch Notepad window (keepawake_scratch_3a8c1bf5.txt - Notepad) - is it open?

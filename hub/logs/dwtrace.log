@@ -1,0 +1,36 @@
+[hub] 2026-12-01T12:52:25.705243 launching dwtrace
+[hub] cwd: C:\Users\250020392\OneDrive - GE HealthCare\Desktop\local-setup\DWTrace
+[hub] cmd: C:\Users\250020392\OneDrive - GE HealthCare\Desktop\local-setup\DWTrace\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 0
+
+INFO:     Started server process [15232]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:49777 (Press CTRL+C to quit)
+INFO:     127.0.0.1:64944 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64945 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49174 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49174 - "GET /static/style.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59667 - "GET /static/investigation.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61275 - "GET /static/algorithm-documents.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61275 - "GET /static/dosetrace-icon.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59667 - "GET /static/enhancements.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49174 - "GET /static/investigate.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57037 - "GET /static/app.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53852 - "GET /static/investigate.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53852 - "GET /static/enhancements.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57037 - "GET /static/algorithm-documents.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49174 - "GET /api/tag-usage?offset=0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57037 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61275 - "GET /api/algorithm-catalog HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63957 - "GET /api/translators HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59667 - "GET /api/database/connections HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53852 - "GET /api/investigation/connections HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49174 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57037 - "GET /static/dwtrace-icon.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49174 - "GET /api/algorithm-catalog/water HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63957 - "GET /api/translators/4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57037 - "GET /api/translators/4/graph HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53852 - "POST /api/investigation/query/search_studies HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53852 - "GET /api/investigation/connections HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50658 - "GET /api/tag-usage?q=&offset=0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/tag-usage?q=&offset=0 HTTP/1.1" 200 OK

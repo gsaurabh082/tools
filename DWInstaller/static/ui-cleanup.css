@@ -1,0 +1,128 @@
+/* Calm, consistent presentation; operation controls and polling retain their IDs. */
+:root{--blue:#3563db;--navy:#17243a;--border:#e2e7ef;--muted:#68778c;background:#f5f7fa;color:#25344a}
+body{font-size:14px;line-height:1.5}
+.sidebar{width:220px;padding:28px 16px;gap:3px}
+.workspace{margin-left:220px}
+.brand{padding:0 10px;font-size:20px}.brand small{letter-spacing:1.1px;font-size:8px}
+.nav-label{margin:36px 12px 10px;font-size:10px}
+.nav-item{padding:12px;margin:0;gap:11px;border-radius:8px;font-size:13px;line-height:1.4}
+.nav-icon{height:18px;width:18px;flex:0 0 18px}
+.nav-item .nav-text{margin:0;background:none;padding:0;color:inherit;font-size:13px;text-align:left;border-radius:0;line-height:1.4}
+.nav-item.selected,.nav-item.active{background:#2a3d5c;color:#fff}
+.nav-item:not(.selected):hover{background:#21334e;color:#eaf0fb}
+.sidebar-bottom{font-size:11px;padding-top:18px}.sidebar-bottom small{font-size:10px;line-height:1.5}
+.topbar{height:56px;padding:0 32px;font-size:12px;gap:16px}.topbar>span:first-child{display:flex;gap:8px;align-items:center}
+.local-pill{border:0;background:#eef6f2;color:#477461;font-size:11px;padding:5px 9px}
+main{max-width:1230px;padding:30px 32px 20px}
+.page-heading{margin-bottom:24px;gap:20px}.page-heading .eyebrow{display:none}
+h1{font-size:27px;font-weight:650;letter-spacing:-.65px;margin-bottom:6px}
+.muted,.section-heading p{font-size:13px;line-height:1.6}
+.version{padding:9px 13px;border:1px solid var(--border);border-radius:9px;background:white;font-size:12px}.version small{margin-top:3px;font-size:11px}
+.primary-tabs{gap:4px;padding:0;margin:0 0 22px;flex-wrap:nowrap;overflow-x:auto}
+.primary-tabs button{padding:12px 17px;border-radius:0;border-bottom:2px solid transparent;white-space:nowrap;font-size:13px;color:#718097}
+.primary-tabs button.active{color:#2d58c4;background:none;border-bottom-color:var(--blue)}
+.stepper{max-width:860px;padding:0 0 23px;gap:14px}.stepper span{font-size:12px}.stepper small{display:none}.stepper b{width:28px;height:28px;font-size:12px}
+.card{padding:26px;border-radius:12px;box-shadow:0 3px 14px #1e355004}
+.section-heading{margin-bottom:22px}.section-heading h2{font-size:20px;letter-spacing:-.4px}.section-number{display:none}
+h3{font-size:14px;margin-top:22px}.field{margin:16px 0}.field label{font-size:12px;margin-bottom:7px}
+.field small,.helper{font-size:12px!important;line-height:1.6!important;color:#748297}
+input,select,textarea{border-radius:8px;padding:10px 12px;font-size:13px;min-height:40px}
+input[type=checkbox],input[type=radio]{min-height:0;width:16px;height:16px}
+.button{font-size:13px;border-radius:8px;padding:10px 15px}.button.small{font-size:12px;padding:8px 11px}.link-button{font-size:12px}
+.choice{padding:14px;gap:10px}.choice b{font-size:13px}.choice small{font-size:11px;line-height:1.6}
+.server-row{padding:12px;background:#fff}.server-main{grid-template-columns:25px minmax(0,1fr) 175px 30px}.server-details{margin-top:9px}
+.note{padding:13px 15px;font-size:12px;line-height:1.65;border-radius:8px}.note p{font-size:12px}
+.check-label{font-size:13px;line-height:1.7}.card-footer{padding-top:19px;margin-top:24px}
+details>summary{cursor:pointer;font-size:13px;line-height:1.65}
+.clean-disclosure{border:1px solid var(--border);border-radius:10px;background:#fff;margin:0 0 20px;overflow:hidden}
+.clean-disclosure>summary{padding:14px 16px;font-weight:600;color:#425571;background:#f8fafd}
+.clean-disclosure[open]>summary{border-bottom:1px solid var(--border)}
+.clean-disclosure>.deployment-details{margin:0;padding:16px;border:0}
+.clean-disclosure>.manual-targets{padding:0 18px 12px}
+.clean-status-files{margin-top:15px;border-top:1px solid var(--border);padding-top:11px}.clean-status-files>summary{font-size:12px;color:#62758e}.clean-status-files .artifact-paths{margin-bottom:12px}
+.manual-workspace{max-width:none;padding:26px}.manual-workspace .eyebrow{font-size:10px;letter-spacing:1px;margin-bottom:8px}
+.manual-task{padding:20px 0;margin:0}.manual-task h3{font-size:15px}.manual-task p{max-width:780px;font-size:13px}
+.manual-settings{margin:16px 0;padding:14px;background:#f8fafd}.manual-settings>summary,.manual-task>summary{font-size:13px}
+.manual-checklist-row{font-size:13px;line-height:1.6}.manual-checklist-row select{font-size:12px}
+.quick-tools-panel{border-radius:12px;box-shadow:none;padding:26px}
+.vm-tools-view .quick-tools-panel{max-width:960px}.quick-tools-panel h2{font-size:23px;letter-spacing:-.5px}
+.quick-tools-panel input,.quick-tools-panel select,.quick-tools-panel textarea{font-size:13px}
+.quick-tools-panel .quick-packages{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));margin:14px 0 20px}
+.quick-packages label{padding:16px;min-width:0!important}.quick-packages b{font-size:13px}.quick-packages small{font-size:11px}
+.quick-packages label+label{border-left:1px solid var(--border)}
+.review-table{font-size:13px}.review-table th{font-size:11px;font-weight:600;letter-spacing:.35px}.review-table td{padding-top:15px;padding-bottom:15px}
+.vm-manager .review-table td small{font-size:11px}.status-tag{font-size:11px}.job-role{font-size:11px}
+.job-card{border-radius:10px;box-shadow:none}.job-steps li{font-size:12px}.logs{font-size:12px;line-height:1.65}
+.overall-progress{border:1px solid var(--border);border-radius:10px;padding:18px;background:#f9fbff}
+.artifact-paths{font-size:12px;grid-template-columns:145px minmax(0,1fr)}
+.page-footer{font-size:11px;margin-top:25px;color:#8b98a9}
+.upgrade-step{border-top:1px solid var(--border);padding-top:16px;margin-top:20px}.upgrade-step>h3{margin:0 0 16px}.upgrade-step .note{margin-top:14px}
+/* Each sidebar destination gets one focused surface. */
+body:not([data-workspace-view=vms]) #vmManager{display:none}
+body[data-workspace-view=vms] .stepper,body[data-workspace-view=history] .stepper,body[data-workspace-view=status] .stepper{display:none}
+body[data-workspace-view=vms] .primary-tabs,body[data-workspace-view=history] .primary-tabs,body[data-workspace-view=tools] .primary-tabs,body[data-workspace-view=status] .primary-tabs{display:none}
+body[data-workspace-view=vms] [data-panel="3"]>:not(#vmManager):not(#workspaceContextHeading),
+body[data-workspace-view=history] [data-panel="3"]>:not(#operationHistory):not(#workspaceContextHeading){display:none!important}
+body[data-workspace-view=vms] #vmManager{border:0;margin:0;padding:0}
+body[data-workspace-view=history] #operationHistory{border:0;margin:0;padding:0}
+body[data-workspace-view=history] #operationHistory>.server-toolbar h2{display:none}
+body[data-workspace-view=history] #operationHistory>.server-toolbar{margin:0;justify-content:flex-end}
+body[data-workspace-view=tools] .version,body[data-workspace-view=history] .version,body[data-workspace-view=vms] .version,body[data-workspace-view=manual] .version{display:none}
+body[data-workspace-view=status][data-clean-run-visible=false] [data-panel="3"]>.section-heading:not(#workspaceContextHeading),
+body[data-workspace-view=status][data-clean-run-visible=false] .overall-progress,
+body[data-workspace-view=status][data-clean-run-visible=false] #jobCards,
+body[data-workspace-view=status][data-clean-run-visible=false] .post-checks{display:none!important}
+body[data-workspace-view=status][data-clean-run-visible=false] #statusDetails{border:0;margin:0;overflow:visible}
+body[data-workspace-view=status][data-clean-run-visible=false] #statusDetails>summary{display:none}
+body[data-workspace-view=status][data-clean-run-visible=false] #statusDetails>.deployment-details{padding:0}
+@media(max-width:1024px) and (min-width:721px){.sidebar{width:190px;padding:25px 12px}.workspace{margin-left:190px}.nav-item .nav-text{font-size:12px}.topbar{padding:0 24px}main{padding:26px 24px}.primary-tabs button{padding:11px 12px}}
+@media(max-width:720px){.sidebar{position:static;inset:auto;width:100%;padding:16px;flex-direction:row;flex-wrap:wrap;gap:5px}.brand{width:100%;padding:0 4px;margin-bottom:12px}.brand small,.nav-label,.sidebar-bottom{display:none}.nav-item{width:auto;flex:1 1 135px;padding:10px;gap:8px}.nav-item .nav-text{font-size:12px}.nav-icon{width:16px;height:16px;flex-basis:16px}.workspace{margin-left:0}.topbar{display:none}main{padding:22px 14px}.page-heading{align-items:flex-start;margin-bottom:18px}h1{font-size:23px}.version{font-size:10px;padding:7px}.version small{font-size:9px}.primary-tabs button{padding:10px 12px;font-size:12px}.card,.manual-workspace,.quick-tools-panel{padding:18px}.grid.two{grid-template-columns:1fr}.server-main{grid-template-columns:20px minmax(0,1fr) 27px}.server-main select{grid-column:2;grid-row:2}.server-main .remove-server{grid-column:3;grid-row:1}.manual-inline{align-items:stretch}.stepper{gap:7px}.stepper span{font-size:10px}.stepper b{width:24px;height:24px;font-size:11px}.artifact-paths{grid-template-columns:1fr}.quick-packages label+label{border-left:0;border-top:1px solid var(--border)}}
+
+/* Connections have their own workspace page. */
+body:not([data-workspace-view=access]) #vmAccessDialog{display:none!important}
+body[data-workspace-view=access] main>:not(.page-heading):not(#vmAccessDialog){display:none!important}
+body[data-workspace-view=access] .version{display:none}
+.vm-access-page{max-width:960px;margin:0 auto 0 0}
+.vm-access-page .access-buttons{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+
+/* Connect to VM: focused target, quick launch cards and grouped accounts. */
+#vmAccessDialog.access-refined{max-width:1080px;padding:0;background:transparent;border:0;box-shadow:none}
+.access-refined>.section-heading{margin-bottom:24px}.access-refined>.section-heading h2{font-size:25px;letter-spacing:-.6px}.access-refined>.section-heading p{margin-top:7px;color:#758297;font-size:13px}
+.access-refined .access-target{padding:20px 24px;background:#fff;border:1px solid var(--border);border-radius:14px;margin:0 0 18px}.access-target>label{font-size:13px;font-weight:600}.access-target>input{max-width:560px}.access-target>.helper{margin:8px 0 0;font-size:12px!important}
+.access-refined .access-launchers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 18px}
+.access-launchers>.button{display:flex;align-items:center;gap:13px;min-width:0;padding:21px 18px;border:1px solid var(--border);border-radius:14px;background:#fff;color:#30455f;text-align:left;white-space:normal;transition:border-color .15s,box-shadow .15s,transform .15s}
+.access-launchers>.button:hover{background:#fff;border-color:#9fb4e6;box-shadow:0 5px 16px #315ba50c;transform:translateY(-1px)}.access-launchers>.button:focus-visible{outline:3px solid #bbcfff;outline-offset:3px}
+.access-launch-icon{display:grid;place-items:center;flex:0 0 42px;height:42px;background:#edf3ff;color:#4a6ed0;border-radius:12px}.access-launch-icon svg{width:22px;height:22px}
+#accessDoseWatch .access-launch-icon{background:#eef7f3;color:#40806b}#accessDataLink .access-launch-icon{background:#f3effa;color:#8061ad}.access-launch-copy{min-width:0;flex:1}.access-launch-copy strong{display:block;font-size:14px;font-weight:600}.access-launch-copy small{display:block;color:#7e8ba0;font-size:11px;line-height:1.5;margin-top:5px}.access-launch-arrow{color:#8797ad;align-self:flex-start}
+.access-refined .access-settings,.access-refined .access-disclosure{background:#fff;border:1px solid var(--border);border-radius:12px;margin:0 0 18px;padding:0 20px}.access-settings>summary,.access-disclosure>summary{padding:16px 0;color:#435674;font-size:13px;font-weight:600;cursor:pointer}.access-settings[open],.access-disclosure[open]{padding-bottom:18px!important}
+.access-content-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:18px;align-items:start}.access-section{min-width:0;padding:23px;background:#fff;border:1px solid var(--border);border-radius:14px}.access-section>h3{font-size:16px;margin:0;color:#30445e}.access-section-intro{font-size:12px!important;margin:8px 0 20px;line-height:1.65!important}
+.access-refined .field{min-width:0}.access-section .grid.two{gap:0 16px}.access-section .field{margin:9px 0}.access-section .field label{font-size:11px;line-height:1.5;color:#6c7c92}.access-section input,.access-section select{min-width:0;width:100%;font-size:12px!important;background:#fcfdff}
+.access-section .check-label{display:flex;align-items:flex-start;gap:9px;margin:17px 0 10px;font-size:12px;line-height:1.6}.access-section .check-label input{width:16px;min-width:16px;flex:0 0 16px;margin-top:2px}
+.access-section>#accessDatabaseConnect{width:100%;margin:10px 0 4px;background:#edf3ff;border:1px solid #dce6fb;color:#365dad;font-weight:600;padding:12px}.access-section>#accessDatabaseConnect:hover{background:#e4edff}
+.access-inline-help{margin-top:16px;border-top:1px solid #edf0f5;padding-top:12px}.access-inline-help>summary{font-size:12px;color:#72829a;cursor:pointer}.access-inline-help p{font-size:12px;line-height:1.7}.access-disclosure #accessCredentialRows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}.access-disclosure #accessCredentialRows .button{font-size:11px;margin:8px 6px 0 0;padding:6px 10px}
+.access-refined .access-feedback{margin:0;border-radius:12px;background:#f0f4fb;color:#526987;font-size:12px;line-height:1.7;border:1px solid #e1e8f4;padding:15px 18px}
+@media(max-width:1100px){.access-refined .access-launchers{gap:10px}.access-launchers>.button{gap:9px;padding:17px 13px}.access-launch-icon{flex-basis:35px;height:35px}}
+@media(max-width:800px){.access-content-grid,.access-refined .access-launchers{grid-template-columns:minmax(0,1fr)}.access-launchers>.button{padding:17px 18px}.access-refined .access-target,.access-section{padding:19px}.access-disclosure #accessCredentialRows{grid-template-columns:minmax(0,1fr)}}
+
+/* Other tools: full-width sections, compact forms and natural checkbox labels. */
+body[data-workspace-view=tools] .work-layout{display:block}
+body[data-workspace-view=tools] #vmToolsPanel{width:100%;max-width:1040px;margin:0;padding:26px}
+body[data-workspace-view=tools] #componentToolsSection{width:100%;max-width:none;margin:0}
+#vmToolsPanel .tools-field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+#vmToolsPanel .tools-field-grid>.field{min-width:0;margin:10px 0}
+#vmToolsPanel .tools-full-width{grid-column:1/-1}
+#vmToolsPanel .tools-group-title{margin:24px 0 8px;padding-top:18px;border-top:1px solid var(--border);font-size:14px}
+#vmToolsPanel .check-label{display:flex;align-items:flex-start;justify-content:flex-start;gap:10px;width:100%;margin:20px 0;line-height:1.6}
+#vmToolsPanel input[type=checkbox]{width:16px;min-width:16px;max-width:16px;height:16px;min-height:16px;flex:0 0 16px;padding:0;margin:3px 0 0}
+#vmToolsPanel .check-label>span{min-width:0;flex:1;text-align:left}
+#vmToolsPanel .tools-actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+#vmToolsPanel .tools-actions>.button{margin:0;white-space:normal;text-align:center}
+#vmToolsPanel #quickToolsForm>p.helper,#vmToolsPanel #quickToolsForm>details{grid-column:1/-1}
+#vmToolsPanel #quickToolsForm>.field{min-width:0}
+#vmToolsPanel #componentToolsSection>h3:first-child{margin-top:18px}
+@media(max-width:720px){body[data-workspace-view=tools] #vmToolsPanel{padding:18px}#vmToolsPanel .tools-field-grid{grid-template-columns:minmax(0,1fr)}#vmToolsPanel .tools-actions>.button{width:100%}.vm-tools-view #quickToolsForm{display:block}}
+
+#vmToolsPanel .quick-packages[hidden]{display:none!important}
+#vmToolsPanel #quickToolsForm>.field:has(#quickAction){grid-column:1/-1}
+
+.operation-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 20px}.operation-controls .helper{flex:1;min-width:220px}.resume-step-button{margin-left:auto;font-size:11px!important;padding:5px 8px!important}.job-steps li{flex-wrap:wrap}.job-control-details{padding:12px 20px}#resumeOperationDialog{width:min(680px,90vw);max-height:90vh;overflow:auto;border:1px solid #dce3ed;border-radius:18px;padding:24px}#resumeOperationDialog::backdrop{background:#17244066}

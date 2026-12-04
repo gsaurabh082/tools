@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>DoseWatch — Nexus Storage Report</title>
+<style>
+  :root{
+    --bg:#0f172a; --card:#1e293b; --ink:#e2e8f0; --muted:#94a3b8;
+    --line:#334155; --bar:#38bdf8; --bar2:#818cf8; --accent:#22d3ee; --warn:#fbbf24;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:32px}
+  .wrap{max-width:960px;margin:0 auto}
+  h1{font-size:26px;margin:0 0 4px}
+  h2{font-size:18px;margin:32px 0 12px;color:var(--accent);border-bottom:1px solid var(--line);padding-bottom:6px}
+  .sub{color:var(--muted);font-size:13px;margin-bottom:24px}
+  .kpis{display:flex;gap:16px;flex-wrap:wrap;margin:20px 0}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;flex:1;min-width:150px}
+  .kpi .n{font-size:28px;font-weight:700;color:#fff}
+  .kpi .l{font-size:12px;color:var(--muted);margin-top:2px}
+  table{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+  td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+  .bar-row{display:grid;grid-template-columns:210px 1fr 90px;align-items:center;gap:12px;margin:7px 0}
+  .bar-row .name{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .track{background:#0b1220;border-radius:6px;height:22px;overflow:hidden}
+  .fill{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--bar),var(--bar2))}
+  .val{text-align:right;font-variant-numeric:tabular-nums;color:#fff;font-weight:600}
+  .muted{color:var(--muted)}
+  code{background:#0b1220;padding:1px 6px;border-radius:5px;font-size:12px;color:#cbd5e1}
+  .note{background:var(--card);border-left:3px solid var(--warn);border-radius:8px;padding:12px 16px;margin-top:14px;font-size:13.5px;color:#e5e7eb}
+  ul{margin:8px 0 0 0;padding-left:20px} li{margin:5px 0}
+  .foot{margin-top:36px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>DoseWatch — Nexus Storage Report</h1>
+  <div class="sub">Server <code>nexus-dose.apps.ge-healthcare.net</code> &nbsp;•&nbsp; 2026-08-19 &nbsp;•&nbsp; Maven build artifacts (<code>built-artifacts-*</code> + <code>dictionaries-*</code>)</div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="n">509 GB</div><div class="l">Total Maven build output</div></div>
+    <div class="kpi"><div class="n">415 GB</div><div class="l">From your shared projects (81%)</div></div>
+    <div class="kpi"><div class="n">386 GB</div><div class="l">Top 2 projects (76%)</div></div>
+    <div class="kpi"><div class="n">~630 GB</div><div class="l">Full DoseWatch footprint</div></div>
+  </div>
+
+  <h2>Storage per shared project</h2>
+  <div id="chart"></div>
+
+  <h2>Detail table</h2>
+  <table>
+    <thead><tr><th>#</th><th>Project folder</th><th>groupId(s)</th><th class="n">Storage</th><th class="n">Share</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><b>dosewatch-all</b></td><td><code>com.serphydose*</code>, <code>com.ge.health.services.dose*</code></td><td class="n">208.6 GB</td><td class="n">50.3%</td></tr>
+      <tr><td>2</td><td><b>DoseWatch-Deliverables</b></td><td><code>com.gehc.services.dose*</code>, <code>installercommons.dosewatch</code></td><td class="n">177.4 GB</td><td class="n">42.8%</td></tr>
+      <tr><td>3</td><td><b>dicom-listener</b></td><td><code>com.ge.health.services.dose:dicom-listener</code></td><td class="n">14.7 GB</td><td class="n">3.5%</td></tr>
+      <tr><td>4</td><td><b>wildfly-integration-server</b></td><td><code>com.serphydose:WildFlyIntegrationServer</code></td><td class="n">12.5 GB</td><td class="n">3.0%</td></tr>
+      <tr><td>5</td><td>InstallerCommons</td><td><code>com.gehc.installercommons</code></td><td class="n">0.70 GB</td><td class="n">0.2%</td></tr>
+      <tr><td>6</td><td>Dictionaries-Installer</td><td><code>com.gehc.services.dose.dwdicoinstaller</code></td><td class="n">0.55 GB</td><td class="n">0.1%</td></tr>
+      <tr><td>7</td><td>dictionaries-exporter</td><td><code>com.gehc.services.dose:dictionaries-exporter</code></td><td class="n">0.14 GB</td><td class="n">&lt;0.1%</td></tr>
+      <tr><td>8</td><td>Dictionaries</td><td><code>com.serphydose:DoseWatchDictionaries</code></td><td class="n">0.13 GB</td><td class="n">&lt;0.1%</td></tr>
+      <tr><td></td><td colspan="2"><b>Subtotal — your shared folders</b></td><td class="n"><b>414.6 GB</b></td><td class="n"><b>100%</b></td></tr>
+    </tbody>
+  </table>
+  <div class="note">
+    <b>devstation2</b> is not a separate project — it is a WildFly runtime/deployment directory holding <code>dosewatch-all</code>'s own modules (e.g. <code>dose-front</code>); its bytes are counted under dosewatch-all. <b>bkp</b> (local backup) is excluded to avoid double-counting.
+  </div>
+
+  <h2>Other DoseWatch modules — repos not in your folders (94 GB)</h2>
+  <table>
+    <thead><tr><th>Module family</th><th>groupId</th><th class="n">Storage</th></tr></thead>
+    <tbody>
+      <tr><td>ETL agents &amp; jobs</td><td><code>com.gehc.dwetl*</code></td><td class="n">39.3 GB</td></tr>
+      <tr><td>GIBS (monitoring, dwib, scs, proxy…)</td><td><code>com.gehc.gibs*</code></td><td class="n">26.2 GB</td></tr>
+      <tr><td>SCS installer</td><td><code>com.gehc.installerscs</code></td><td class="n">8.9 GB</td></tr>
+      <tr><td>Test framework (teepee)</td><td><code>com.gehc.testing</code></td><td class="n">4.6 GB</td></tr>
+      <tr><td>Misc GE health services</td><td><code>com.ge.health.services</code></td><td class="n">3.5 GB</td></tr>
+      <tr><td>DB utils / DataHub / dcm4che / other</td><td>various</td><td class="n">11.9 GB</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Full DoseWatch footprint (context)</h2>
+  <table>
+    <thead><tr><th>Repository</th><th>Type</th><th class="n">Storage</th></tr></thead>
+    <tbody>
+      <tr><td>built-artifacts + dictionaries</td><td>maven</td><td class="n">509 GB</td></tr>
+      <tr><td>PIA_packages</td><td>raw</td><td class="n">46 GB</td></tr>
+      <tr><td>database-dumps</td><td>raw</td><td class="n">37 GB</td></tr>
+      <tr><td>cicd-tools</td><td>raw</td><td class="n">14 GB</td></tr>
+      <tr><td>ehl-iso + ehl-iso-release</td><td>raw ISO</td><td class="n">10 GB</td></tr>
+      <tr><td>python-private / docker / npm / other</td><td>mixed</td><td class="n">~5 GB</td></tr>
+      <tr><td><b>Total DoseWatch-owned</b></td><td></td><td class="n"><b>≈ 630 GB</b></td></tr>
+    </tbody>
+  </table>
+  <div class="muted" style="font-size:12.5px;margin-top:8px">Public proxy caches (<code>maven-central</code>, <code>npm-central-registry</code>, <code>pypi</code>) are external mirrors, not DoseWatch storage, and are excluded.</div>
+
+  <h2>Cleanup opportunities</h2>
+  <ul>
+    <li><b>built-artifacts-snapshot (155 GB)</b> — timestamped SNAPSHOTs accumulate; a "keep last N" policy reclaims most of it.</li>
+    <li><b>DoseWatch-Deliverables installers (177 GB, ~230 files)</b> — each install4j build ≈365 MB; prune old versions (highest GB-per-file).</li>
+    <li><b>dosewatch-all EAR/EJB/WEB versions</b> — many retained releases (2020.x, 3.0.x, 3.1.x) at ~0.2–0.4 GB each.</li>
+    <li><b>database-dumps (37 GB, 16 objects)</b> — review whether old dumps can be dropped.</li>
+  </ul>
+
+  <div class="foot">
+    Method: Nexus REST <code>/service/rest/v1/components</code>; size = Σ asset <code>fileSize</code>.
+    Artifacts attributed to projects via <code>(groupId, artifactId)</code> from POMs under
+    <code>C:\Users\250020392\project</code>. Figures reconcile to 509.084 GB across the four Maven repos.
+  </div>
+</div>
+
+<script>
+const data=[
+ {n:"dosewatch-all",v:208.6},
+ {n:"DoseWatch-Deliverables",v:177.4},
+ {n:"dicom-listener",v:14.7},
+ {n:"wildfly-integration-server",v:12.5},
+ {n:"InstallerCommons",v:0.70},
+ {n:"Dictionaries-Installer",v:0.55},
+ {n:"dictionaries-exporter",v:0.14},
+ {n:"Dictionaries",v:0.13},
+];
+const max=Math.max(...data.map(d=>d.v));
+document.getElementById("chart").innerHTML=data.map(d=>`
+ <div class="bar-row">
+   <div class="name" title="${d.n}">${d.n}</div>
+   <div class="track"><div class="fill" style="width:${Math.max(d.v/max*100,0.6)}%"></div></div>
+   <div class="val">${d.v} GB</div>
+ </div>`).join("");
+</script>
+</body>
+</html>

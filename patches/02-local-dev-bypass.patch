@@ -1,0 +1,77 @@
+diff --git a/dosewatch/DoseWatch/DoseWatch-web/src/main/java/com/serphydose/filter/LicenseFilter.java b/dosewatch/DoseWatch/DoseWatch-web/src/main/java/com/serphydose/filter/LicenseFilter.java
+index 10ac669eb0c..cde8c732e85 100644
+--- a/dosewatch/DoseWatch/DoseWatch-web/src/main/java/com/serphydose/filter/LicenseFilter.java
++++ b/dosewatch/DoseWatch/DoseWatch-web/src/main/java/com/serphydose/filter/LicenseFilter.java
+@@ -53,16 +53,16 @@ public void init(FilterConfig filterConfig) throws ServletException {
+ 
+ 	@Override
+ 	public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws IOException, ServletException {
+-		if (lmDAO.isCoreLicensed()) {
+-			if(StringUtils.isNotBlank(systemEnvironmentService.getSerialNumber())){
++		//if (lmDAO.isCoreLicensed()) {
++		//	if(StringUtils.isNotBlank(systemEnvironmentService.getSerialNumber())){
+ 				// We have an active license and serial Number!
+ 				chain.doFilter(request, response);
+-			}else{
+-				request.getRequestDispatcher("/errors/noSerialNumber.xhtml").forward(request,response);
+-			}
+-		} else {
+-			request.getRequestDispatcher("/notlicensed.xhtml").forward(request, response);
+-		}
++			//}else{
++			//	request.getRequestDispatcher("/errors/noSerialNumber.xhtml").forward(request,response);
++			//}
++		//} else {
++			//request.getRequestDispatcher("/notlicensed.xhtml").forward(request, response);
++		//}
+ 	}
+ 
+ 	// todo SD-16501: fix empty method
+diff --git a/dosewatch/DoseWatch/DoseWatch-web/src/main/java/com/serphydose/services/SsoConfigurationBuilder.java b/dosewatch/DoseWatch/DoseWatch-web/src/main/java/com/serphydose/services/SsoConfigurationBuilder.java
+index 064cb5ef7e0..9c966da4ef2 100644
+--- a/dosewatch/DoseWatch/DoseWatch-web/src/main/java/com/serphydose/services/SsoConfigurationBuilder.java
++++ b/dosewatch/DoseWatch/DoseWatch-web/src/main/java/com/serphydose/services/SsoConfigurationBuilder.java
+@@ -243,7 +243,12 @@ static SAML2SignatureTrustEngineProvider getSignatureTrustEngineProvider(SAML2Co
+      * @return the Saml2 Configuration
+      */
+     private static SAML2Configuration buildSaml2Conf(SsoConfigurationBo configuration, String serverComProtocol) {
+-        SAML2Configuration saml2Configuration = new SAML2Configuration(configuration.getDwKeystoreFile(),
++        // NOTE (local-dev patch): resolved via jboss.server.config.dir instead of a
++        // hardcoded absolute path, so this doesn't go stale again the next time the
++        // devstation2 checkout moves (it previously pointed at a since-removed
++        // C:\Users\250020392\project\Final\devstation2\... layout).
++        SAML2Configuration saml2Configuration = new SAML2Configuration(
++                System.getProperty("jboss.server.config.dir") + File.separator + "sso.keystore",
+                 configuration.getKeystorePassword(),
+                 configuration.getPrivateKeyPassword(),
+                 configuration.getIdpMetadataLocation());
+diff --git a/pom.xml b/pom.xml
+index 878ef5563c7..4eb4514020c 100644
+--- a/pom.xml
++++ b/pom.xml
+@@ -27,10 +27,10 @@
+                 <module>dosewatch-realm</module>
+                 <module>dosewatch</module>
+                 <module>SerphyLink</module>
+-                <module>dose-front</module>
++                <!--<module>dose-front</module>-->
+                 <module>IntegrationTest</module>
+                 <module>Services</module>
+-                <module>ManualEntry</module>
++                <!--<module>ManualEntry</module>-->
+             </modules>
+             <build>
+                 <plugins>
+diff --git a/SerphyLink/pom.xml b/SerphyLink/pom.xml
+index b3adcf32443..902c3fe1f21 100644
+--- a/SerphyLink/pom.xml
++++ b/SerphyLink/pom.xml
+@@ -30,7 +30,7 @@
+         <module>SerphyLink-web</module>
+         <module>SerphyLink-ejb</module>
+         <module>SerphyLink-ear</module>
+-        <module>DataLink-front</module>
++        <!--<module>DataLink-front</module>-->
+     </modules>
+ 
+     <build>
